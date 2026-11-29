@@ -24,7 +24,9 @@ domain knowledge about the physical limits of the terminal that the log cannot
 express (Sections~\ref{sec:rw_positioning} and~\ref{sec:sim_adaptations}).
 
 \paragraph{The control flow.} The net is the Heuristics Miner net HM 0.7, selected
-in E1 and E2 and used exactly as ProM discovered it (Figure~\ref{fig:sim_controlflow}).
+in E1 and E2 and used exactly as ProM discovered it (Figure~\ref{fig:sim_controlflow}\rev{
+in Chapter~\ref{chp:results}, where Figure~\ref{fig:res_hm07_graph} shows the same net as a
+causal net}).
 It has 22 places, 11 visible transitions, one per activity, and 34 silent
 transitions. The silent transitions come from the way ProM turns the heuristics net
 into a Petri net \cite{Mannhardt2017iDHM}. Every dependency between two activities,
@@ -37,13 +39,6 @@ delivery and HO2 receive allow two stops of the same kind in one visit. In the l
 such a visit is, for example, a truck that delivers two containers to two different
 blocks. The block is the resource of a stop, not part of its activity label
 (Section~\ref{sec:activities_order}), so both stops are recorded as RMG delivery.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/simulation_model/sim_control_flow.pdf}
-\caption{Control flow of the simulation model, HM 0.7 as discovered in ProM (silent transitions as black bars).}
-\label{fig:sim_controlflow}
-\end{figure}
 
 \paragraph{The event log.} The training log (Section~\ref{sec:cleaning_population})
 gives every stop its start and complete time and its resource, the block for an RMG

@@ -80,7 +80,7 @@ IMf 0.1 to 0.3 raises the precision only to 0.897 to 0.914, while 3.5 to 5.0\,\%
 the visits no longer fit. None of the three Alpha nets is sound, so their values are
 a diagnostic only. Generalisation separates the nets in the opposite direction. Of
 the 16 new test sequences, ILP 1.00 accepts all, IM 0.0 13, and the Heuristics nets
-at most 2. On the test log, the precision of the nets that replay more than 90\,\% of
+at most 2\rev{, a generalisation of 1.00, 0.81 and at most 0.13}. On the test log, the precision of the nets that replay more than 90\,\% of
 the visits changes by at most 0.015.
 
 \rev{Five sound nets lie on the front of fitness and precision
@@ -177,7 +177,10 @@ because it is the only \rev{net that meets all three criteria, soundness, covera
 the domain rules,} not because of a ranking among several. Its
 precision, the highest of the three \rev{admissible nets} (0.998, against 0.842 and
 0.773), corroborates the choice. No repair of the net is needed for it to comply with the domain rules,
-and it is used exactly as discovered. The planned number of stops is the one rule
+and it is used exactly as discovered. \rev{A repair of the other two admissible nets
+would not change the simulation either. Encoded as state machines and restricted to
+rules 3 and 5, IM 0.0 and ILP 1.00 generate the same distribution of stop sequences as
+HM 0.7 (Appendix~\ref{app:replica}).} The planned number of stops is the one rule
 that the net cannot express. E3 shows how the guard enforces it.
 
 Simplicity is reported, not used for the selection. Measured by the size of the
@@ -189,12 +192,47 @@ their size by rejecting frequent behaviour. ILP 0.00, for example, has six place
 fits 40.8\,\% of the training visits. The smallest admissible net, ILP 1.00, is small
 because a single state for all stops allows every sequence of stops, including
 visits that no truck can perform. \rev{Within the discovery grid, a} selection by
-simplicity would therefore have given up coverage or the domain rules. The silent transitions of HM 0.7 come from the
-conversion of the causal net of the Heuristics Miner into a Petri net, in which the
-splits and joins become silent transitions. They do not change the language of the
-net. The same language encoded as a state machine without silent transitions
-generates the same visits (Appendix~\ref{app:replica}). The net is therefore kept as
-discovered, and the stop guard is built to act on its silent transitions.
+simplicity would therefore have given up coverage or the domain rules. \rev{Simplicity is therefore assessed on two levels. The behaviour of the selected
+net cannot be made simpler without a loss. Its representation, in contrast, can be
+simplified without changing the language.} The silent transitions of HM 0.7 come from
+the conversion of the causal net of the Heuristics Miner into a Petri net, in which
+\rev{every dependency between two activities becomes a silent transition. HM 0.7 is a
+state machine. Every transition has one input and one output place, and every silent
+transition connects the output place of one activity with the input place of the
+next. Drawn in the notation of the miner that discovered it, as a causal net
+\cite{Mannhardt2017DHM}, it has 11 activities and 34 arcs
+(Figure~\ref{fig:res_hm07_graph}). Each arc is one silent transition and carries its
+routing model of Table~\ref{tab:app_inventory}. The fusion of series places
+\cite{Murata1989} removes 4 of the 34 silent transitions. The other 30 are exclusive
+choices between at least two alternatives and disappear only when activities appear
+on several transitions, as in the state machine of Appendix~\ref{app:replica}, which
+generates the same visits. The languages of the discovered net, the reduced net and
+the causal net were compared and are equal. Simplicity is ranked after the fitness for
+simulation and after precision, which are meaningful only for a net that fits the
+log \cite{Buijs2014Quality}. The simulation uses the net as discovered, so that the
+discovery result is evaluated unchanged and every routing model belongs to a
+transition of the discovered net. The stop guard acts on its silent transitions.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/simulation_model/sim_control_flow.pdf}
+\caption{\rev{Control flow of the simulation model, HM 0.7 as discovered in ProM (silent transitions as black bars).}}
+\label{fig:sim_controlflow}
+% Moved from chapter 5 on 29 Nov 2026.
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/simulation_model/sim_control_flow_graph.pdf}
+\par\smallskip{\footnotesize\raggedright\rev{Each arc is one silent transition of
+Figure~\ref{fig:sim_controlflow}, labelled with its identifier, which also names its
+routing model in Table~\ref{tab:app_inventory}. Because the net is a state machine
+with exclusive choices only, the graph has the same language as the net.}\par}
+\caption{\rev{HM 0.7 drawn as its causal net.}}
+\label{fig:res_hm07_graph}
+% Figure: trucksimulation/process_discovery/plot_hm07_dependency_graph.py; language check:
+%   trucksimulation/process_discovery/check_hm07_reduction.py
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Simulated Behaviour and the Stop Guard}
@@ -324,7 +362,7 @@ of the held-out visits. It fits 99.1\,\% of the test visits at a test precision 
 0.995, and the test visits it accepts have nearly the same mean turnaround time as
 all test visits (40.9 against 41.2 minutes). Its generalisation to sequences that do
 not occur in training is limited, because it accepts only 2 of the 16 new test
-sequences \cite{Aalst2016}. The answer holds for the tested configurations of four
+sequences\rev{ (0.13)} \cite{Aalst2016}. The answer holds for the tested configurations of four
 miner families, the coverage threshold of 0.1\,\% and the domain rules of
 Table~\ref{tab:domain_rules}.
 
@@ -513,10 +551,28 @@ reason, the observed block of each stop is used from the second step on, so that
 queue and the service are evaluated at the observed load of each block
 (Section~\ref{sec:exp_e4_configs}). Table~\ref{tab:rq2_responses} shows the effect of
 each step on the measures of the test period (Section~\ref{sec:exp_e4_runs}).
+\rev{Figure~\ref{fig:res_e4_chain} summarises four of them. The steps do not improve the
+measures one after another. Adding the observed blocks lowers the rank correlation from
+0.05 to $-0.28$ and raises the cycle-time distance from 8.4 to 14.3 minutes, and the load
+in the service time raises the distance from 7.3 to 8.0 minutes. Each step is kept
+because it removes a cause found in the inspection (Table~\ref{tab:rq2_causes}), not
+because it improves a measure, and the final configuration is chosen on the training
+period.}
 
 \input{tables/rq2_causes}
 
 \input{tables/rq2_responses}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/simulation_model/sim_e4_chain.pdf}
+\par\smallskip{\footnotesize\raggedright\rev{Test period, means of five runs. The dashed lines mark the
+observed share, the limit of three lanes and the thresholds of the acceptance criteria. Values from
+Table~\ref{tab:rq2_responses} and Table~\ref{tab:rq2_chain}.}\par}
+\caption{\rev{Four measures along the steps of the error attribution.}}
+\label{fig:res_e4_chain}
+% Figure: trucksimulation/simulation_e3/plot_e4_chain.py (reads tables/rq2_chain.tex)
+\end{figure}
 
 \paragraph{Counting.} Counting the trucks at a block exactly weakens the
 concentration, from 54 to 28\,\% of the RMG stops at one block, and the median falls
@@ -683,7 +739,11 @@ variation between weeks (gaps 0.8 and 1.0 minutes), and the cycle-time distance 
 3.9 minutes lies within the difference between the training and the test log
 (5.5 minutes), though not within the variation between two real weeks (at most
 3.1 minutes). On the test period, the cycle-time distance is 8.0
-minutes. The error grows mainly in the approach and in the stop durations, the parts
+minutes\rev{ (Figure~\ref{fig:sim_ttt_curve}). The simulated visits are shorter at every
+point of the distribution, by about 3 minutes in the shortest quarter and by 21 to 34
+minutes in the longest tenth, which makes up almost a third of the distance. The two
+curves cross at 37 minutes, just above the corridor, so that 33.5 instead of
+46.6\,\% of the visits take longer than 35 minutes}. The error grows mainly in the approach and in the stop durations, the parts
 in which the terminal changed from the training to the test period. In the observed
 logs, the approach grew by 1.8 minutes, and the stops took 2.0 minutes longer per visit with
 nearly the same routing. They took longer at every load. An RMG stop with no other
@@ -692,12 +752,24 @@ truck at the block took 8.2 instead of 7.5 minutes on average, one with two othe
 this. Following Özdemir et al.\ \cite{Oezdemir2025RethinkingBPS}, the error on the
 test period is therefore not only model error.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/simulation_model/sim_ttt_curve.pdf}
+\par\smallskip{\footnotesize\raggedright\rev{Top, visits per minute of turnaround time with the
+corridor of 25 to 35 minutes and the shares of the visits below, in and above it. The
+corridor applies to the hourly mean turnaround time (Section~\ref{sec:prob_statement}),
+the shares are shares of visits. Bottom, the mean shortfall of the simulated quantiles
+in each band of the observed distribution and the share of the band in the cycle-time
+distance. Simulated values are means of five runs.}\par}
+\caption{\rev{Turnaround time of the test period, observed and simulated, and the shortfall of the simulation by band.}}
+\label{fig:sim_ttt_curve}
+\end{figure}
+
 \paragraph{The model error.} In the training and in the test period, the routing is
 right and the stops are too short. Differences in the number of stops per area explain about 0.2 minutes of the error
 per visit, the durations of the stops the rest. With three lanes, the simulation never has a fourth
 truck at a block, while the training log records one at 5.6\,\% of the RMG stops, with
-a mean duration of 21 minutes. These recorded stops may include the waiting for a lane
-(Section~\ref{sec:exp_e4_configs}). The simulated stops are also shorter in the load
+a mean duration of 21 minutes. \rev{These states lie outside the limit of three lanes of the model.} The simulated stops are also shorter in the load
 states they share with the log (median 8 against 9 minutes with one other truck at the
 block, 11 against 13 with two, training period). Shorter stops mean fewer trucks in
 the terminal (66 against 74 on average in training), and again less load at the
@@ -708,6 +780,31 @@ too short in both, and no configuration with the depth of three changes it. The 
 before Gate Out belong to states with many trucks waiting, which the simulation, with
 its shorter stops and fewer trucks, rarely reaches, and to the episodes of congestion
 outside the terminal described above, which it cannot reproduce.
+
+\subsection{\rev{What the Simulation Model Learned}}
+\label{sec:res_learned}
+% Table: trucksimulation/simulation_e3/make_learned_features_table.py -> tables/res_learned_features.tex
+\rev{Table~\ref{tab:res_learned_features} shows on which features the learned models of the
+final configuration split. The load features carry the response to load. Every
+waiting-time model splits on the queue length at its resource and 18 of the 25 on the
+workload, and every execution-time model splits on the number of trucks at the
+resource when the stop starts. Besides them, the models use three further groups of
+features. The hour and the weekday enter the arrivals, nine of the waiting-time models
+and the execution times of all stops at HO2 and LL, in addition to the load features.
+Attributes of the cargo and the visit enter the stops at the blocks. The RMG receive
+depends on reefer containers, the RMG delivery on the number of deliveries and planned
+stops, and the mixed RMG stop on the visit complexity. The block itself enters the
+execution time of two RMG activities, so the stop duration differs between blocks at
+the same load. The routing uses the attributes of the planned visit, above all the
+visit complexity, the flow type, the share of full containers and the planned stops,
+which are known at Gate In, and in three loops the number of stops already made.}
+
+\rev{The trees show associations in the training log, not causes, and with a depth of at
+most three they contain only the strongest features. They point to attributes besides
+congestion and demand that may affect the turnaround time, as far as a model that
+reproduces normal operations but not the congested hours uses them.}
+
+\input{tables/res_learned_features}
 
 \subsection{Sensitivity Analysis}
 \label{sec:res_e4_sensitivity}

@@ -1,0 +1,25 @@
+% New in the revision of 27 Nov 2026 (blue). Values from tables/rq2_profiles.tex (columns Observed, d3x, a0),
+% i.e. trucksimulation/simulation_e3/runs/hm07orig_20261115/e4 (make_rq2_tables), medians over five seeds, test log.
+\begin{table}[htbp]
+\begin{revision}
+\centering
+\small
+\begin{tabular}{l*{4}{>{\centering\arraybackslash}p{1.15cm}}c*{3}{>{\centering\arraybackslash}p{1.15cm}}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Approach to the first RMG stop}} & & \multicolumn{3}{c}{\textbf{RMG stop duration}} \\
+ & \multicolumn{4}{c}{trucks at the block at Gate In} & & \multicolumn{3}{c}{other trucks at the block} \\
+\cmidrule{2-5}\cmidrule{7-9}
+ & 0 & 1 & 2 & 3 & & 0 & 1 & 2 \\
+\midrule
+Observed & 6 & 6 & 9 & 16 & & 6 & 9 & 14 \\
+Final configuration & 7 & 7 & 9 & 14 & & 5 & 8 & 11 \\
+Base model (ProSiT as fitted) & 8 & 35 & 36 & 39 & & 8 & 7 & 7 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Medians in minutes over five runs, test period, as in
+Figure~\ref{fig:sim_load_profiles}. The stop duration is grouped by the other trucks at the block at its start.
+With three lanes, more trucks at a block cannot occur in the final configuration.\par}
+\caption{Approach and stop duration at the RMG blocks by load.}
+\label{tab:disc_load_profiles}
+\end{revision}
+\end{table}

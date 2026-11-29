@@ -90,7 +90,10 @@ blocks were empty in the test period, against 1.1 in the training period
 (Figure~\ref{fig:obs_block_occupancy}). Each of these blocks was emptied over several
 days before it stayed empty, and its deliveries stopped while its receives continued,
 which indicates a planned closure, for example for maintenance, rather than a sudden
-failure. With fewer blocks in use, the same trucks meet fully
+failure. \rev{The terminal confirmed that these blocks were emptied for maintenance and
+that, after Easter, further blocks on the waterside were set aside for the
+introduction of automated guided vehicles, which made the remaining blocks fuller
+(Section~\ref{sec:disc_stakeholders}).} With fewer blocks in use, the same trucks meet fully
 loaded blocks more often. A second plausible reason is the Easter holidays at the
 end of the training period. Cargo that was delayed then may have been moved into
 the following weeks and concentrated there. A model learned on the training period
@@ -246,7 +249,10 @@ not part of the comparison.
 All nets were discovered in ProM Lite 1.4 \cite{vanDongen2005ProM} on the complete
 training log, with the activity label (\texttt{concept:name}) as classifier, and
 exported as PNML files with initial and final marking. iDHM was run without data
-attributes, so its nets contain only the control flow.
+attributes, so its nets contain only the control flow. \rev{The dependence of the routing
+on the data is learned afterwards by the routing trees of ProSiT
+(Chapter~\ref{chp:process_discovery_methodology}), so the control flow is discovered
+without it.}
 Table~\ref{tab:exp_grid} in Appendix~\ref{app:discovery_results} lists the
 configurations. The executed configurations are a bounded exploration, not an
 exhaustive tuning, and the results apply to these configurations only.
@@ -287,8 +293,9 @@ follows. The same plugin settings are used for every net (``Lazy Invisibles'' an
 ``First Indeterminism Solving''). With the default settings the plugin cannot
 replay IM 0.0.} A non-fitting visit counts only up to its first deviation. Precision
 ranks the admissible nets in E2.
-\item \textbf{Generalisation.} The number of new test sequences, of 16, that the
-net accepts, from the same replay on the test log. Reported only\rev{, because it is
+\item \textbf{Generalisation.} \rev{The share of the 16 new test sequences, which occur
+in the test log but not in the training log, that the net accepts}, from the same
+replay on the test log. Reported only\rev{, because it is
 the only measure of E1 that uses the test log}. Token-based
 generalisation \cite{Buijs2014Quality} is not used, because it depends on the
 representation of the net.
@@ -302,7 +309,10 @@ is best depends on how fitness and precision are weighted.}
 visible and silent transitions. Reported only, because a net that is small but
 rejects frequent sequences or allows visits that no truck can perform is of little
 use for simulation. Simplicity matters, however, for how easily an analyst can read
-and change the net (Section~\ref{sec:disc_metrics}).
+and change the net (Section~\ref{sec:disc_metrics}). \rev{Because the size depends on
+the representation, the representation of the selected net is simplified afterwards
+without changing its language, and the languages are compared
+(Section~\ref{sec:res_rules}).}
 \end{itemize}
 
 \paragraph{\rev{Phase 2, fitness for simulation}}
@@ -562,13 +572,12 @@ test period. To evaluate the queue and the service at a block, a simulated RMG s
 takes the observed block of its counterpart in the same visit, and the training
 shares otherwise. The error of the learned block choice is measured separately.
 
-\paragraph{Three lanes} A block holds at most three trucks in its handover lanes,
-while ProSiT would read a capacity of four or five from the log. In the training log,
-5.6\,\% of the RMG stops start while three other stops at the same block are in
-progress, and the first of these ends after a median of 3 minutes. The fourth truck
-is most likely already registered while it waits for a lane, so that its recorded
-stop includes waiting, although delayed completion records would look the same. The
-simulation model therefore uses the physical limit of three lanes, and four lanes are
+\paragraph{Three lanes} \rev{The simulation model allows at most three trucks at a
+block at once,} while ProSiT would read a capacity of four or five from the log. In
+the training log, 5.6\,\% of the RMG stops start while three other stops at the same
+block are in progress. \rev{The terminal considers three trucks at once a fair maximum
+load of a block for a simulation model (Section~\ref{sec:disc_stakeholders}).} The
+simulation model therefore uses \rev{this limit}, and four lanes are
 run only as a sensitivity analysis. The load profiles are compared only for the load
 states that three lanes allow.
 
@@ -768,7 +777,9 @@ The rule is evaluated in six scenarios that combine two factors.
 \item \textbf{Eligible blocks.} A delivery may move to a block within one block
 number of its observed block ($\pm 1$), within two ($\pm 2$), or to any block.
 Within one or two block numbers, the later retrieval towards the berth stays
-short. Any block is the upper bound and shows how much a completely free choice
+short. \rev{Every block can take every container, because all blocks have areas for
+reefer containers and admit the same classes of dangerous goods, so the rule needs no
+restriction by the type of container (Section~\ref{sec:disc_stakeholders}).} Any block is the upper bound and shows how much a completely free choice
 would add to a rule restricted to neighbouring blocks.
 \item \textbf{Demand.} The arrivals of the test period are replayed as observed,
 or compressed to an intensity of 1.2, which is equivalent to 20\,\% more trucks
