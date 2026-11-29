@@ -247,7 +247,7 @@ records of the handled containers.
 \texttt{n\_containers} & number of different containers of the visit \\
 \texttt{has\_hazardous}, \texttt{has\_reefer} & at least one hazardous or refrigerated container \\
 \texttt{full\_ratio} & share of full containers \\
-\texttt{visit\_complexity} & additive score that rates the effort of the visit for the terminal. It counts the stops and containers, one point for each full and each received container, two for each reefer or hazardous container, and extra points for mixed visits and mixed stops \\
+\texttt{visit\_complexity} & additive score that rates the effort of the visit for the terminal. It counts the stops and containers, one point for each full and each received container, two for each reefer or hazardous container, \rev{three for each full open-top or platform container, one for each container of 45 feet or more,} and extra points for mixed visits and mixed stops \\
 \bottomrule
 \end{tabularx}
 \caption{Case attributes of the simulation.}

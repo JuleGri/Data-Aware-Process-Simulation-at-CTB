@@ -36,6 +36,19 @@ only (Section~\ref{sec:res_discovery}).
 \input{tables/rq1_e1_conformance}
 
 \FloatBarrier
+\rev{Figure~\ref{fig:app_threshold} shows how often each training sequence occurs and
+where the coverage threshold of Section~\ref{sec:exp_discovery_eval} separates the
+required sequences from the long tail.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/discovery_prom/e1_split13apr_threshold.pdf}
+\caption{\rev{Training sequences by number of visits, with the coverage threshold of 0.1\,\%.}}
+\label{fig:app_threshold}
+% Figure: trucksimulation/process_discovery/plot_e1_threshold.py
+\end{figure}
+
+\FloatBarrier
 Table~\ref{tab:rq1_e2_audit} gives the rule audit of the three nets that pass the
 soundness and the coverage criterion (Section~\ref{sec:res_rules}).
 

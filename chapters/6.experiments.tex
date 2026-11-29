@@ -8,6 +8,12 @@ ProSiT can execute, a simulation model whose validity for its intended use is
 assessed, and the effect of a load-aware block allocation on the turnaround time.
 The configuration and the extensions of the simulation model are described in
 Chapter~\ref{chp:process_discovery_methodology}.
+\rev{The design follows three steps. The control flow is selected by criteria fixed on
+the training log (E1 to E3). The simulator is then validated for its intended use,
+component by component along the path of a truck, in the sense of the verification,
+conceptual validity and operational validity of Sargent \cite{Sargent2013Validation}
+(E4). Only within the validity established in this way is the block allocation
+evaluated (E5).}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Overview of the Experiments}
@@ -330,7 +336,10 @@ is equivalent to soundness \cite{Verbeek2001Woflan}. ProSiT requires a sound net
 least 0.1\,\% of the training visits. This is an admissibility rule for a
 simulation model, not a claim that rarer sequences are errors. The 17 required
 sequences cover 99\,\% of the 59,139 visits, and the threshold leaves out all 21
-sequences that occur only once. Like the cleaning
+sequences that occur only once. \rev{The threshold falls into the gap between the 17th
+sequence, with 78 visits, and the 18th, with 40 (Figure~\ref{fig:app_threshold} in
+Appendix~\ref{app:discovery_results}), so any threshold between 0.07 and 0.13\,\% gives
+the same required sequences.} Like the cleaning
 (Section~\ref{sec:cleaning_population}), the threshold shapes what the simulation
 can reproduce. The rare sequences are long visits, with a mean turnaround time of
 62 minutes against 37 minutes for all visits, and the simulation has to reproduce
@@ -538,6 +547,16 @@ time has the right level. The evaluation follows the three levels of Sargent
 conceptual validity and operational validity. Chapter~\ref{chp:results} reports the
 verification first, because the comparisons that follow rely on the extended
 simulator.
+
+\paragraph{\rev{Correction, not calibration}} \rev{No learned value is adjusted to the
+simulated output. The values that are fixed, the three lanes, the domain rules and the
+calendars, come from the physical process or from the terminal. A part of the
+simulator is changed only if a cause of an implausible behaviour is found in ProSiT's
+code or training data, if the change follows from the physical process, and if every
+value is then learned again with ProSiT's own functions, settings and random state. A
+change is kept because it removes such a cause, not because it improves a measure,
+and the final configuration is chosen on the training period by the rule of
+Section~\ref{sec:exp_e4_runs}. The remaining error is reported, not reduced further.}
 
 \subsection{Configurations}
 \label{sec:exp_e4_configs}
@@ -883,9 +902,9 @@ visits are prevented at two points and detected at a third. The rule audit admit
 only nets whose language respects the sequence rules, the simulator enforces the
 planned number of stops and the three lanes of a block, and every generated log is
 tested for violations of the domain rules. Leakage is limited, because only the
-attributes of the planned visit are used, which are known at Gate In. Whether a
-schedule was changed after Gate In is not recorded
-(Section~\ref{sec:disc_threats}). Every selection uses the training log, and its
+attributes of the planned visit are used, which are known at Gate In. \rev{The terminal
+confirmed that the planned stops and containers are fixed when the truck passes Gate In
+(Section~\ref{sec:disc_stakeholders}).} Every selection uses the training log, and its
 criteria were fixed before the runs they decide. The change between the training and the test period is
 addressed by comparing variants on the same period and by running the final
 configuration on the training period as well. The waiting at a block is counted

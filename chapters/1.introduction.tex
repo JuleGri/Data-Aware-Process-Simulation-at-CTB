@@ -84,7 +84,10 @@ is learned from event data, and to determine what it can support about the effec
 of a load-aware block allocation on the turnaround time. The Container Terminal Burchardkai is the case under
 study, and the allocation question is the intended use against which the model is
 assessed. The limitations of the simulation are results of this assessment and
-determine the scope of the conclusions for the terminal.
+determine the scope of the conclusions for the terminal. \rev{Through this case, the
+thesis also examines what data-aware process simulation needs where resources serve
+several cases at once under physical limits, and which limits remain because the event
+log does not record them.}
 
 \section{Research Questions}
 
@@ -111,15 +114,16 @@ second.
 \section{Contributions}
 
 The main contributions of this thesis are as follows.
-\begin{enumerate}
+\begin{enumerate}[itemsep=3pt, parsep=0pt, topsep=4pt]
 \item \textbf{A domain-constrained simulation model of CTB truck handling.} The
 model adds domain rules, a data-aware stop guard and the capacity of the yard blocks, knowledge
 that the event log does not contain, to a discovered control flow and data-aware
 parameters learned from the log. The simulation thereby respects the physical limits of the terminal.
 \item \textbf{An analysis of simulation errors and congestion sensitivity.} The
 simulation is validated per component and by its response to load, not only by its
-similarity to the log. This shows how the implementation, the resource semantics and
-the event data shape congestion at resources that serve several cases at once.
+similarity to the log. This shows \rev{which parts of data-aware simulation carry over to
+resources that serve several cases at once, which assumptions have to be adapted, and
+which limits remain because the event data do not record them.}
 \item \textbf{A conditional evaluation of a load-aware block allocation.} The
 allocation rule is evaluated in six scenarios of flexibility and demand, with criteria
 for interpreting the results fixed in advance. This gives conditional evidence of how such a rule
@@ -127,14 +131,10 @@ changes the frequency and severity of hours above the corridor and which trucks 
 the delays.
 \end{enumerate}
 
-
 The selected model, its learned decision trees and parameters and the extensions are
 documented in full, so that the model can be inspected
 (Chapter~\ref{chp:process_discovery_methodology} and
 Appendices~\ref{app:prosit_inventory} and~\ref{app:model_inspection}).
-
-
-
 
 The case study builds on existing discovery and simulation methods. It does not
 propose a new algorithm. Findings from this terminal can motivate further

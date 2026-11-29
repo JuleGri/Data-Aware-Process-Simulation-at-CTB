@@ -54,7 +54,11 @@ but not about the size of its effect at the terminal.}
 
 The thesis contributes a domain-constrained simulation model of CTB truck handling, an
 analysis of simulation errors and congestion sensitivity, and a conditional evaluation
-of a load-aware block allocation. The model is documented in full, so that it can be
+of a load-aware block allocation. \rev{Beyond the terminal, it identifies three checks for
+data-aware simulation of resources that serve several cases at once, whether training
+and simulation compute the workload in the same way, whether the waiting target matches
+the resource, and whether the learned durations cover the load that an intervention
+creates.} The model is documented in full, so that it can be
 inspected and extended (Appendices~\ref{app:prosit_inventory}
 and~\ref{app:model_inspection}).
 
@@ -67,8 +71,7 @@ event log records the time a truck spends at a block, not the use of its lanes a
 cranes, so waiting and handling cannot be fully separated. The domain knowledge was
 confirmed within the project\rev{, and the terminal judged the results plausible from
 its operational experience without comparing them with its own data}, so neither is
-an independent validation (Section\rev{s}~\ref{sec:disc_threats}\rev{
-and~\ref{sec:disc_stakeholders}}).
+an independent validation (Section\rev{s}~\ref{sec:disc_threats} \rev{and~\ref{sec:disc_stakeholders}}).
 
 \section{Future Work}
 \label{sec:future_work}

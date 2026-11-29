@@ -192,7 +192,7 @@ their size by rejecting frequent behaviour. ILP 0.00, for example, has six place
 fits 40.8\,\% of the training visits. The smallest admissible net, ILP 1.00, is small
 because a single state for all stops allows every sequence of stops, including
 visits that no truck can perform. \rev{Within the discovery grid, a} selection by
-simplicity would therefore have given up coverage or the domain rules. \rev{Simplicity is therefore assessed on two levels. The behaviour of the selected
+simplicity would therefore have given up coverage or the domain rules. \rev{Simplicity is assessed on two levels. The behaviour of the selected
 net cannot be made simpler without a loss. Its representation, in contrast, can be
 simplified without changing the language.} The silent transitions of HM 0.7 come from
 the conversion of the causal net of the Heuristics Miner into a Petri net, in which
@@ -362,7 +362,7 @@ of the held-out visits. It fits 99.1\,\% of the test visits at a test precision 
 0.995, and the test visits it accepts have nearly the same mean turnaround time as
 all test visits (40.9 against 41.2 minutes). Its generalisation to sequences that do
 not occur in training is limited, because it accepts only 2 of the 16 new test
-sequences\rev{ (0.13)} \cite{Aalst2016}. The answer holds for the tested configurations of four
+sequences \rev{(0.13)} \cite{Aalst2016}. The answer holds for the tested configurations of four
 miner families, the coverage threshold of 0.1\,\% and the domain rules of
 Table~\ref{tab:domain_rules}.
 
@@ -739,7 +739,7 @@ variation between weeks (gaps 0.8 and 1.0 minutes), and the cycle-time distance 
 3.9 minutes lies within the difference between the training and the test log
 (5.5 minutes), though not within the variation between two real weeks (at most
 3.1 minutes). On the test period, the cycle-time distance is 8.0
-minutes\rev{ (Figure~\ref{fig:sim_ttt_curve}). The simulated visits are shorter at every
+minutes \rev{(Figure~\ref{fig:sim_ttt_curve}). The simulated visits are shorter at every
 point of the distribution, by about 3 minutes in the shortest quarter and by 21 to 34
 minutes in the longest tenth, which makes up almost a third of the distance. The two
 curves cross at 37 minutes, just above the corridor, so that 33.5 instead of
@@ -905,6 +905,10 @@ crane, so the slowest states are not reproduced.
 test period took longer
 at every load, which no model learned on the training period can know.
 \end{itemize}
+\rev{The first two kinds of causes can be corrected in the simulator. The last two
+cannot, because the information is not in the event log or not in the training
+period, and they mark the limit of what a model learned from these data can
+reproduce.}
 The demand and the control flow play a smaller part. The answer is conditional on
 the replayed arrivals and blocks and holds for the turnaround time and its parts.
 
