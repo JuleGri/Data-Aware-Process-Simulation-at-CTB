@@ -36,7 +36,7 @@ penalty (Table~\ref{tab:rq3_grid_mechanism}). Under heavy congestion, the receiv
 blocks thus take on part of the load that they relieve elsewhere.
 
 \paragraph{\rev{Where the model can be trusted.}} \rev{The waiting-time trees learn longer
-waits for longer queues, and the leaves for long queues rest on few training stops. At
+waits for longer queues, and the leaves for long queues result from few training stops. At
 block T13, a truck waits 7 minutes on average when at most one truck waits before it,
 12 minutes when two do, and 101 minutes when eight or more do, a value learned from 57
 stops (Figure~\ref{fig:sim_tree_waiting}). In the simulation, such a wait keeps the truck
@@ -60,8 +60,8 @@ size and its effect under heavy congestion do not.}
 at the terminal, namely the driving to another block, a later rehandling of the
 container and the constraints of the yard plan, which can make the real effect
 smaller. \rev{According to the terminal, a move lengthens the driving only slightly,
-every block can take every container, and a rehandling arises only when a delivery is
-moved to a particularly full block (Appendix~\ref{app:interview_clarification}).} \rev{The underestimated slowdown of the stops can bias the effect in two ways. Through
+every block can take every container, and a rehandling arises mostly only when a delivery is
+moved to a rather full block (Appendix~\ref{app:interview_clarification}).} \rev{The underestimated slowdown of the stops can bias the effect in two ways. Through
 the slope, a steeper slowdown makes the relief at the full blocks larger. In the
 robustness run with a stronger slowdown, the rule removes more hours above the
 corridor (14.7 against 10.5 percentage points), and the trucks at the receiving blocks
@@ -72,10 +72,10 @@ them into the corridor, while a real hour would remain above it. The second bias
 the simulated reduction of the frequency too favourable, as the terminal expects
 (Appendix~\ref{app:interview_scenario}), the first works against it, and the model
 cannot tell which prevails at the terminal.} The supported
-statement is therefore conditional. If the waiting at a full block arises as in the
+statement is therefore conditional. If the waiting at a full block appears as in the
 model, if eligible blocks exist and if a move costs little, then moving deliveries away
 from blocks that three trucks are already heading to shortens the long visits and
-lowers the share of hours above the corridor. Whether these conditions hold at CTB
+lowers the share of hours above the corridor. Whether these conditions hold in real operations at the CTB
 would have to be shown by a pilot. Only the upper bound of the corridor can be
 evaluated, because the model does not contain the waterside, with which the trucks
 share the cranes and the equipment of every handling area
@@ -121,12 +121,12 @@ the service time is counted (Appendix~\ref{app:verification}).
 \section{Discovery Metrics and Simulation Behaviour}
 \label{sec:disc_metrics}
 
-Conformance metrics anticipated the simulation only in part
+Conformance metrics anticipated the simulation quality only partially
 (Section~\ref{sec:res_rq1}). The reason lies in how ProSiT uses a net. It learns its
 routing from the observed visits \cite{Vinci2026prosit}, so behaviour that a net
 permits but the log never shows is rarely generated, and precision matters mainly for
 very permissive nets. A sequence that a net rejects, in contrast, is never generated,
-which is why coverage mattered throughout. \rev{Generalisation entered the comparison, but
+which is why coverage mattered throughout the net selection. \rev{Generalisation entered the comparison, but
 the nets that generalised more did so by permitting visits that no truck can perform,
 and among the most precise nets HM 0.7 generalised best. According to the terminal, the six training weeks cover the
 relevant behaviour, and a sequence that did not occur in them is so rare that the
@@ -153,7 +153,7 @@ branches give nearly the same turnaround time (Section~\ref{sec:res_e4_nets}). T
 discovered control flow is a necessary basis of the simulation, but not the source of
 its remaining error.
 
-\paragraph{Simplicity and the analyst.} Simplicity was not used for the selection,
+\paragraph{Simplicity and the analyst.} Simplicity was not prioritized for the selection,
 because \rev{in the evaluated discovery grid} a small net obtains its size either by rejecting frequent
 sequences or by allowing every sequence of stops (Section~\ref{sec:res_rules}). The
 selected net has a cost for the analyst, however. With 34 silent transitions, HM 0.7
@@ -168,7 +168,7 @@ already cover the frequent behaviour and respect the domain rules.
 
 For model selection in simulation studies, this suggests an order. \rev{The usual
 trade-off of fitness and precision shows which nets are the best compromises, but it
-does not choose among them, and an admissible net need not be one of them. The choice
+does not choose among them. The choice
 then follows} the coverage
 of the frequent behaviour, then the domain rules and precision, then a check of how
 the net expresses its decisions, and finally a validation component by component in
