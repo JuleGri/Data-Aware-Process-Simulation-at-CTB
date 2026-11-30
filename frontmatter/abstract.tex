@@ -15,10 +15,12 @@ precision on the training log, with generalisation assessed separately on the te
 Soundness, coverage of frequent sequences and compliance with domain rules developed
 with the terminal determined their suitability for simulation. Of the three candidates
 meeting soundness and coverage requirements, only HM 0.7 satisfied the audited
-control-flow rules. The selected net was used as discovered, with a separate data guard
-to prevent extensive visits, by enforcing the planned number of stops during simulation. ProSiT's resource mechanisms
-were corrected and adapted to represent three lanes per block and load-dependent
-waiting and service times. The resulting model was evaluated against the test period
+control-flow rules. The selected net was used as discovered, with a separate guard
+enforcing the planned number of stops during simulation. As the study evaluates
+data-aware simulation in this setting rather than ProSiT itself, ProSiT's resource
+mechanisms were aligned with the physical limits of the terminal, three lanes per block
+with waiting and service times that depend on the load of a block, while all values
+remain learned from the event log. The resulting model was evaluated against the test period
 using explicit acceptance criteria, followed by six allocation scenarios and a terminal
 review.}
 
