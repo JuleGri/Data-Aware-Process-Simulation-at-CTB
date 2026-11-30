@@ -12,7 +12,7 @@ log of six weeks and a test log of the following 18 days. The terminal aims at
 a mean turnaround time between 25 and 35 minutes. \rev{Evaluated per hour, as in this
 study, the mean exceeds this corridor} in more than half of the hours of the test period.
 
-\rev{Nineteen Petri nets, discovered from four algorithm families, were evaluated in two phases with criteria fixed on the training log. The first compares fitness and precision, and the second admits only sound nets that accept every frequent sequence. Two of the three admissible nets permit visits that break the domain rules, which an audit of their languages revealed and fitness and precision did not. The selected Heuristics Miner net, used as discovered and combined with a guard on the planned number of stops, allows every operationally required sequence and no physically impossible visit.}
+\rev{Nineteen Petri nets, discovered from four algorithm families, were evaluated in two phases. The first compares fitness and precision, and the second admits only sound nets that accept every frequent sequence. Two of the three admissible nets permit visits that break the domain rules, which an audit of their languages revealed and fitness and precision did not. The selected Heuristics Miner net, used as discovered and combined with a guard on the planned number of stops, allows every operationally required sequence and no physically impossible visit.}
 
 As fitted, the simulation overestimates the turnaround time strongly, because its
 learned block choice concentrates the trucks on a single block. An analysis along the
@@ -30,8 +30,8 @@ moves deliveries at the entry gate away from automatic storage blocks that three
 are already heading to and lowers the share of hours with a mean turnaround time above
 35 minutes in every scenario.} \rev{With 20\,\% more trucks, the effect on how far these hours exceed the corridor
 becomes uncertain. The wider rules then move part of the waiting to the trucks at the
-receiving blocks. The rule restricted to neighbouring blocks avoids this and is a
+receiving blocks. The rule restricted to neighboring blocks avoids this and is a
 promising candidate, though not an established best rule.} \rev{The domain rules were worked out with the terminal, which in an interview
-confirmed the decision point of the allocation and found the reproduced behaviour and
+confirmed the decision point of the allocation and found the reproduced behavior and
 the direction of the effect plausible}. The result is a set of hypotheses for a pilot at the terminal, not a validated
 improvement.

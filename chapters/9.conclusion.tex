@@ -77,7 +77,7 @@ and~\ref{app:model_inspection}).
 the data, in what the simulation framework can learn from them, in the validity of the
 results and in how far they could be validated.}
 
-\paragraph{\rev{Data.}} \rev{The event log is case-centric. Each truck visit is one case,
+ \rev{The event log is case-centric. Each truck visit is one case,
 and its attributes describe the visit as a whole, as ProSiT requires. For a visit with
 several stops, the containers of each stop are not attributes of that stop, so the
 effect of the concrete load of a stop on its duration cannot be learned separately.
@@ -88,7 +88,7 @@ separated. The data cover one terminal and eight and a half weeks in spring 2026
 timestamps are floored to the minute, and the cleaning removed visits with incomplete
 records.}
 
-\paragraph{\rev{Simulation framework.}} \rev{The data-aware models that ProSiT learns carry
+\rev{The data-aware models that ProSiT learns carry
 the replayed operation, but its learned inputs do not generate the busy days. The
 arrival model describes the average week, and the learned block choice does not know
 which blocks are busy on a given day. The evaluation therefore replays the observed
@@ -99,7 +99,7 @@ Table~\ref{tab:sim_adaptations}, which are written for this version. The learned
 depend on the depth of the trees, and their leaves for long queues rest on few
 training stops, so results under heavy congestion cannot be trusted.}
 
-\paragraph{\rev{Validity of the results.}} \rev{The final configuration reproduces less
+ \rev{The final configuration reproduces less
 than half of the hours above the corridor and misses acceptance criterion 2. The
 evaluation of the allocation rule is therefore a what-if demonstration, which shows the
 direction and the mechanism of an effect, not its size at the terminal. No data from
@@ -108,7 +108,7 @@ modelled, and whether the learned relations between load and waiting hold when t
 allocation changes cannot be tested with these data. The discovery grid is bounded,
 and the selected net is the best choice of this grid for this log.}
 
-\paragraph{\rev{Validation.}} The domain knowledge \rev{came from}
+The domain knowledge \rev{came from}
 within the project\rev{, and the terminal judged the results plausible from
 its operational experience without comparing them with its own data}, so neither is
 an independent validation (Section\rev{s}~\ref{sec:disc_threats} \rev{and~\ref{sec:disc_stakeholders}}).
