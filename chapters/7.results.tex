@@ -16,8 +16,23 @@ given in Appendix~\ref{app:sim_results}.
 \label{sec:res_part_controlflow}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\rev{The results of RQ1 follow the selection scheme of Section~\ref{sec:exp_discovery_eval}
+in four steps. Phase 1 evaluates every discovered net as a model of the training log.
+It compares the nets by fitness and precision and marks the nets on the front, the
+best trade-offs between the two. Generalisation and simplicity are reported but do not
+enter the selection. Phase 2 checks whether a net can serve as the control flow of the
+simulation. A net is \emph{admissible} if it is sound and accepts every sequence that
+makes up at least 0.1\,\% of the training visits. The rule audit of E2 then checks
+whether the language of an admissible net respects the domain rules. Among the nets
+that meet all three criteria, soundness, coverage and the domain rules, the most
+precise one is selected. Finally, E3 simulates the selected net and nets that fail a
+criterion, to test whether the criteria anticipate what a net does in the simulator.
+Section~\ref{sec:res_discovery} reports both phases, Section~\ref{sec:res_rules} the
+rule audit and the selection, Section~\ref{sec:res_baseline} the simulation, and
+Section~\ref{sec:res_rq1} answers RQ1.}
+
 Of the 19 discovered nets, \rev{five sound nets lie on the front of fitness and
-precision, and three sound nets} accept every frequent sequence, IM
+precision, and three sound nets} \rev{are admissible, because they} accept every frequent sequence, IM
 0.0, HM 0.7 and ILP 1.00. \rev{Precision is high for most nets},
 because the visits are short and repetitive. The other sound nets reject frequent
 sequences, the filtered Inductive Miner nets among them the most frequent
@@ -26,8 +41,7 @@ and in the simulator both generate overlapping stops of one truck. HM 0.7 respec
 the domain rules and, with a guard on the planned number of stops that acts on its
 silent transitions, reproduces the stop structure of the training log. It covers
 almost all held-out visits, while its generalisation to sequences that do not occur
-in training is limited. The section covers the discovery (E1), the rule audit (E2)
-and the simulation of the discovered nets (E3).
+in training is limited.
 
 \subsection{Discovery Results}
 \label{sec:res_discovery}
@@ -80,7 +94,12 @@ IMf 0.1 to 0.3 raises the precision only to 0.897 to 0.914, while 3.5 to 5.0\,\%
 the visits no longer fit. None of the three Alpha nets is sound, so their values are
 a diagnostic only. Generalisation separates the nets in the opposite direction. Of
 the 16 new test sequences, ILP 1.00 accepts all, IM 0.0 13, and the Heuristics nets
-at most 2\rev{, a generalisation of 1.00, 0.81 and at most 0.13}. On the test log, the precision of the nets that replay more than 90\,\% of
+at most 2\rev{, a generalisation of 1.00, 0.81 and at most 0.13. The 16 new sequences
+make up only 0.05\,\% of the test visits. According to the terminal, the six training
+weeks cover the relevant behaviour, and a sequence that did not occur in them is so
+rare that the model need not represent it (Appendix~\ref{app:interview_cf}). The new
+sequences therefore carry almost no weight in the evaluation of the terminal
+operations}. On the test log, the precision of the nets that replay more than 90\,\% of
 the visits changes by at most 0.015.
 
 \rev{Five sound nets lie on the front of fitness and precision
@@ -129,9 +148,9 @@ is 0.991 to 0.994}.
 \label{fig:res_e1_variant_coverage}
 \end{figure}
 
-\paragraph{Admissibility.}
+\paragraph{\rev{Admissible nets.}}
 \label{sec:res_e1_gates}
-The soundness criterion removes the three Alpha nets. The coverage criterion is met
+\rev{Phase 2 decides which nets are admissible.} The soundness criterion removes the three Alpha nets. The coverage criterion is met
 by IM 0.0, HM 0.7 and ILP 1.00. ILP 0.95, HM 0.8 and HM 0.9 fail it by one to three
 frequent sequences. \rev{Two of the three admissible nets, IM 0.0 and HM 0.7, lie
 on the front. ILP 1.00 is admissible but lies off the front, because IM 0.0 reaches
@@ -396,15 +415,33 @@ of a net for simulation.
 %   observed blocks b3x, capacity at start c1x, lane-free waiting c3x, four lanes c4x, whole delay c5x, final d3x,
 %   final on the training period f0, generative eG.
 
+\rev{The results of RQ2 follow the validation scheme of Section~\ref{sec:exp_e4_design}.
+The simulation model is evaluated for its intended use, the evaluation of the
+allocation rule in E5, on the three levels of Sargent \cite{Sargent2013Validation}.
+The aim is not to rate ProSiT, but to find out what such a simulation needs in this
+setting. Verification checks with five tests fixed in advance whether the extended
+simulator does what it is designed to do. Conceptual validity checks whether the
+features, leaves and targets of the learned models are plausible for the terminal.
+Operational validity compares the generated logs with the observed log from four
+perspectives, the turnaround time, where the time is spent, the physical constraints
+and the response to load. The error of the base model is attributed along the path of
+the truck, from the demand and the block allocation to the queue at the block and the
+service, and each step changes one part of the simulator. Among the configurations
+without rule violations and with never more than three trucks at a block, the one with
+the smallest sum of the profile gaps on the training period becomes the final
+configuration. On the test period, it is checked against four acceptance criteria
+fixed in advance, physical admissibility, response to load, extreme condition and
+level. Only if criteria 1 to 3 hold does E5 estimate the size of an effect. Otherwise
+E5 is a what-if demonstration. Section~\ref{sec:res_e4_verification} reports the
+verification, Section~\ref{sec:res_e4_start} the base model, its learned models and the
+sources of its error, Section~\ref{sec:res_e4_chain} the effects of the extensions and
+the choice of the final configuration, Section~\ref{sec:res_e4_acceptance} the
+acceptance criteria, Section~\ref{sec:res_learned} what the final configuration
+learned, Section~\ref{sec:res_e4_sensitivity} the sensitivity analysis, and
+Section~\ref{sec:res_rq2} answers RQ2.}
+
 The extended model reproduces the turnaround time of normal hours and the increase of
-the waiting with the load of a block, but it underestimates severe congestion. E4
-examines how far the simulation reproduces the turnaround time and its response to
-load at the capacity-limited blocks (Section~\ref{sec:exp_e4_design}). The aim is
-not to rate ProSiT, but to find out what such a simulation needs in this setting.
-The section first reports the verification of the extended simulator. It then
-describes the performance of the base model and the sources of its error, the effects
-of the extensions, the validation of the resulting model for its intended use, and
-the sensitivity of this result to alternative assumptions.
+the waiting with the load of a block, but it underestimates severe congestion.
 
 The extensions of the simulation model (Table~\ref{tab:sim_adaptations}) are switches
 in ProSiT's simulator. The base model is ProSiT 1.0.4 as fitted in E3, with the stop
@@ -927,6 +964,28 @@ the replayed arrivals and blocks and holds for the turnaround time and its parts
 %   (s0i 8.6 % of the hours, max 174.6 min; observed test 5.0 %, max 85.2 min). The baseline s0 equals the E4 log d3x
 %   for every common seed.
 
+\rev{The results of RQ3 follow the scenario design of Section~\ref{sec:exp_policy}. At
+Gate In, the allocation rule moves an RMG delivery from a block to which three or more
+trucks are heading to the eligible block with the lowest committed load. It is
+evaluated in six scenarios that combine the eligible blocks, within one or two block
+numbers or any block, with the demand, replayed as observed or with 20\,\% more
+trucks. Each scenario is compared with a baseline of the same demand that keeps the
+observed blocks, and every effect is the difference to this baseline for the same
+seed, averaged over ten seeds and reported with a 95\,\% $t$-interval. The primary
+measure is the change of the share of hours whose mean turnaround time lies above
+35 minutes, together with the change of the minutes above 35 per hour. Further
+measures show the mechanism of the rule, how the change is distributed over groups of
+visits and how many deliveries the rule moves. Robustness runs repeat the scenario
+with $\pm 2$ under changes of the model that address the weaknesses found in E4.
+Because the final configuration does not meet acceptance criterion 2
+(Section~\ref{sec:res_e4_acceptance}), E5 is a what-if demonstration. It states the
+direction and the mechanism of an effect, and its effect sizes are values of the
+model, not estimates for the terminal. Section~\ref{sec:res_s1_kpi} reports the effects
+on the hourly corridor, Section~\ref{sec:res_s1_mechanism} the mechanism and the
+effects across truck groups, Section~\ref{sec:res_s1_contrasts} the direct comparison
+of the rules, Section~\ref{sec:res_s1_sensitivity} the robustness runs, and
+Section~\ref{sec:res_rq3} answers RQ3.}
+
 In the model, moving deliveries away from full blocks at Gate In lowers how often the
 hourly mean turnaround time exceeds 35 minutes, in every scenario. Whether it also
 lowers how far these hours exceed it, and whether other trucks pay for the gain,
@@ -934,7 +993,6 @@ depends on the demand and on how far a delivery may move. All effects are values
 model that reproduces less than half of the hours above the corridor
 (Section~\ref{sec:res_e4_acceptance}).
 
-Each scenario is compared with the simulated baseline of the same seed and demand.
 As a verification, the baseline with
 replayed demand generates the same log as the final configuration of E4 for every
 common seed.

@@ -126,7 +126,12 @@ Conformance metrics anticipated the simulation only in part
 routing from the observed visits \cite{Vinci2026prosit}, so behaviour that a net
 permits but the log never shows is rarely generated, and precision matters mainly for
 very permissive nets. A sequence that a net rejects, in contrast, is never generated,
-which is why coverage mattered throughout.
+which is why coverage mattered throughout. \rev{Generalisation was reported but not
+used for the selection. According to the terminal, the six training weeks cover the
+relevant behaviour, and a sequence that did not occur in them is so rare that the
+model need not represent it (Appendix~\ref{app:interview_cf}). The 16 new sequences of
+the test period make up 0.05\,\% of its visits and carry almost no weight in the
+evaluation of the terminal operations.}
 
 The structure of a net matters in a way that no measure on its language shows. ProSiT
 learns each routing weight from the case attributes and the history of the case, not
@@ -171,7 +176,12 @@ simulation methodology rather than on conformance measures alone
 \cite{Sulis2026SimulationReview}, and with the critique of precision measures
 \cite{Tax2018Imprecisions} and of log-similarity evaluation
 \cite{Oezdemir2025RethinkingBPS}. The evidence comes from one process with a simple
-control flow and one discovery grid. It shows that the metrics can fail to anticipate
+control flow and one discovery grid. \rev{The selected net is therefore the best choice
+of this grid for this log, not a recommendation of the Heuristics Miner or of HM 0.7
+for logistics processes in general. It fits because a truck performs its stops one
+after another, so that a net without parallel branches suffices. A process in which a
+case performs activities in parallel may need a different miner. What transfers is
+the order of the selection, not the selected net.} It shows that the metrics can fail to anticipate
 the simulation, not how often they do.
 
 \section{Data-Aware Simulation in a Physical Logistics Process}

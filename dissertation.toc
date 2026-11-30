@@ -46,7 +46,7 @@
 \contentsline {subsection}{\numberline {2.6.3}Execution of a Simulated Case}{25}{subsection.2.6.3}%
 \contentsline {subsection}{\numberline {2.6.4}Hyperparameters}{27}{subsection.2.6.4}%
 \contentsline {paragraph}{Tree depth and leaf size}{27}{subsection.2.6.4}%
-\contentsline {paragraph}{Case attributes}{27}{subsection.2.6.4}%
+\contentsline {paragraph}{Case attributes}{28}{subsection.2.6.4}%
 \contentsline {paragraph}{Workload features}{28}{subsection.2.6.4}%
 \contentsline {paragraph}{Multitasking}{28}{subsection.2.6.4}%
 \contentsline {paragraph}{Calendars and random numbers}{28}{subsection.2.6.4}%
@@ -141,121 +141,121 @@
 \contentsline {chapter}{\numberline {6}Results}{74}{chapter.6}%
 \contentsline {section}{\numberline {6.1}Control-Flow Model Selection and Evaluation}{74}{section.6.1}%
 \contentsline {subsection}{\numberline {6.1.1}Discovery Results}{75}{subsection.6.1.1}%
-\contentsline {paragraph}{\rev {Phase 1, quality of the nets.}}{76}{table.caption.30}%
+\contentsline {paragraph}{\rev {Phase 1, quality of the nets.}}{75}{table.caption.30}%
 \contentsline {paragraph}{\rev {Phase 2, suitability for simulation.}}{77}{figure.caption.31}%
-\contentsline {paragraph}{Admissibility.}{77}{figure.caption.32}%
+\contentsline {paragraph}{\rev {Admissible nets.}}{78}{figure.caption.32}%
 \contentsline {subsection}{\numberline {6.1.2}Domain-Rule Compliance and Model Selection}{79}{subsection.6.1.2}%
-\contentsline {subsection}{\numberline {6.1.3}Simulated Behaviour and the Stop Guard}{80}{subsection.6.1.3}%
-\contentsline {paragraph}{The selected net without a guard.}{81}{table.caption.35}%
-\contentsline {paragraph}{The simple guard.}{81}{table.caption.35}%
-\contentsline {paragraph}{The look-ahead stop guard.}{82}{table.caption.35}%
+\contentsline {subsection}{\numberline {6.1.3}Simulated Behaviour and the Stop Guard}{82}{subsection.6.1.3}%
+\contentsline {paragraph}{The selected net without a guard.}{82}{table.caption.35}%
+\contentsline {paragraph}{The simple guard.}{83}{table.caption.35}%
+\contentsline {paragraph}{The look-ahead stop guard.}{83}{table.caption.35}%
 \contentsline {paragraph}{Nets that fail a criterion.}{83}{table.caption.35}%
-\contentsline {paragraph}{Turnaround time.}{83}{table.caption.35}%
-\contentsline {subsection}{\numberline {6.1.4}Answer to RQ1}{83}{subsection.6.1.4}%
-\contentsline {section}{\numberline {6.2}Simulation Validation and Error Analysis}{84}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Verification of the Extended Simulator}{85}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Baseline Performance and Sources of Error}{85}{subsection.6.2.2}%
-\contentsline {paragraph}{Block choice.}{86}{subsection.6.2.2}%
-\contentsline {paragraph}{Waiting time.}{86}{subsection.6.2.2}%
-\contentsline {paragraph}{Execution time and capacity.}{87}{figure.caption.36}%
-\contentsline {subsection}{\numberline {6.2.3}Effects of the Extensions}{88}{subsection.6.2.3}%
-\contentsline {paragraph}{Counting.}{88}{figure.caption.39}%
-\contentsline {paragraph}{Block allocation.}{89}{figure.caption.39}%
-\contentsline {paragraph}{Queue at the block.}{89}{figure.caption.39}%
-\contentsline {paragraph}{Service under load.}{90}{figure.caption.39}%
-\contentsline {paragraph}{Choice of the final configuration.}{91}{figure.caption.39}%
-\contentsline {paragraph}{Necessity of each extension.}{91}{figure.caption.39}%
-\contentsline {paragraph}{The correction of version 1.0.5 alone.}{91}{figure.caption.39}%
-\contentsline {subsection}{\numberline {6.2.4}Validation for the Intended Use}{91}{subsection.6.2.4}%
-\contentsline {paragraph}{Where the remaining error lies.}{93}{table.caption.41}%
-\contentsline {paragraph}{Training and test period.}{93}{figure.caption.43}%
-\contentsline {paragraph}{The model error.}{94}{figure.caption.44}%
-\contentsline {subsection}{\numberline {6.2.5}\rev {What the Simulation Model Learned}}{96}{subsection.6.2.5}%
-\contentsline {subsection}{\numberline {6.2.6}Sensitivity Analysis}{96}{subsection.6.2.6}%
-\contentsline {paragraph}{Tree depth.}{96}{table.caption.46}%
-\contentsline {paragraph}{Other nets.}{98}{table.caption.46}%
-\contentsline {paragraph}{Generated inputs.}{99}{table.caption.46}%
-\contentsline {subsection}{\numberline {6.2.7}Answer to RQ2}{99}{subsection.6.2.7}%
-\contentsline {section}{\numberline {6.3}Evaluation of Load-Aware Block Allocation}{100}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Effects on Terminal-Level Performance}{100}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Effects Across Truck Groups}{101}{subsection.6.3.2}%
-\contentsline {paragraph}{Mechanism.}{102}{table.caption.48}%
-\contentsline {subsection}{\numberline {6.3.3}Comparison of Allocation Rules}{102}{subsection.6.3.3}%
-\contentsline {subsection}{\numberline {6.3.4}Sensitivity of Scenario Results}{103}{subsection.6.3.4}%
-\contentsline {subsection}{\numberline {6.3.5}Answer to RQ3}{104}{subsection.6.3.5}%
-\contentsline {chapter}{\numberline {7}Discussion}{106}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Adequacy for the Intended Use}{106}{section.7.1}%
-\contentsline {paragraph}{Mechanism, not size of the effect.}{106}{section.7.1}%
-\contentsline {paragraph}{\rev {Where the model can be trusted.}}{107}{section.7.1}%
-\contentsline {paragraph}{What the model leaves out.}{107}{section.7.1}%
-\contentsline {paragraph}{Model error and drift.}{108}{section.7.1}%
-\contentsline {paragraph}{Delays after the last stop.}{108}{section.7.1}%
-\contentsline {paragraph}{Conditions of the result.}{109}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Discovery Metrics and Simulation Behaviour}{109}{section.7.2}%
-\contentsline {paragraph}{Simplicity and the analyst.}{109}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Data-Aware Simulation in a Physical Logistics Process}{110}{section.7.3}%
-\contentsline {paragraph}{What transfers.}{110}{section.7.3}%
-\contentsline {paragraph}{What does not transfer directly.}{110}{section.7.3}%
-\contentsline {paragraph}{What had to be added.}{111}{section.7.3}%
-\contentsline {paragraph}{What a case-centric log cannot show.}{111}{section.7.3}%
-\contentsline {paragraph}{Beyond the terminal.}{112}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Threats to Validity}{112}{section.7.4}%
-\contentsline {subsection}{\numberline {7.4.1}Construct Validity}{112}{subsection.7.4.1}%
-\contentsline {paragraph}{What a stop measures.}{112}{subsection.7.4.1}%
-\contentsline {paragraph}{Cleaning and thresholds.}{112}{subsection.7.4.1}%
-\contentsline {paragraph}{The KPI.}{113}{subsection.7.4.1}%
-\contentsline {paragraph}{The case attributes.}{113}{subsection.7.4.1}%
-\contentsline {subsection}{\numberline {7.4.2}Internal Validity}{113}{subsection.7.4.2}%
-\contentsline {paragraph}{Retrospective hold-out.}{113}{subsection.7.4.2}%
-\contentsline {paragraph}{Own code.}{113}{subsection.7.4.2}%
-\contentsline {subsection}{\numberline {7.4.3}External Validity}{113}{subsection.7.4.3}%
-\contentsline {subsection}{\numberline {7.4.4}Conclusion Validity}{114}{subsection.7.4.4}%
-\contentsline {section}{\numberline {7.5}Domain Knowledge \rev {and Assessment of the Results}}{114}{section.7.5}%
-\contentsline {section}{\numberline {7.6}Implications for Practice}{117}{section.7.6}%
-\contentsline {paragraph}{Where the time is lost.}{117}{section.7.6}%
-\contentsline {paragraph}{What a block allocation can do.}{117}{section.7.6}%
-\contentsline {paragraph}{What would be needed before acting.}{118}{section.7.6}%
-\contentsline {chapter}{\numberline {8}Conclusion}{119}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Answers to the Research Questions}{119}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Contributions}{120}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Limitations}{121}{section.8.3}%
-\contentsline {section}{\numberline {8.4}Future Work}{121}{section.8.4}%
-\contentsline {chapter}{\numberline {A}\rev {Interview on the Validation of the Results}}{122}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Control Flow and Coverage Threshold}{122}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Plausibility of the Final Simulation Model}{124}{section.A.2}%
-\contentsline {section}{\numberline {A.3}The Optimisation Scenario}{125}{section.A.3}%
-\contentsline {section}{\numberline {A.4}Additional Operational Clarification}{127}{section.A.4}%
-\contentsline {chapter}{\numberline {B}Observed Truck-Visit \rev {Behaviour}}{129}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Data Sources}{129}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Disruption Episodes}{130}{section.B.2}%
-\contentsline {section}{\numberline {B.3}Differences between Training and Test Period}{130}{section.B.3}%
-\contentsline {section}{\numberline {B.4}Visits Longer Than 35 Minutes}{131}{section.B.4}%
-\contentsline {chapter}{\numberline {C}Discovered Nets, Conformance and Rule Audit}{134}{appendix.C}%
-\contentsline {section}{\numberline {C.1}Control-Flow Representation}{138}{section.C.1}%
-\contentsline {chapter}{\numberline {D}Additional Simulation Results}{139}{appendix.D}%
-\contentsline {section}{\numberline {D.1}Measures and Configurations of E4}{139}{section.D.1}%
-\contentsline {section}{\numberline {D.2}Details of the Verification Tests}{142}{section.D.2}%
-\contentsline {paragraph}{Simulator extensions.}{142}{section.D.2}%
-\contentsline {paragraph}{Retraining.}{142}{section.D.2}%
-\contentsline {paragraph}{Replayed demand.}{142}{section.D.2}%
-\contentsline {paragraph}{Domain rules.}{142}{section.D.2}%
-\contentsline {paragraph}{Count of stops in progress.}{142}{section.D.2}%
-\contentsline {paragraph}{Load feature of the execution time.}{142}{section.D.2}%
-\contentsline {section}{\numberline {D.3}Error Attribution Along the Path of the Truck}{143}{section.D.3}%
-\contentsline {paragraph}{Enabling times in loops.}{143}{table.caption.62}%
-\contentsline {section}{\numberline {D.4}Further Results of the Allocation Rule}{144}{section.D.4}%
-\contentsline {chapter}{\numberline {E}ProSiT Model Inventory}{148}{appendix.E}%
-\contentsline {section}{\numberline {E.1}Settings, Versions and Inputs}{148}{section.E.1}%
-\contentsline {section}{\numberline {E.2}Parameters of a ProSiT Model}{149}{section.E.2}%
-\contentsline {section}{\numberline {E.3}Learned Models}{150}{section.E.3}%
-\contentsline {section}{\numberline {E.4}Calendars and Capacities}{159}{section.E.4}%
-\contentsline {section}{\numberline {E.5}Discovered Models}{160}{section.E.5}%
-\contentsline {chapter}{\numberline {F}Implementation and Traceability}{161}{appendix.F}%
-\contentsline {section}{\numberline {F.1}Environments and Inputs}{161}{section.F.1}%
-\contentsline {section}{\numberline {F.2}Fitted Models and Simulation Runs}{162}{section.F.2}%
-\contentsline {section}{\numberline {F.3}Implementation of the Extensions}{162}{section.F.3}%
-\contentsline {paragraph}{Settings in the fitted model}{162}{section.F.3}%
-\contentsline {paragraph}{Retrained predictive parameters}{162}{section.F.3}%
-\contentsline {paragraph}{Simulator}{163}{section.F.3}%
-\contentsline {section}{\numberline {F.4}Sources of the Tables and Figures}{163}{section.F.4}%
-\contentsline {chapter}{References}{166}{section*.75}%
+\contentsline {paragraph}{Turnaround time.}{84}{table.caption.35}%
+\contentsline {subsection}{\numberline {6.1.4}Answer to RQ1}{84}{subsection.6.1.4}%
+\contentsline {section}{\numberline {6.2}Simulation Validation and Error Analysis}{85}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Verification of the Extended Simulator}{86}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Baseline Performance and Sources of Error}{86}{subsection.6.2.2}%
+\contentsline {paragraph}{Block choice.}{87}{subsection.6.2.2}%
+\contentsline {paragraph}{Waiting time.}{88}{subsection.6.2.2}%
+\contentsline {paragraph}{Execution time and capacity.}{88}{figure.caption.36}%
+\contentsline {subsection}{\numberline {6.2.3}Effects of the Extensions}{89}{subsection.6.2.3}%
+\contentsline {paragraph}{Counting.}{90}{figure.caption.39}%
+\contentsline {paragraph}{Block allocation.}{90}{figure.caption.39}%
+\contentsline {paragraph}{Queue at the block.}{91}{figure.caption.39}%
+\contentsline {paragraph}{Service under load.}{92}{figure.caption.39}%
+\contentsline {paragraph}{Choice of the final configuration.}{92}{figure.caption.39}%
+\contentsline {paragraph}{Necessity of each extension.}{92}{figure.caption.39}%
+\contentsline {paragraph}{The correction of version 1.0.5 alone.}{92}{figure.caption.39}%
+\contentsline {subsection}{\numberline {6.2.4}Validation for the Intended Use}{93}{subsection.6.2.4}%
+\contentsline {paragraph}{Where the remaining error lies.}{94}{table.caption.41}%
+\contentsline {paragraph}{Training and test period.}{95}{figure.caption.43}%
+\contentsline {paragraph}{The model error.}{96}{figure.caption.44}%
+\contentsline {subsection}{\numberline {6.2.5}\rev {What the Simulation Model Learned}}{97}{subsection.6.2.5}%
+\contentsline {subsection}{\numberline {6.2.6}Sensitivity Analysis}{97}{subsection.6.2.6}%
+\contentsline {paragraph}{Tree depth.}{98}{table.caption.46}%
+\contentsline {paragraph}{Other nets.}{100}{table.caption.46}%
+\contentsline {paragraph}{Generated inputs.}{100}{table.caption.46}%
+\contentsline {subsection}{\numberline {6.2.7}Answer to RQ2}{100}{subsection.6.2.7}%
+\contentsline {section}{\numberline {6.3}Evaluation of Load-Aware Block Allocation}{101}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Effects on Terminal-Level Performance}{102}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Effects Across Truck Groups}{103}{subsection.6.3.2}%
+\contentsline {paragraph}{Mechanism.}{104}{table.caption.48}%
+\contentsline {subsection}{\numberline {6.3.3}Comparison of Allocation Rules}{104}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Sensitivity of Scenario Results}{105}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}Answer to RQ3}{106}{subsection.6.3.5}%
+\contentsline {chapter}{\numberline {7}Discussion}{107}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Adequacy for the Intended Use}{107}{section.7.1}%
+\contentsline {paragraph}{Mechanism, not size of the effect.}{107}{section.7.1}%
+\contentsline {paragraph}{\rev {Where the model can be trusted.}}{108}{section.7.1}%
+\contentsline {paragraph}{What the model leaves out.}{108}{section.7.1}%
+\contentsline {paragraph}{Model error and drift.}{109}{section.7.1}%
+\contentsline {paragraph}{Delays after the last stop.}{109}{section.7.1}%
+\contentsline {paragraph}{Conditions of the result.}{110}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Discovery Metrics and Simulation Behaviour}{110}{section.7.2}%
+\contentsline {paragraph}{Simplicity and the analyst.}{110}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Data-Aware Simulation in a Physical Logistics Process}{111}{section.7.3}%
+\contentsline {paragraph}{What transfers.}{111}{section.7.3}%
+\contentsline {paragraph}{What does not transfer directly.}{112}{section.7.3}%
+\contentsline {paragraph}{What had to be added.}{112}{section.7.3}%
+\contentsline {paragraph}{What a case-centric log cannot show.}{113}{section.7.3}%
+\contentsline {paragraph}{Beyond the terminal.}{113}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Threats to Validity}{113}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Construct Validity}{113}{subsection.7.4.1}%
+\contentsline {paragraph}{What a stop measures.}{113}{subsection.7.4.1}%
+\contentsline {paragraph}{Cleaning and thresholds.}{114}{subsection.7.4.1}%
+\contentsline {paragraph}{The KPI.}{114}{subsection.7.4.1}%
+\contentsline {paragraph}{The case attributes.}{114}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Internal Validity}{114}{subsection.7.4.2}%
+\contentsline {paragraph}{Retrospective hold-out.}{114}{subsection.7.4.2}%
+\contentsline {paragraph}{Own code.}{114}{subsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.4.3}External Validity}{115}{subsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.4.4}Conclusion Validity}{115}{subsection.7.4.4}%
+\contentsline {section}{\numberline {7.5}Domain Knowledge \rev {and Assessment of the Results}}{115}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Implications for Practice}{118}{section.7.6}%
+\contentsline {paragraph}{Where the time is lost.}{118}{section.7.6}%
+\contentsline {paragraph}{What a block allocation can do.}{119}{section.7.6}%
+\contentsline {paragraph}{What would be needed before acting.}{119}{section.7.6}%
+\contentsline {chapter}{\numberline {8}Conclusion}{120}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Answers to the Research Questions}{120}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Contributions}{121}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Limitations}{122}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Future Work}{122}{section.8.4}%
+\contentsline {chapter}{\numberline {A}\rev {Interview on the Validation of the Results}}{123}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Control Flow and Coverage Threshold}{123}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Plausibility of the Final Simulation Model}{125}{section.A.2}%
+\contentsline {section}{\numberline {A.3}The Optimisation Scenario}{126}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Additional Operational Clarification}{128}{section.A.4}%
+\contentsline {chapter}{\numberline {B}Observed Truck-Visit \rev {Behaviour}}{130}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Data Sources}{130}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Disruption Episodes}{131}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Differences between Training and Test Period}{131}{section.B.3}%
+\contentsline {section}{\numberline {B.4}Visits Longer Than 35 Minutes}{132}{section.B.4}%
+\contentsline {chapter}{\numberline {C}Discovered Nets, Conformance and Rule Audit}{135}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Control-Flow Representation}{139}{section.C.1}%
+\contentsline {chapter}{\numberline {D}Additional Simulation Results}{140}{appendix.D}%
+\contentsline {section}{\numberline {D.1}Measures and Configurations of E4}{140}{section.D.1}%
+\contentsline {section}{\numberline {D.2}Details of the Verification Tests}{143}{section.D.2}%
+\contentsline {paragraph}{Simulator extensions.}{143}{section.D.2}%
+\contentsline {paragraph}{Retraining.}{143}{section.D.2}%
+\contentsline {paragraph}{Replayed demand.}{143}{section.D.2}%
+\contentsline {paragraph}{Domain rules.}{143}{section.D.2}%
+\contentsline {paragraph}{Count of stops in progress.}{143}{section.D.2}%
+\contentsline {paragraph}{Load feature of the execution time.}{143}{section.D.2}%
+\contentsline {section}{\numberline {D.3}Error Attribution Along the Path of the Truck}{144}{section.D.3}%
+\contentsline {paragraph}{Enabling times in loops.}{144}{table.caption.62}%
+\contentsline {section}{\numberline {D.4}Further Results of the Allocation Rule}{145}{section.D.4}%
+\contentsline {chapter}{\numberline {E}ProSiT Model Inventory}{149}{appendix.E}%
+\contentsline {section}{\numberline {E.1}Settings, Versions and Inputs}{149}{section.E.1}%
+\contentsline {section}{\numberline {E.2}Parameters of a ProSiT Model}{150}{section.E.2}%
+\contentsline {section}{\numberline {E.3}Learned Models}{151}{section.E.3}%
+\contentsline {section}{\numberline {E.4}Calendars and Capacities}{160}{section.E.4}%
+\contentsline {section}{\numberline {E.5}Discovered Models}{161}{section.E.5}%
+\contentsline {chapter}{\numberline {F}Implementation and Traceability}{162}{appendix.F}%
+\contentsline {section}{\numberline {F.1}Environments and Inputs}{162}{section.F.1}%
+\contentsline {section}{\numberline {F.2}Fitted Models and Simulation Runs}{163}{section.F.2}%
+\contentsline {section}{\numberline {F.3}Implementation of the Extensions}{163}{section.F.3}%
+\contentsline {paragraph}{Settings in the fitted model}{163}{section.F.3}%
+\contentsline {paragraph}{Retrained predictive parameters}{163}{section.F.3}%
+\contentsline {paragraph}{Simulator}{164}{section.F.3}%
+\contentsline {section}{\numberline {F.4}Sources of the Tables and Figures}{164}{section.F.4}%
+\contentsline {chapter}{References}{167}{section*.75}%
