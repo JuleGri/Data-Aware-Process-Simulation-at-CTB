@@ -406,21 +406,22 @@ study, because \rev{the domain knowledge (Section~\ref{sec:exp_review}) and the 
 \paragraph{Where the time is lost.} Visits longer than 35 minutes are longer in every
 part of the visit, before the first stop, at the stops and before Gate Out
 (Table~\ref{tab:kpi_long_visits}), and the waiting before the first stop grows
-sharply when three trucks are already at a block. This locates two levers, the load
-of the blocks at the moment a truck arrives and the waiting before Gate Out, part of
-which may come from congestion outside the terminal.
+sharply when three trucks are already at a block. \rev{Time can therefore be gained at
+two points, the load of a block when a truck arrives and the waiting before Gate Out,}
+part of which may come from congestion outside the terminal.
 
-\paragraph{What a block allocation can do.} The model points to a lever that
-today's assignment does not use, the trucks already heading to each block when a
-delivery passes Gate In. A local rule acts at the moment at which the terminal
-assigns the yard position and moves a minority of the deliveries by one or two block
-numbers. A wider choice of blocks removes more hours above the corridor, but under
-high demand it shifts waiting to the trucks at the receiving blocks, while the
-narrowest rule is the more cautious candidate (Section~\ref{sec:res_s1_contrasts}).
+\paragraph{What a block allocation can do.} \rev{Today's assignment chooses the block of
+a delivery by the berth and the fill of the blocks, not by the trucks already heading
+to each block. In the model, a rule that uses this number at Gate In moves roughly
+every fifth RMG delivery, 16 to 22\,\% of them, away from the queue at a full block,
+with the local rules within one or two block numbers. A free choice of blocks removes more hours above the corridor, but with 20\,\% more trucks it
+moves waiting to the trucks at the receiving blocks. The rule restricted to
+neighbouring blocks is therefore the more cautious candidate for a pilot
+(Section~\ref{sec:res_s1_contrasts}).}
 
-\paragraph{What would be needed before acting.} A decision to change the allocation
-would need data on the occupancy of the lanes and cranes, so that the slowdown in the
-busiest hours can be learned, \rev{a check of how often a nearby block is too full to
-take a delivery without a rehandling}, and a small field trial against which the simulated
-effect could be checked. Until then, the simulation is a tool to explain where
-waiting arises and how a rule would act on it, not a forecast of its effect.
+\paragraph{What would be needed before acting.} \rev{Before the terminal changes the
+allocation, it would need three things. First, data on when the lanes and cranes of a
+block are occupied, to learn the slowdown in the busiest hours. Second, a check of how often a nearby block is too full to take a
+delivery. Third, a small field trial whose result can be compared
+with the simulated effect. Until then, the simulation shows where waiting arises and how a
+rule acts on it, not how large its effect would be.}
