@@ -17,8 +17,8 @@ given in Appendix~\ref{app:sim_results}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \rev{The control flow is selected in three steps (Section~\ref{sec:exp_discovery_eval}).
-Phase 1 compares the nets by fitness and precision on the Pareto front and reports
-generalisation and simplicity. Phase 2 admits the sound nets that accept every
+Phase 1 compares the nets by fitness and precision on the Pareto front\rev{, evaluates
+their generalisation on the test log and reports their simplicity}. Phase 2 admits the sound nets that accept every
 sequence with at least 0.1\,\% of the training visits, the \emph{admissible} nets. The
 rule audit of E2 selects among them the net whose language respects the domain
 rules, and E3 tests in the simulator whether these criteria anticipate what a net
@@ -90,7 +90,7 @@ weeks cover the relevant behaviour, and a sequence that did not occur in them is
 rare that the model need not represent it (Appendix~\ref{app:interview_cf}). The new
 sequences therefore carry almost no weight in the evaluation of the terminal
 operations}. On the test log, the precision of the nets that replay more than 90\,\% of
-the visits changes by at most 0.015.
+the visits changes by at most 0.015\rev{, and HM 0.7 fits 99.1\,\% of the test visits}.
 
 \rev{Five sound nets lie on the front of fitness and precision
 (Table~\ref{tab:rq1_e1_levels}). IM 0.0 has the highest fitness, and HM 0.7, HM 0.8
