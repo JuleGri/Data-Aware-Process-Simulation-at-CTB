@@ -34,7 +34,9 @@ for a resource that serves one case after another, partly because of two defects
 the software version, and its learned block choice sent most trucks to a single block.
 With the state of a block computed for three lanes and the observed trucks and blocks
 replayed, it reproduces normal operations and the rise of the waiting with the load of
-a block. \rev{The event log shows how long a truck stays at a block, but not how the
+a block. \rev{Without the replay, the learned arrivals and block choice generate almost
+none of the congested hours, even with these corrections, so the learned behaviour
+alone does not carry the busy days of the terminal.} \rev{The event log shows how long a truck stays at a block, but not how the
 lanes and cranes are used. It does not allow the contributions of crane availability
 and competing operations to the stop duration to be identified separately, and} the
 slowdown in the most congested hours remains underestimated.

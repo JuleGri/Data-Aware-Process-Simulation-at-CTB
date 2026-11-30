@@ -914,7 +914,10 @@ replay, with arrivals by hour of the week and blocks drawn from the training sha
 the median is 26 and the P90 52 minutes (cycle-time distance 11.2 minutes).
 ProSiT's arrival model depends only on the weekday and the hour, so it can describe
 the average week but not the busy hours of particular days, and busy hours no longer
-have longer visits.
+have longer visits. \rev{Even with all corrected mechanisms, the model generated from
+what ProSiT learns produces only 4.5\,\% of hours above the corridor, against 55.8\,\%
+observed (Table~\ref{tab:rq3_robustness}). The learned arrivals and block choice do not
+carry the congestion of particular days.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Answer to RQ2}
@@ -930,7 +933,8 @@ block choice concentrates the trucks. With the observed trucks and blocks replay
 four extensions for the count, the queue and the service, it reproduces the turnaround
 time of normal hours and the rise of the waiting with the load of a block. It does
 not reproduce the congested hours, and how strongly it congests depends on the depth
-of its trees. Its validity for the allocation question is therefore partial. The
+of its trees. \rev{Generated from what it learns, without the observed trucks and blocks, it
+produces almost none of them, even with the corrected mechanisms.} Its validity for the allocation question is therefore partial. The
 discrepancies have four kinds of causes.
 \begin{itemize}
 \item \textbf{Implementation of ProSiT 1.0.4.} The queue counts the truck itself in
@@ -1118,11 +1122,13 @@ strongly the service slows down under load and on the depth of the trees.
 \rev{The evaluation is retrospective. It replays the trucks of the test period and shows
 how the rule would have acted on them, not how it would act in a future period. The
 replay follows the trace-driven comparison of Law \cite{Law2015Simulation} and is
-needed for this question, as ProSiT's arrival model describes the average week but not its
-busy hours, in which the blocks fill up, and with generated arrivals and blocks only 4.5
-instead of 55.8\,\% of the hours lie above the corridor (Table~\ref{tab:rq3_robustness}).
-Blocks drawn from the training shares would also place the queues at other blocks than
-the observed ones, so that the rule would act on a congestion that did not occur.}
+needed for this question for two reasons. First, ProSiT's arrival model describes the
+average week but not its busy hours, in which the blocks fill up. With generated
+arrivals and blocks, only 4.5\,\% of the simulated hours lie above the corridor,
+against 55.8\,\% in the observed test period, so that the rule would hardly find a
+congested hour to act on (Table~\ref{tab:rq3_robustness}). Second, blocks drawn from
+the training shares would place the queues at other blocks than the observed ones, so
+that the rule would act on a congestion that did not occur.}
 
 When a delivery is moved at Gate In away from a block that three trucks are already
 heading to, the hourly mean turnaround time in the model exceeds 35 minutes less often,

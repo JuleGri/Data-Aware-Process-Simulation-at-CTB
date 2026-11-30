@@ -22,10 +22,13 @@ test period in which the stops took longer. With the first two corrected and the
 observed trucks and blocks replayed, the model reproduces the turnaround time of
 normal hours and the rise of the waiting with the load of a block. It
 produces, however, less than half of the hours above the corridor, and how strongly
-it congests depends on the depth of the learned trees.
+it congests depends on the depth of the learned trees. \rev{Generated from the learned
+arrivals and block choice instead, it produces almost none of these hours.}
 
-The simulated scenario, targets a reduction of waiting time at occupied resources, by moving deliveries at the entry gate away from automatic storage blocks that three trucks are already heading to and lowers the amount of hours, with a mean turnaround time that exceeds
-35 minutes in every scenario. \rev{With 20\,\% more trucks, the effect on how far these hours exceed the corridor
+\rev{The simulated scenario targets a reduction of the waiting at occupied resources. It
+moves deliveries at the entry gate away from automatic storage blocks that three trucks
+are already heading to and lowers the share of hours with a mean turnaround time above
+35 minutes in every scenario.} \rev{With 20\,\% more trucks, the effect on how far these hours exceed the corridor
 becomes uncertain. The wider rules then move part of the waiting to the trucks at the
 receiving blocks. The rule restricted to neighbouring blocks avoids this and is a
 promising candidate, though not an established best rule.} \rev{The domain rules were worked out with the terminal, which in an interview
