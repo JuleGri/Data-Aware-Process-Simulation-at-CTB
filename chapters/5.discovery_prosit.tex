@@ -225,9 +225,6 @@ no truck can enter a state from which it cannot complete its plan. The net with
 these guards is sound with respect to the data. If all permitted transitions have a
 learned weight of zero, the guard draws among the permitted ones.
 
-If the stops were not pre-advised, the same mechanism could still enforce the
-physical bound of rule~6, with $n$ replaced by the upper limit of eight stops.
-
 \paragraph{The other extensions.} The remaining four concern the blocks. Two of them
 change the simulator and two change the training data of a predictive parameter.
 \begin{itemize}[itemsep=2pt,topsep=4pt]
@@ -325,15 +322,3 @@ used and the leaf of each tree that produced them.
 \input{tables/sim_worked_example}
 \FloatBarrier
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Chapter Summary}
-\label{sec:sim_summary}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-The simulation model combines the discovered net HM 0.7 with the decision trees
-that ProSiT learns for arrivals, routing, resources, waiting and execution times,
-and adds five extensions for the physical limits of the terminal. A stop guard for
-the planned number of stops, three lanes per block, a waiting time measured from a
-free lane, the load in the execution time and an exact count of the trucks at a
-block. It runs in replay mode for validation and in generative mode for future
-periods. Chapter~\ref{chp:results} reports how well it reproduces the terminal.

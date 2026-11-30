@@ -23,10 +23,11 @@ best for logistics processes in general.} These two properties predicted how a n
 its precision, so the metrics alone are not enough to choose the model.
 
 RQ2 asked how well the simulation reproduces the turnaround time and its response to
-load. Data awareness is what makes such a response possible. The routing learned from
-the attributes of the planned visit reproduces the stops of each visit, and waiting
-and handling times that depend on the current state of a block can grow when the block
-gets busier, which a model with one fixed distribution per activity cannot express.
+load. \rev{Limited capacity alone already makes trucks wait at a busy block. Data awareness
+adds that the routing follows the attributes of the planned visit and that the waiting
+and handling times depend on the current state of a block, so that a stop can also
+take longer when the block gets busier, which one fixed distribution per activity
+cannot express.}
 This works only if the state of a block is described as it is at the terminal, with
 three lanes and a queue in front of them. As fitted, the simulation described it as
 for a resource that serves one case after another, partly because of two defects of

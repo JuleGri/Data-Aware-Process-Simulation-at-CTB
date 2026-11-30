@@ -185,11 +185,7 @@ discussions with terminal development and the data warehouse and business
 intelligence team during the development of the model in summer 2026, and from the
 six years that the author worked at the terminal. \rev{After the experiments, the model
 and its results were discussed with the terminal in an interview
-(Section~\ref{sec:disc_stakeholders} and Appendix~\ref{app:interview}). In it, the
-terminal confirmed that all sequences of the event log are real operational variants
-and how the yard position of a delivery is assigned, called visits that break the
-physical rules unacceptable, and found the limit of three lanes plausible and the KPI
-corridor with its hourly evaluation suitable.}
+(Section~\ref{sec:disc_stakeholders} and Appendix~\ref{app:interview}).}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Control-Flow Discovery (E1)}
@@ -380,7 +376,7 @@ can reach a fitness of 0.99 and still reject a frequent sequence, which the
 simulator then never generates. Soundness is a requirement of ProSiT. Generalisation,
 the acceptance of sequences that do not occur in training, helps only if these
 sequences are possible visits. All sequences of the log are real operational
-variants (Section~\ref{sec:exp_review}), and a net that accepts many unseen
+variants (\rev{Appendix~\ref{app:interview_cf}}), and a net that accepts many unseen
 sequences may also accept visits that no truck can perform, which E2 tests. Phase 1
 therefore shows the trade-off, and phase 2 decides by the requirements of the
 intended use.}
@@ -436,34 +432,15 @@ precise one is selected. Generalisation is reported.
 
 \subsection{Stop Guard}
 \label{sec:exp_guard}
-Beyond the domain rules, every visit has a planned number of stops $n$, a case
-attribute that is known at Gate In (Section~\ref{sec:entry_known_attributes}). A
-simulated truck should perform exactly that number of stops. A Petri net without
-data cannot express this condition, and ProSiT does not support guards
-(Section~\ref{sec:prosit_limits}). To include the condition nevertheless, the
-simulation model borrows the guard of a data Petri net
-(Section~\ref{sec:bg_rules}). A guard is a condition on the data of a case that
-must hold before a transition may fire. The stop guard allows a transition only if
-the visit can still end with exactly $n$ stops after it.
-
-In a discovered net, the decision whether a visit continues with another stop or
-goes to Gate Out is often taken by a silent transition that fires before the stop
-or Gate Out becomes enabled. A guard that only acts on the visible stops and on
-Gate Out would therefore act too late. The stop guard instead uses the reachability
-graph of the net (Section~\ref{sec:bg_rules}). Before the simulation, it computes
-for every marking and every number of stops already performed the numbers of stops
-with which a visit can still end \cite{FelliDeLeoniMontali2021}. During the
-simulation, it excludes every enabled transition, visible or silent, after which the
-planned number can no longer be reached. Its implementation is described in
-Section~\ref{sec:sim_adaptations}.
-
-The routing trees of ProSiT can use the planned number of stops as a feature. A
-tree, however, only changes the probabilities of the next step and cannot exclude a
-visit with more or fewer stops than planned. The guard excludes such visits, and the
-learned probabilities decide among the steps that remain. The guard does not change
-ProSiT's discovery. It is a switch inserted into ProSiT's simulation loop, which sets
-the weights of the excluded transitions to zero before each routing draw
-(Appendix~\ref{app:implementation}).
+\rev{Every visit has a planned number of stops $n$, a case attribute that is known at
+Gate In (Section~\ref{sec:entry_known_attributes}). ProSiT's learned routing does not
+guarantee this number, and a Petri net without data cannot express it. The simulator
+therefore applies a stop guard, as in a data Petri net (Section~\ref{sec:bg_rules}). A
+transition may fire only if the visit can still end with exactly $n$ stops after it.
+The check includes the silent transitions, because in a discovered net the decision
+for another stop or for Gate Out is often taken by a silent transition before the
+visible activity is enabled. Section~\ref{sec:sim_adaptations} describes the
+implementation, and E3 compares the simulation with and without the guard.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Simulation of the Discovered Nets (E3)}
@@ -899,12 +876,6 @@ at a full block.
 \end{enumerate}
 These criteria establish a direction for the trucks with a moved delivery and a
 mechanism, not a benefit for the terminal as a whole.
-
-\paragraph{Interpretation of the variants} An effect already at $\pm 1$ or $\pm 2$
-means that a local rule is enough in the model. An effect only with any block means
-that it needs unlimited flexibility. No effect means that the model shows no lever.
-Shorter visits for the trucks with a moved delivery but longer visits for other
-trucks mean a shift of waiting, not a reduction.
 
 % ======================================================================
 \section{Threats Addressed by the Design}

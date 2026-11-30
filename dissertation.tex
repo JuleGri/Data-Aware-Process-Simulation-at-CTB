@@ -103,7 +103,8 @@
 %   \begin{revision} ... \end{revision}   whole paragraphs, lists or table bodies
 % Replace \showrevisionstrue by \showrevisionsfalse for a version without colour.
 \newif\ifshowrevisions
-\showrevisionstrue
+% Black copy without editing this file: make_black_pdf.bat (defines \blackversion).
+\ifdefined\blackversion\showrevisionsfalse\else\showrevisionstrue\fi
 \definecolor{revisionblue}{rgb}{0.0, 0.25, 0.85}
 \ifshowrevisions
   \DeclareRobustCommand{\rev}[1]{\textcolor{revisionblue}{#1}}

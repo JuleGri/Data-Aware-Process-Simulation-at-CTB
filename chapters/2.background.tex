@@ -277,6 +277,16 @@ add silent transitions systematically. The Inductive Miner, for example, turns
 an optional activity into a silent skip and a parallel part into a silent split
 and join \cite{Leemans2014InductiveMiner}.
 
+\rev{A \emph{state machine} is a Petri net in which every transition has exactly one
+input place and one output place \cite{Murata1989}. A case is then always in exactly
+one place, every decision is a choice among the transitions that leave this place,
+and no two activities of a case can be enabled in parallel. Every finite automaton
+can be written as a state machine, with one place for each state of the automaton and
+one transition for each of its edges, and several transitions may then carry the same
+activity label. Two nets with the same language can therefore differ in whether they
+express a decision by a silent transition, by parallel branches or by the place in
+which a case is.}
+
 Silent transitions have three consequences in this thesis. First,
 combinations of silent skips can allow behaviour that never occurs, such as the
 visit without a stop in Figure~\ref{fig:bg_petri_silent}. Because silent paths
@@ -543,7 +553,8 @@ noise threshold move along this trade-off.
 
 Silent transitions make precision harder to compute. To find the activities
 that the model allows after a prefix, a tool must know in which state the model
-is after that prefix. Without silent transitions this state is unique. With
+is after that prefix. Without silent transitions\rev{, and if every activity labels only
+one transition,} this state is unique. With
 silent transitions, the model can be in several states after the same prefix,
 and all of them have to be considered. Some implementations follow only one of
 these states, chosen by a heuristic \cite{MunozGama2010FreshLook}. Two nets with
