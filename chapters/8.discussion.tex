@@ -179,9 +179,10 @@ simulation methodology rather than on conformance measures alone
 \cite{Oezdemir2025RethinkingBPS}. The evidence comes from one process with a simple
 control flow and one discovery grid. \rev{The selected net is therefore the best choice
 of this grid for this log, not a recommendation of the Heuristics Miner or of HM 0.7
-for logistics processes in general. It fits because a truck performs its stops one
-after another, so that a net without parallel branches suffices. A process in which a
-case performs activities in parallel may need a different miner. What transfers is
+for logistics processes in general. Part of its fit is specific to this process.
+A truck performs its stops one after another, so that a net without parallel branches
+suffices here, while a process in which a case performs activities in parallel may
+need a different miner. What transfers is
 the order of the selection, not the selected net.} It shows that the metrics can fail to anticipate
 the simulation, not how often they do.
 
@@ -231,8 +232,9 @@ a block and the waiting and service are associations. Whether they hold when the
 allocation changes cannot be checked with these data.
 \end{itemize}
 
-\paragraph{What had to be added.} The simulation model keeps learned everything that
-the log can express and adds what it cannot (Table~\ref{tab:sim_adaptations}). The
+\paragraph{What had to be added.} \rev{Everything that the log records is still learned
+from it. The simulation model adds only what the log cannot express
+(Table~\ref{tab:sim_adaptations}).} The
 number of lanes, the domain rules and the decision point of the allocation come from
 the terminal. The waiting target and the load feature change how the training data
 are computed, and the exact count changes how the simulator counts the trucks at a
@@ -257,13 +259,16 @@ would come from one more event per stop. If the log recorded when the crane star
 handle a truck, the waiting for the crane would be an ordinary waiting time at a
 resource that handles one truck after another, the case for which ProSiT was built.
 
-\paragraph{Beyond the terminal.} For other processes in which several cases share a
-capacity-limited resource, the findings suggest checking whether training and
-simulation compute the workload in the same way, whether the waiting-time target
-matches the resource, and whether the learned durations cover the load conditions
-that the intervention creates. These are hypotheses from one terminal, one control
-flow and one version of ProSiT, not evidence that every such process needs the same
-extensions.
+\paragraph{Beyond the terminal.} \rev{Anyone who simulates another process in which
+several cases share a resource with limited capacity can take three checks from this
+study. First, compare how the training data and the simulator count the cases at a
+resource, because a feature that is counted differently in the two places distorts
+every waiting time. Second, check from which moment the waiting is measured, for
+example from a free lane rather than from an empty resource. Third, check whether the
+training data contain the loads that the planned change creates, because the learned
+durations cannot know states that never occurred. These checks come from one
+terminal, one control flow and one version of ProSiT, and other processes may need
+other extensions.}
 
 \section{Threats to Validity}
 \label{sec:disc_threats}
@@ -275,16 +280,14 @@ The threats are grouped as construct, internal, external and conclusion validity
 \subsection{Construct Validity}
 \paragraph{What a stop measures.} A recorded stop is time at the block, not service
 time. \rev{It lasts from the entry into the lane until the order is completed
-(Appendix~\ref{app:interview_clarification}), so it contains the waiting for the crane.} The
-log records a fourth truck at a block for 5.6\,\% of the training stops\rev{, which the
-limit of three lanes of the model does not allow. The three lanes are therefore a
-simplification for the simulation (Section~\ref{sec:exp_e4_configs}).} Part of the waiting in the recorded stops stays
-in the learned service time, which may be one reason why the simulated stops grow too
-little at the busiest blocks. \rev{The terminal named a further possible cause, other
-landside requests that the cranes serve between the trucks
-(Appendix~\ref{app:interview_model}).} A truck that had to queue for a lane also loses the
-learned remainder of its waiting, which may contribute to the approach at a full
-block being shorter in the simulation than observed.
+(Appendix~\ref{app:interview_clarification}), so it contains the waiting for the crane.} \rev{For 5.6\,\% of the
+training stops, the log records a fourth truck at the block. The model allows three,
+the limit that the terminal considers plausible (Appendix~\ref{app:interview_model}),
+and four lanes give similar turnaround times (Section~\ref{sec:res_e4_chain}).} \rev{The terminal explains why the
+simulated stops grow too little at the busiest blocks. The service of a truck also
+depends on how many other landside requests, for example from the rail, claim the same
+cranes (Appendix~\ref{app:interview_model}). The log does not record these requests, so
+the model cannot learn this relation.}
 
 \paragraph{Cleaning and thresholds.} The cleaning removed 1.4\,\% of the visits as
 recording errors, and the coverage threshold of E1 leaves about 1\,\% of the training
@@ -347,14 +350,6 @@ waiting and service hold when the allocation changes, which the data cannot conf
 \section{Domain Knowledge \rev{and Assessment of the Results}}
 \label{sec:disc_stakeholders}
 
-Knowledge that the event log does not contain entered the study from two sources.
-Terminal development and the data warehouse and business intelligence team of HHLA
-co-designed the use case during the development of the model in summer 2026, from the
-data and the cleaning to the domain rules and the improvement measure. In addition,
-the author worked at the terminal for six years, and this operational knowledge
-informed the domain rules, the interpretation of the records and the assessment of
-the results.
-
 \begin{revision}
 The model and its results were discussed with the terminal in an interview along a
 prepared set of questions. Appendix~\ref{app:interview} documents it in the version that
@@ -403,7 +398,7 @@ not measured costs.
 \rev{This assessment is a face validation. The terminal judged the results from its
 operational experience and did not compare them with its own data.} The plausibility
 of the results was \rev{also} assessed by the author. None of this knowledge is independent of the
-study, because \rev{the domain knowledge and the assessment of the results came from
+study, because \rev{the domain knowledge (Section~\ref{sec:exp_review}) and the assessment of the results came from
 within the project, and the operational knowledge of the author informed the model as
 well as its assessment}. An assumption that the modeller puts into the model cannot be confirmed by
 the same model. The records can only show that they do not contradict it, as they do
