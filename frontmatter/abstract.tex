@@ -1,30 +1,39 @@
 %!TEX root = ../dissertation.tex
 
-Container terminals use simulation to assess operational changes before they are
-made. Data-aware process simulation learns such models from event logs, with decisions and
-durations that depend on the attributes of a case and the state of the process, but
-it has rarely been applied in logistics, where queues and shared resources
-dominate. This thesis examines whether a simulation learned with ProSiT from the
-operational data of HHLA Container Terminal Burchardkai can support the assessment
-of a load-aware allocation of truck deliveries to yard blocks\rev{, measured against the
-corridor of 25 to 35 minutes that the terminal sets for the mean turnaround time.}
+Container terminals use simulation to assess operational changes \rev{before
+implementation}. Data-aware process simulation learns \rev{decisions and durations from
+event logs, but its suitability for processes with shared, capacity-limited resources
+requires validation.} This thesis examines whether a simulation learned with ProSiT from
+operational data of HHLA Container Terminal Burchardkai can support the assessment of a
+load-aware allocation of truck deliveries to yard blocks. \rev{Performance is evaluated
+using hourly mean turnaround times against the terminal's management corridor of 25 to
+35 minutes.}
 
-\rev{The physical constraints of a truck visit were formalised, together with the terminal,
-as domain rules. From 91,153 truck visits, split in time into a training and a test
-period, nineteen Petri nets of four algorithm families were discovered and selected in
-two phases, first by fitness, precision and generalisation and then by soundness and the
-coverage of the frequent sequences, followed by an audit against the domain rules. The
-selected Heuristics Miner net was simulated with ProSiT, extended by a guard on the
-planned number of stops, a capacity of three lanes per block and corrections of how the
-load of a block is counted and enters the waiting and service times. The model was
-validated against the held-out test period with acceptance criteria fixed in advance,
-and an allocation rule at the entry gate was evaluated in six scenarios and discussed
-with the terminal.}
+The study uses 91,153 truck visits, \rev{split chronologically into training and test
+periods. Nineteen Petri nets from four discovery families were compared by fitness and
+precision on the training log, with generalisation assessed separately on the test log.
+Soundness, coverage of frequent sequences and compliance with domain rules developed
+with the terminal determined their suitability for simulation. Of the three candidates
+meeting soundness and coverage requirements, only HM 0.7 satisfied the audited
+control-flow rules. The selected net was used as discovered, with a separate guard
+enforcing the planned number of stops during simulation. ProSiT's resource mechanisms
+were corrected and adapted to represent three lanes per block and load-dependent
+waiting and service times. The resulting model was evaluated against the test period
+using explicit acceptance criteria, followed by six allocation scenarios and a terminal
+review.}
 
-\rev{Of the three admissible nets, only the selected one respects the domain rules, which
-fitness and precision alone did not reveal. The extended model reproduces normal
-operations and the rise of the waiting with the load of a block, but less than half of
-the congested hours, and almost none when it is generated without the observed trucks
-and blocks. The allocation rule lowers the share of hours above 35 minutes in every
-scenario, and a rule restricted to adjacent blocks is the most cautious candidate.} The
-result is a set of hypotheses for a pilot at the terminal, not a validated improvement.
+\rev{The initial simulation strongly overestimated turnaround time as its learned block
+choice concentrated trucks on one block. With the extensions and replayed arrivals and
+block assignments, the model approximated observed turnaround times under moderate load
+and reproduced the increase in waiting with block load, but substantially
+underestimated the frequency of hours above the corridor. With generated inputs, these
+exceedances were largely missed.}
+
+\rev{In all six scenarios, the allocation rule reduced the frequency of hours above the
+corridor within the model. Allowing any block reduced this frequency most, whereas under
+higher demand the neighbouring-block rule produced less severe exceedances than the
+wider rules. The comparison therefore identifies a trade-off rather than a single best
+allocation rule. The terminal review supported the operational plausibility of the
+approach, but the model's remaining errors prevent a reliable estimate of its
+real-world benefit. The findings provide hypotheses for a terminal pilot rather than a
+validated operational improvement.}
