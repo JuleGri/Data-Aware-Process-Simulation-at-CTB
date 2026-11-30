@@ -6,32 +6,25 @@ durations that depend on the attributes of a case and the state of the process, 
 it has rarely been applied in logistics, where queues and shared resources
 dominate. This thesis examines whether a simulation learned with ProSiT from the
 operational data of HHLA Container Terminal Burchardkai can support the assessment
-of a load-aware allocation of truck deliveries to yard blocks. The study uses
-91,153 truck visits recorded in March and April 2026, split in time into a training
-log of six weeks and a test log of the following 18 days. The terminal aims at
-a mean turnaround time between 25 and 35 minutes. \rev{Evaluated per hour, as in this
-study, the mean exceeds this corridor} in more than half of the hours of the test period.
+of a load-aware allocation of truck deliveries to yard blocks\rev{, measured against the
+corridor of 25 to 35 minutes that the terminal sets for the mean turnaround time.}
 
-\rev{Nineteen Petri nets, discovered from four algorithm families, were evaluated in two phases. The first compares fitness and precision, and the second admits only sound nets that accept every frequent sequence. Two of the three admissible nets permit visits that break the domain rules, which an audit of their languages revealed and fitness and precision did not. The selected Heuristics Miner net, used as discovered and combined with a guard on the planned number of stops, allows every operationally required sequence and no physically impossible visit.}
+\rev{The physical constraints of a truck visit were formalised, together with the terminal,
+as domain rules. From 91,153 truck visits, split in time into a training and a test
+period, nineteen Petri nets of four algorithm families were discovered and selected in
+two phases, first by fitness, precision and generalisation and then by soundness and the
+coverage of the frequent sequences, followed by an audit against the domain rules. The
+selected Heuristics Miner net was simulated with ProSiT, extended by a guard on the
+planned number of stops, a capacity of three lanes per block and corrections of how the
+load of a block is counted and enters the waiting and service times. The model was
+validated against the held-out test period with acceptance criteria fixed in advance,
+and an allocation rule at the entry gate was evaluated in six scenarios and discussed
+with the terminal.}
 
-As fitted, the simulation overestimates the turnaround time strongly, because its
-learned block choice concentrates the trucks on a single block. An analysis along the
-path of a truck separates defects of ProSiT 1.0.4, a mismatch between its resource
-assumptions and a block with three lanes, missing data on the work of the cranes and a
-test period in which the stops took longer. With the first two corrected and the
-observed trucks and blocks replayed, the model reproduces the turnaround time of
-normal hours and the rise of the waiting with the load of a block. It
-produces, however, less than half of the hours above the corridor, and how strongly
-it congests depends on the depth of the learned trees. \rev{Generated from the learned
-arrivals and block choice instead, it produces almost none of these hours.}
-
-\rev{The simulated scenario targets a reduction of the waiting at occupied resources. It
-moves deliveries at the entry gate away from automatic storage blocks that three trucks
-are already heading to and lowers the share of hours with a mean turnaround time above
-35 minutes in every scenario.} \rev{With 20\,\% more trucks, the effect on how far these hours exceed the corridor
-becomes uncertain. The wider rules then move part of the waiting to the trucks at the
-receiving blocks. The rule restricted to neighboring blocks avoids this and is a
-promising candidate, though not an established best rule.} \rev{The domain rules were worked out with the terminal, which in an interview
-confirmed the decision point of the allocation and found the reproduced behavior and
-the direction of the effect plausible}. The result is a set of hypotheses for a pilot at the terminal, not a validated
-improvement.
+\rev{Of the three admissible nets, only the selected one respects the domain rules, which
+fitness and precision alone did not reveal. The extended model reproduces normal
+operations and the rise of the waiting with the load of a block, but less than half of
+the congested hours, and almost none when it is generated without the observed trucks
+and blocks. The allocation rule lowers the share of hours above 35 minutes in every
+scenario, and a rule restricted to adjacent blocks is the most cautious candidate.} The
+result is a set of hypotheses for a pilot at the terminal, not a validated improvement.
