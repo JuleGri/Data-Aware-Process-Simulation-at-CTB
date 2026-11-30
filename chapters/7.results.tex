@@ -17,8 +17,8 @@ given in Appendix~\ref{app:sim_results}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \rev{The control flow is selected in three steps (Section~\ref{sec:exp_discovery_eval}).
-Phase 1 compares the nets by fitness and precision on the Pareto front\rev{, evaluates
-their generalisation on the test log and reports their simplicity}. Phase 2 admits the sound nets that accept every
+Phase 1 compares the nets by fitness\rev{, precision and generalisation, with the Pareto
+front of fitness and precision, and reports their simplicity}. Phase 2 admits the sound nets that accept every
 sequence with at least 0.1\,\% of the training visits, the \emph{admissible} nets. The
 rule audit of E2 selects among them the net whose language respects the domain
 rules, and E3 tests in the simulator whether these criteria anticipate what a net
@@ -84,8 +84,12 @@ IMf 0.1 to 0.3 raises the precision only to 0.897 to 0.914, while 3.5 to 5.0\,\%
 the visits no longer fit. None of the three Alpha nets is sound, so their values are
 a diagnostic only. Generalisation separates the nets in the opposite direction. Of
 the 16 new test sequences, ILP 1.00 accepts all, IM 0.0 13, and the Heuristics nets
-at most 2\rev{, a generalisation of 1.00, 0.81 and at most 0.13. The 16 new sequences
-make up only 0.05\,\% of the test visits. According to the terminal, the six training
+at most 2\rev{, a generalisation of 1.00, 0.81 and at most 0.13. Among the Heuristics
+nets, which combine the highest precision with a high fitness, HM 0.7 generalises best,
+with 2 new sequences against none for HM 0.8 to HM 1.0. The nets that generalise more,
+IM 0.0 and ILP 1.00, do so by permitting visits that no truck can perform
+(Section~\ref{sec:res_rules}). The 16 new sequences make up only 0.05\,\% of the test
+visits. According to the terminal, the six training
 weeks cover the relevant behaviour, and a sequence that did not occur in them is so
 rare that the model need not represent it (Appendix~\ref{app:interview_cf}). The new
 sequences therefore carry almost no weight in the evaluation of the terminal
@@ -98,8 +102,7 @@ and HM 0.9 combine an almost perfect precision with a fitness above 0.997. HM 0.
 f0.1 reaches the front only through a precision of 1.000 against 0.9996, while it
 rejects 28\,\% of the visits. ILP 1.00 has the same fitness as IM 0.0 at a lower
 precision and lies off the front, although it accepts all 16 new test sequences.
-Generalisation is reported, but it is not part of the front, because it is measured
-on the test log. Which net on the front is best depends on how fitness and precision
+\rev{Generalisation is compared alongside the front.} Which net on the front is best depends on how fitness and precision
 are weighted, so phase 1 alone does not choose among them. The harmonic mean, which
 weighs both measures equally, ranks HM 0.7, HM 0.8 and HM 0.9 highest among all
 discovered nets (0.998 to 0.999, HM 0.7 first by a margin in the fourth decimal),
