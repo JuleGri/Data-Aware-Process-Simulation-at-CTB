@@ -95,7 +95,7 @@ TP\_\ldots 982603 & Gate Out     & Res.GateOut & 2026-03-02 09:22 & 2026-03-02 0
 Every stop has a start and a complete timestamp. It runs from the moment the truck
 reports ready in the handover lane to the fulfilment of the order
 (Figure~\ref{fig:timestamps})\rev{, as the terminal confirmed
-(Section~\ref{sec:disc_stakeholders})}. A stop therefore contains the waiting for the crane
+(Appendix~\ref{app:interview_clarification})}. A stop therefore contains the waiting for the crane
 and is time at the block, not pure service time. The time before the truck reports
 ready is not part of the stop. This is the drive to the resource and any waiting
 for a free lane. Before the first stop, it forms the \emph{approach}, and between
@@ -311,9 +311,9 @@ of the mean TTT, while the approach and the exit together account for 64\,\%. By
 design, a stop starts only when the truck is ready in the handover lane, so the
 driving and queueing before that point fall into the approach.
 
-The terminal evaluates the TTT per hour, by the mean TTT of the trucks that leave
+\rev{This study evaluates the TTT per hour}, by the mean TTT of the trucks that leave
 through Gate Out in that hour, which should lie in the corridor of 25 to 35 minutes
-(Sections~\ref{sec:prob_statement} and~\ref{sec:exp_kpis}).
+\rev{set by the management of the terminal} (Sections~\ref{sec:prob_statement} and~\ref{sec:exp_kpis}).
 Figure~\ref{fig:kpi_corridor} shows this hourly KPI. The hourly mean exceeds
 35 minutes in 38\,\% of the training hours and in 56\,\% of the test hours. Per
 visit, the TTT is spread more widely. Most visits take between 15 and 35 minutes, a
@@ -373,8 +373,8 @@ viewpoint in Section~\ref{sec:bg_terminal}, are written down as seven rules
 the terminal, from terminal development and the data warehouse team, as part of
 the use case of this study, and are checked against the recorded log. Every
 training and test visit satisfies rules 1 to 6 (Section~\ref{sec:res_rules}).
-Their confirmation by the terminal is reported in
-Section~\ref{sec:disc_stakeholders}.
+\rev{In the interview on the results, the terminal called visits that break rules 3
+and 4 unacceptable (Section~\ref{sec:disc_stakeholders}).}
 Rule 7 cannot be checked, because the truck type and its capacity are not
 recorded. It is not used. The type of a rule decides where it can be enforced
 (Section~\ref{sec:exp_rules}).

@@ -32,9 +32,10 @@ for a resource that serves one case after another, partly because of two defects
 the software version, and its learned block choice sent most trucks to a single block.
 With the state of a block computed for three lanes and the observed trucks and blocks
 replayed, it reproduces normal operations and the rise of the waiting with the load of
-a block. What the data do not record cannot be learned. The event log shows how long a
-truck stays at a block, but not how the lanes and cranes are used, so the slowdown in
-the most congested hours remains underestimated.
+a block. \rev{The event log shows how long a truck stays at a block, but not how the
+lanes and cranes are used. It does not allow the contributions of crane availability
+and competing operations to the stop duration to be identified separately, and} the
+slowdown in the most congested hours remains underestimated.
 
 RQ3 asked what the simulation can say about a load-aware block allocation. It can show
 how such a rule acts, but not how large its effect at the terminal would be. In the
@@ -68,8 +69,8 @@ and~\ref{app:model_inspection}).
 The results hold for the extended simulator, not for ProSiT as it is, and for a
 retrospective evaluation in which the observed arrivals and blocks are replayed. The
 event log records the time a truck spends at a block, not the use of its lanes and
-cranes, so waiting and handling cannot be fully separated. The domain knowledge was
-confirmed within the project\rev{, and the terminal judged the results plausible from
+cranes, so waiting and handling cannot be fully separated. The domain knowledge \rev{came from}
+within the project\rev{, and the terminal judged the results plausible from
 its operational experience without comparing them with its own data}, so neither is
 an independent validation (Section\rev{s}~\ref{sec:disc_threats} \rev{and~\ref{sec:disc_stakeholders}}).
 
@@ -83,8 +84,7 @@ defects. Second, events at the level of the equipment, such as the start and the
 the crane handling and the lane a truck uses, would separate the waiting from the
 handling. Third, a prospective use needs an arrival model that reproduces the busy
 hours of particular days, not only the average week, and the block of each container
-from the yard plan instead of the replay (Section~\ref{sec:res_e4_depth}). \rev{The terminal also
-named the drivers of the peak days as a question for such a model.}
+from the yard plan instead of the replay (Section~\ref{sec:res_e4_depth}).
 Disruptions outside the terminal, such as traffic congestion, could then be added as
 scenarios. Fourth, a pilot of the allocation rule at the terminal would show whether
 the simulated direction holds when the allocation really changes and what a move

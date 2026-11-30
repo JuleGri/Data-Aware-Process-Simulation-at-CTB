@@ -19,6 +19,8 @@ Reallocating 'name_of_file' (item size: 1) to 26 items.
 A level-1 auxiliary file: chapters/8.discussion.aux
 Reallocating 'name_of_file' (item size: 1) to 26 items.
 A level-1 auxiliary file: chapters/9.conclusion.aux
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+A level-1 auxiliary file: appendices/interview.aux
 Reallocating 'name_of_file' (item size: 1) to 34 items.
 A level-1 auxiliary file: appendices/observed_behaviour.aux
 Reallocating 'name_of_file' (item size: 1) to 33 items.
@@ -45,45 +47,45 @@ Warning--missing publisher in Aalst2016
 Warning--missing publisher in heuristicsMiner2006
 
 Done.
-You've used 83 entries,
+You've used 84 entries,
             4087 wiz_defined-function locations,
-            1413 strings with 27174 characters,
-and the built_in function-call counts, 65900 in all, are:
-= -- 5514
-> -- 1529
-< -- 506
-+ -- 800
-- -- 273
-* -- 3201
-:= -- 9912
-add.period$ -- 190
-call.type$ -- 83
-change.case$ -- 104
-chr.to.int$ -- 1083
-cite$ -- 85
-duplicate$ -- 4851
-empty$ -- 5266
-format.name$ -- 349
-if$ -- 15436
+            1421 strings with 27467 characters,
+and the built_in function-call counts, 66885 in all, are:
+= -- 5595
+> -- 1546
+< -- 516
++ -- 810
+- -- 275
+* -- 3249
+:= -- 10050
+add.period$ -- 193
+call.type$ -- 84
+change.case$ -- 105
+chr.to.int$ -- 1107
+cite$ -- 86
+duplicate$ -- 4920
+empty$ -- 5351
+format.name$ -- 352
+if$ -- 15671
 int.to.chr$ -- 0
-int.to.str$ -- 83
-missing$ -- 865
-newline$ -- 294
-num.names$ -- 101
-pop$ -- 1917
+int.to.str$ -- 84
+missing$ -- 877
+newline$ -- 297
+num.names$ -- 102
+pop$ -- 1942
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 2
-skip$ -- 5182
+skip$ -- 5261
 stack$ -- 0
-substring$ -- 2775
-swap$ -- 3985
-text.length$ -- 145
+substring$ -- 2832
+swap$ -- 4044
+text.length$ -- 147
 text.prefix$ -- 0
 top$ -- 5
-type$ -- 83
+type$ -- 84
 warning$ -- 2
-while$ -- 299
-width$ -- 85
-write$ -- 894
+while$ -- 304
+width$ -- 86
+write$ -- 905
 (There were 2 warnings)

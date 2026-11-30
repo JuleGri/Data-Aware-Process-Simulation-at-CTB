@@ -137,16 +137,28 @@ of the thesis from these runs. No value in a generated table is edited by hand.
 \midrule
 \ref{tab:obs_descriptives} & \nolinkurl{analysis/describe_event_log.py} (training and test log) \\
 \ref{tab:kpi_long_visits} & \nolinkurl{analysis/kpi_long_visits.py} (training and test log) \\
+\rev{\ref{fig:drift_daily}} & \rev{\nolinkurl{analysis/plot_corridor_drift.py} (training and test log)} \\
+\rev{\ref{fig:obs_block_occupancy}} & \rev{\nolinkurl{analysis/plot_block_occupancy.py} (yard utilisation data)} \\
 \ref{tab:rq1_e1_levels}, \ref{tab:app_e1_conformance} & \nolinkurl{analysis/reproducible_e1_20261110/make_e1_levels_table.py}, \nolinkurl{process_discovery/make_rq1_tables.py} (ProM 6.15 values) \\
 \ref{fig:res_e1_tradeoff_train}, \ref{fig:res_e1_variant_coverage} & \nolinkurl{process_discovery/plot_e1_split13apr.py}, \nolinkurl{plot_e1_variant_coverage.py} \\
 \ref{tab:rq1_e2_audit} & \nolinkurl{process_discovery/make_e2_audit_table.py} (language audit) \\
+\rev{\ref{fig:app_threshold}} & \rev{\nolinkurl{process_discovery/plot_e1_threshold.py}} \\
+\rev{\ref{fig:res_hm07_graph}} & \rev{\nolinkurl{process_discovery/plot_hm07_dependency_graph.py}, language check \nolinkurl{check_hm07_reduction.py}} \\
 \ref{tab:rq1_e3_main} & \nolinkurl{simulation_e3/validate_e3.py}, \nolinkurl{runs/hm07orig_20261115/e3_plan_check.py}, guard counts from the run logs \\
-\ref{tab:sim_hyperparameters}, \ref{tab:sim_capacities}, Figures~\ref{fig:sim_tree_arrivals} to~\ref{fig:sim_tree_exec} & \nolinkurl{simulation_e3/export_simulation_model.py} (simulation model) \\
+\ref{tab:sim_hyperparameters}, \ref{tab:sim_capacities}, Figures~\rev{\ref{fig:sim_tree_routing} to~\ref{fig:sim_tree_exec}, \ref{fig:sim_tree_arrivals} and~\ref{fig:sim_routing_first}} & \nolinkurl{simulation_e3/export_simulation_model.py} (simulation model) \\
 \ref{tab:sim_worked_example} & \nolinkurl{simulation_e3/worked_example.py} (final configuration, seed 42) \\
 \ref{fig:sim_hourly_ttt}, \ref{fig:sim_load_profiles} & \nolinkurl{simulation_e3/plot_simulation_validation.py} \\
 \ref{fig:rq2_kpi_gap}, \ref{fig:rq3_tradeoff} & \nolinkurl{runs/hm07orig_20261115/plot_kpi_gap.py}, \nolinkurl{plot_e5_tradeoff.py} \\
-\ref{tab:rq2_chain} to \ref{tab:rq2_acceptance} & \nolinkurl{simulation_e3/make_rq2_tables.py --run runs/hm07orig_20261115/e4 --final d3x --final-train f0} \\
+\rev{\ref{tab:rq2_responses}, \ref{tab:rq2_acceptance}, \ref{tab:rq2_chain}} & \nolinkurl{simulation_e3/make_rq2_tables.py --run runs/hm07orig_20261115/e4 --final d3x --final-train f0} \\
+\rev{\ref{tab:disc_load_profiles}} & \rev{values of the same script (file \nolinkurl{rq2_profiles.tex})} \\
+\rev{\ref{fig:rq2_waiting_target}} & \rev{\nolinkurl{analysis/plot_waiting_target.py}} \\
+\rev{\ref{fig:res_e4_chain}} & \rev{\nolinkurl{simulation_e3/plot_e4_chain.py} (values of Table~\ref{tab:rq2_chain})} \\
+\rev{\ref{fig:sim_ttt_curve}} & \rev{\nolinkurl{simulation_e3/plot_ttt_curve.py}} \\
+\rev{\ref{tab:res_learned_features}} & \rev{\nolinkurl{simulation_e3/make_learned_features_table.py} (values of Table~\ref{tab:app_inventory})} \\
 \ref{tab:rq3_grid_kpi} to \ref{tab:rq3_grid_visits}, \ref{tab:rq3_robustness} & \nolinkurl{runs/hm07orig_20261115/make_rq3_grid_tables.py} (inputs from \nolinkurl{evaluate_e5.py}, \nolinkurl{evaluate_e5_kpi.py}, \nolinkurl{e5_grid_hourly.py}, \nolinkurl{e5_hourly_kpi.py}) \\
+\rev{\ref{tab:app_rq3_grid_mechanism}, \ref{tab:rq3_grid_mechanism}} & \rev{the same script, compact version \nolinkurl{simulation_e3/make_rq3_mechanism_compact.py}} \\
+\rev{\ref{tab:rq3_policy_contrasts}} & \rev{\nolinkurl{runs/hm07orig_20261115/e5_policy_contrasts.py}} \\
+\rev{Long queues in Section~\ref{sec:disc_adequacy}} & \rev{\nolinkurl{simulation_e3/analyse_long_queues.py} (E5 baselines and rule with $\pm 2$)} \\
 \ref{fig:kpi_corridor}, \ref{fig:obs_ttt_corridor} & \nolinkurl{analysis/plot_corridor_hourly.py}, \nolinkurl{analysis/plot_ttt_corridor.py} \\
 \ref{tab:app_inventory} & \nolinkurl{runs/hm07orig_20261115/make_inventory_appendix.py} (also \nolinkurl{model_leaves.csv}) \\
 Net figures of Appendix~\ref{app:prosit_inventory}, \ref{fig:sim_controlflow} & \nolinkurl{simulation_e3/plot_control_flow.py} \\

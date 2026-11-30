@@ -494,8 +494,20 @@ complete alignment that A* finds is the cheapest one
 
 \paragraph{Fitness}
 Trace fitness is one minus the cost of the optimal alignment divided by the
-cost of the worst case. In the worst case, every event of the trace is a log
-move and the model runs its shortest path alone. An example makes this concrete.
+cost of the worst case \rev{\cite{Adriansyah2011CostFitness,deLeoni2013Aligning}}. In the worst case, every event of the trace is a log
+move and the model runs its shortest path alone. \rev{Formally,
+\begin{equation}
+F(\sigma,N)=1-\frac{c(\gamma^{\star})}{c(\gamma^{\bot})},
+\label{eq:trace_fitness}
+\end{equation}
+where $\gamma^{\bot}$ is the alignment with a log move for every event of $\sigma$
+and the model moves of the cheapest complete run of $N$. The fitness of a log $L$ is
+the mean trace fitness over its cases,
+\begin{equation}
+F(L,N)=\frac{1}{|L|}\sum_{\sigma\in L}F(\sigma,N),
+\label{eq:mean_fitness}
+\end{equation}
+where the sum runs over all cases of $L$, so that a frequent sequence weighs more.} An example makes this concrete.
 The trace \texttt{Gate In, LL\_delivery, RMG\_receive, Gate Out} has four events.
 Suppose that the model accepts only \texttt{Gate In, RMG\_receive, Gate Out}. The
 optimal alignment has one log move for \texttt{LL\_delivery}, so its cost is 1.
@@ -565,8 +577,10 @@ simulation-guided repair has to add afterwards \cite{SimulationGuidedRepair2025}
 This thesis uses three coverage measures.
 \begin{itemize}[itemsep=1pt,topsep=3pt]
 \item \textbf{Share of fitting cases.} The share of the traces of the event log
-that the model replays without any deviation. It is the simplest fitness measure
-\cite{Aalst2016}. It counts every case, so frequent sequences weigh more.
+that the model replays without any deviation. \rev{It is sometimes used as a simple
+notion of fitness \cite{Aalst2016}, but it gives no partial credit. This thesis therefore
+treats it as a coverage measure and uses the alignment-based trace fitness as the
+fitness.} It counts every case, so frequent sequences weigh more.
 \item \textbf{Share of accepted sequences.} The share of the distinct sequences
 (variants) of the event log that the model accepts, each counted once. It
 measures how much of the observed behaviour the model covers, regardless of how
@@ -882,8 +896,8 @@ drawn from it are limited to the smallest and largest observed value
 \paragraph{Model selection}
 A tree is not always better than one distribution for all cases. ProSiT
 therefore chooses by five-fold cross-validation. It tries every tree depth
-from one to \texttt{max\_depth\_tree} and every minimum leaf size in
-\texttt{min\_samples\_leaf\_cv}, and compares them with a single distribution
+from one to \texttt{max\_\allowbreak depth\_\allowbreak tree} and every minimum leaf size in
+\texttt{min\_\allowbreak samples\_\allowbreak leaf\_\allowbreak cv}, and compares them with a single distribution
 without splits, or, for routing and resource choice, with a single probability,
 the observed frequency. Before a tree is fitted, ProSiT removes features that
 carry no information, that is, features that never change and one-hot features with

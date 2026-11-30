@@ -61,7 +61,7 @@ at the terminal, namely the driving to another block, a later rehandling of the
 container and the constraints of the yard plan, which can make the real effect
 smaller. \rev{According to the terminal, a move lengthens the driving only slightly,
 every block can take every container, and a rehandling arises only when a delivery is
-moved to a particularly full block (Section~\ref{sec:disc_stakeholders}).} \rev{The underestimated slowdown of the stops can bias the effect in two ways. Through
+moved to a particularly full block (Appendix~\ref{app:interview_clarification}).} \rev{The underestimated slowdown of the stops can bias the effect in two ways. Through
 the slope, a steeper slowdown makes the relief at the full blocks larger. In the
 robustness run with a stronger slowdown, the rule removes more hours above the
 corridor (14.7 against 10.5 percentage points), and the trucks at the receiving blocks
@@ -70,7 +70,7 @@ above the corridor exceed it by only 0.9 minutes on average, against 5.5 observe
 (Section~\ref{sec:res_e4_acceptance}). A small reduction of the waiting therefore moves
 them into the corridor, while a real hour would remain above it. The second bias makes
 the simulated reduction of the frequency too favourable, as the terminal expects
-(Section~\ref{sec:disc_stakeholders}), the first works against it, and the model
+(Appendix~\ref{app:interview_scenario}), the first works against it, and the model
 cannot tell which prevails at the terminal.} The supported
 statement is therefore conditional. If the waiting at a full block arises as in the
 model, if eligible blocks exist and if a move costs little, then moving deliveries away
@@ -87,7 +87,7 @@ between the training period and the test period, in which the stops took longer 
 every load and more blocks were closed (Section~\ref{sec:res_e4_remaining}). \rev{The
 terminal confirmed that blocks were emptied for maintenance in this period and that
 further blocks on the waterside were set aside for the introduction of automated
-guided vehicles.} That the
+guided vehicles (Appendix~\ref{app:interview_clarification}).} That the
 model produces only about half of the hours above the corridor also on the training
 period shows, however, that the missing
 slowdown in the busiest hours is a limitation of the model, not of the test period. It
@@ -98,9 +98,7 @@ blocks. The three highest peaks of the test period occur at the usual number of
 arrivals, and their additional time lies in the exit after the last stop
 (Section~\ref{sec:res_e4_remaining}). In discussions with the terminal during the
 development of the model, such peaks were attributed to traffic congestion outside the
-terminal, which the terminal cannot influence. \rev{When the results were discussed,
-the terminal confirmed this explanation for long exits during the day, in particular
-in the rush hours, when traffic jams outside the terminal back up to the exit gate.} The normal arrivals and the long exits
+terminal, which the terminal cannot influence. The normal arrivals and the long exits
 are consistent with this explanation, but they do not prove an external cause.
 
 This pattern suggests that part of the extreme peaks has causes outside the handling
@@ -150,7 +148,7 @@ discovered control flow is a necessary basis of the simulation, but not the sour
 its remaining error.
 
 \paragraph{Simplicity and the analyst.} Simplicity was not used for the selection,
-because in this log a small net obtains its size either by rejecting frequent
+because \rev{in the evaluated discovery grid} a small net obtains its size either by rejecting frequent
 sequences or by allowing every sequence of stops (Section~\ref{sec:res_rules}). The
 selected net has a cost for the analyst, however. With 34 silent transitions, HM 0.7
 is harder to read and to change by hand than its language suggests, and an analyst
@@ -266,14 +264,14 @@ The threats are grouped as construct, internal, external and conclusion validity
 \subsection{Construct Validity}
 \paragraph{What a stop measures.} A recorded stop is time at the block, not service
 time. \rev{It lasts from the entry into the lane until the order is completed
-(Section~\ref{sec:disc_stakeholders}), so it contains the waiting for the crane.} The
+(Appendix~\ref{app:interview_clarification}), so it contains the waiting for the crane.} The
 log records a fourth truck at a block for 5.6\,\% of the training stops\rev{, which the
 limit of three lanes of the model does not allow. The three lanes are therefore a
 simplification for the simulation (Section~\ref{sec:exp_e4_configs}).} Part of the waiting in the recorded stops stays
 in the learned service time, which may be one reason why the simulated stops grow too
 little at the busiest blocks. \rev{The terminal named a further possible cause, other
 landside requests that the cranes serve between the trucks
-(Section~\ref{sec:disc_stakeholders}).} A truck that had to queue for a lane also loses the
+(Appendix~\ref{app:interview_model}).} A truck that had to queue for a lane also loses the
 learned remainder of its waiting, which may contribute to the approach at a full
 block being shorter in the simulation than observed.
 
@@ -299,7 +297,7 @@ were changed after Gate In, the planned number of stops would carry information 
 the visit itself, and the stop guard would make the simulated number of stops look
 better than a prospective run could. \rev{The terminal confirmed that the planned stops
 and containers are fixed when the truck passes Gate In, so the stop guard uses only
-information that is available at Gate In (Section~\ref{sec:disc_stakeholders}).}
+information that is available at Gate In (Appendix~\ref{app:interview_clarification}).}
 
 \subsection{Internal Validity}
 \paragraph{Retrospective hold-out.} Every selection uses the training log, and its
@@ -346,21 +344,12 @@ the author worked at the terminal for six years, and this operational knowledge
 informed the domain rules, the interpretation of the records and the assessment of
 the results.
 
-The terminal confirmed the domain rules, the three lanes per block, that all
-sequences of the event log are real operational variants, and the way in which the
-yard position of a delivery is assigned at Gate In. It also specified the corridor as the mean
-turnaround time of the trucks that leave in an hour and pointed out that below the
-corridor capacity can be shifted from the trucks to the waterside. The results of the
-simulation were not part of this confirmation.
-
 \begin{revision}
-The results were discussed with the terminal in an interview along a prepared set of
-questions (Appendix~\ref{app:interview}). The terminal found the KPI suitable. The corridor is a management target
-that balances the efficiency of the terminal with the satisfaction of its customers.
-Operations usually report by shift or by day, but the terminal considered the hourly
-breakdown appropriate for the analysis.
+The model and its results were discussed with the terminal in an interview along a
+prepared set of questions. Appendix~\ref{app:interview} documents it in the version that the
+interviewee confirmed.
 
-On the control flow, the terminal noted that every recorded sequence occurred in
+On the control flow (Appendix~\ref{app:interview_cf}), the terminal noted that every recorded sequence occurred in
 reality, although not every one follows an optimal routing. It explained that
 simulations at a terminal usually study how a resource or the duration of an activity
 responds to a changed arrival rate, so that the model has to generate the relevant
@@ -379,12 +368,26 @@ and, through its loops, the visits to two blocks that drive the queueing at the 
 It added that with few activities a net that generates all relevant sequences needs
 many skips, and that representing each handling operation by one activity already
 reduces the complexity, because the stops at the different resources can in principle
-follow in any order.
+follow in any order. As long as the
+availability of the resources, the demand and the frequency of the handling types can
+be changed, the net only has to ensure that the most frequent sequences can be
+simulated.
 
-It found the behaviour of the final configuration plausible, in the use of the blocks,
-their capacity, the relation between arrivals and turnaround time and the level of the
-turnaround time. It considered a limit of three trucks at a block at once a fair
-maximum load of a block for a simulation model.
+It found the behaviour of the final configuration plausible (Appendix~\ref{app:interview_model}).
+That no block receives more than about 6\,\% of the RMG stops matches the roughly equal
+use of the automated blocks. It considered the limit of three lanes plausible, because
+physical limits restrict the lanes and the waiting, which depends on the occupation of
+a block, can be interpreted only if the model represents such a limit. That busy hours
+have longer visits it called a basic behaviour without which a simulation gives no
+meaningful results. With the visits underestimated by 8 minutes on average, the size
+of an effect cannot be shown, while its direction and the visits it affects remain
+informative. It considered the shares around the corridor well represented and the
+underestimated long visits less important for a model aimed at the corridor. The
+evaluation in this thesis is stricter here, because the hours above the corridor are
+the ones that the rule is meant to reduce (Section~\ref{sec:disc_adequacy}). That the
+learned models use the queue and the workload at a block for the times, and that the
+direction of the handling affects the waiting and the service, it found plausible from
+the perspective of the terminal.
 
 Table~\ref{tab:disc_load_profiles} shows the load profiles that were discussed. The
 final configuration reproduces how the approach to a block grows with the trucks
@@ -401,42 +404,62 @@ terminal considered it important that a simulation model captures this pattern.
 
 \input{tables/disc_load_profiles}
 
-On the allocation rule, the terminal noted that the yard position is assigned at Gate
-In by the berth of the vessel and the fill of the blocks, not by the trucks that are
-heading to a block, and that a load-aware assignment would need an additional
-calculation of the current and planned load of each block. It found it plausible that
-spreading the trucks over the blocks reduces the queueing, and it saw a benefit for
-the traffic on the terminal already in moving the queue from the road in front of a
-full block into the lanes of the blocks, where the trucks no longer obstruct other
-landside traffic. It judged even the widest rule operationally acceptable, because the
-storage planning spreads the containers of a vessel over several blocks anyway, so
-that the loading of a vessel does not depend on a single block. On the trustworthiness
-of the results, the terminal considered the direction of the effect more relevant than
-its size, which has no direct economic impact. It expected that the underestimated
-service time makes the shift of hours into the corridor look more favourable than it
-would be at the terminal. The waiting is reproduced well and the service is too short,
-so the simulated turnaround time is too short. When the rule reduces the waiting, the
-service that remains is still too short, and the simulated hours fall below 35
-minutes more easily than real ones would. The size of the effect therefore cannot be
-taken at face value, while its direction, which is the same for all three levels of
-flexibility, remains informative. Within the model, a stronger slowdown of the stops
-enlarges the effect rather than reducing it (Section~\ref{sec:disc_adequacy}).
-\end{revision}
+On the allocation rule (Appendix~\ref{app:interview_scenario}), the terminal noted that the yard
+position is assigned at Gate In by the berth of the vessel and the fill of the blocks,
+not by the trucks that are heading to a block, and that a load-aware assignment would
+need an additional calculation of the current and planned load of each block. Roughly
+nine blocks cover the length of a vessel, which leaves room to move a container to a
+neighbouring block and still keep it close to its berth. The fill of the blocks it
+considered the more relevant second criterion, which a future study could add to the
+rule, while the scenario as designed isolates the basic effect. It found it plausible
+that spreading the trucks over the blocks reduces the queueing, and it saw a benefit
+for the traffic on the terminal already in moving roughly every fifth delivery from
+the queue in front of a full block into the lanes of another block, where the trucks
+no longer obstruct other landside traffic, regardless of the change of the visit
+times. It judged even the widest rule operationally acceptable, because the storage
+planning spreads the containers of a vessel over several blocks anyway, so that the
+loading of a vessel does not depend on a single block. That the rule finds a less
+occupied block in most cases indicates that it is applicable in general, although what
+counts as too full would have to be agreed with the yard planning.
 
-\rev{This assessment is a face validation. The terminal judged the results from its
-operational experience and did not compare them with its own data.} The plausibility
-of the results was \rev{also} assessed by the author. \rev{In follow-up questions after
-the interview, the terminal confirmed that the planned stops and containers of a visit
-are fixed when the truck passes Gate In and that a recorded RMG stop lasts from the
-entry into the lane until the order is completed and the truck may leave. It
-confirmed that, after Easter, further blocks on the waterside were set aside for the
-introduction of automated guided vehicles and that three of the remaining blocks were
+On the trustworthiness of the results, the terminal considered the share of relocated
+deliveries informative regardless of the simulated visit times, and the limit of three
+lanes a reasonable basis to believe it. It expected that the underestimated service
+time makes the shift of hours into the corridor look more favourable than it would be
+at the terminal. The waiting is reproduced well and the service is too short, so the
+simulated turnaround time is too short. When the rule reduces the waiting, the service
+that remains is still too short, and the simulated hours fall below 35 minutes more
+easily than real ones would. Because the direction of the effect is the same for all
+three levels of flexibility, it considered the results trustworthy in their direction,
+their mechanism and the share of relocated deliveries, but not in the size of the
+effect. As the turnaround time of a truck is not valued in money and the effect on the
+waterside is minimal, the size matters less, and with the overall behaviour captured
+it saw no reason to doubt the results in principle. Within the model, a stronger
+slowdown of the stops enlarges the effect rather than reducing it
+(Section~\ref{sec:disc_adequacy}).
+
+The terminal also found the KPI suitable (Appendix~\ref{app:interview_clarification}). The corridor is a
+management target that balances the efficiency of the terminal with the satisfaction
+of its customers. Operations usually report by shift or by day, but the hourly
+breakdown suits the analysis, and the minimum of 20 trucks per hour is a plausible
+choice that reduces the weight of unrepresentative night and Saturday afternoon hours.
+It suggested to examine whether the hours with more than 100 arrivals fall mainly
+into or above the corridor. It further confirmed that the planned stops and containers
+of a visit do not change once the truck is sent onto the terminal, and that a recorded
+RMG stop lasts from the entry into the lane until the order is completed and the truck
+may leave. After Easter, further blocks on the waterside were set aside for the
+introduction of automated guided vehicles, and three of the remaining blocks were
 emptied for maintenance, which made the blocks in normal operation fuller. Every block
 can take every container, because all blocks have areas for reefer containers and
 admit the same classes of dangerous goods. A move to another block lengthens the
 driving only slightly and causes a rehandling only when the receiving block is
-particularly full. These are operational assessments, not measured costs.} None of this knowledge is independent of the
-study, because the confirmation \rev{and the assessment of the results came from
+particularly full. These are operational assessments, not measured costs.
+\end{revision}
+
+\rev{This assessment is a face validation. The terminal judged the results from its
+operational experience and did not compare them with its own data.} The plausibility
+of the results was \rev{also} assessed by the author. None of this knowledge is independent of the
+study, because \rev{the domain knowledge and the assessment of the results came from
 within the project, and the operational knowledge of the author informed the model as
 well as its assessment}. An assumption that the modeller puts into the model cannot be confirmed by
 the same model. The records can only show that they do not contradict it, as they do

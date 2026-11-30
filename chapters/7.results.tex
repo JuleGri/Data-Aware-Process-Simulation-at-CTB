@@ -18,7 +18,7 @@ given in Appendix~\ref{app:sim_results}.
 
 Of the 19 discovered nets, \rev{five sound nets lie on the front of fitness and
 precision, and three sound nets} accept every frequent sequence, IM
-0.0, HM 0.7 and ILP 1.00. All nets that replay most visits are highly precise,
+0.0, HM 0.7 and ILP 1.00. \rev{Precision is high for most nets},
 because the visits are short and repetitive. The other sound nets reject frequent
 sequences, the filtered Inductive Miner nets among them the most frequent
 multi-block sequence. IM 0.0 and ILP 1.00 allow visits that no truck can perform,
@@ -51,7 +51,7 @@ nets, and Table~\ref{tab:app_e1_conformance} gives all values on both logs.
 
 \paragraph{\rev{Phase 1, quality of the nets.}}
 \label{sec:res_e1_level1}
-Compared with traditional process mining studies, all sound nets in this use case reach a high precision.
+Compared with traditional process mining studies, \rev{most} sound nets in this use case reach a high precision.
 The reason lies in the recorded sequences, as truck visits are relatively short and repetitive. A visit has one
 to four stops, 91\,\% of the trucks make a single stop, and the six most frequent of
 the 82 sequences cover 88.5\,\% of the visits. A net that reproduces these few
@@ -66,7 +66,7 @@ visits, which gives partial credit to a visit with small deviations, and
 Figure~\ref{fig:res_e1_tradeoff_train} plots precision against it. The share of
 fitting visits, the visits whose complete sequence the net can replay, belongs to
 phase 2, because a visit that a net cannot replay is a visit that the simulator never
-generates. Table~\ref{tab:app_e1_conformance} gives both forms on both logs.}
+generates. Table~\ref{tab:app_e1_conformance} gives both measures on both logs.}
 
 The sound nets fall into three groups. The Heuristics nets with thresholds of 0.7 to
 0.9 are almost perfectly precise and still replay nearly every visit. IM 0.0 and
@@ -100,7 +100,7 @@ are weighted, so phase 1 alone does not choose among them.}
 \label{fig:res_e1_tradeoff_train}
 \end{figure}
 
-\paragraph{\rev{Phase 2, fitness for simulation.}}
+\paragraph{\rev{Phase 2, suitability for simulation.}}
 \label{sec:res_e1_level2}
 A high \rev{fitness, and even a high} share of fitting visits\rev{,} can hide which visits a net rejects. Most nets
 reject frequent sequences, and some reject exactly the multi-block visits that the
@@ -125,7 +125,7 @@ is 0.991 to 0.994}.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/discovery_prom/e1_split13apr_variant_coverage.pdf}
-\caption{Training sequences accepted by each sound candidate.}
+\caption{Training sequences accepted by each sound candidate\rev{, with the alignment-based fitness of Table~\ref{tab:rq1_e1_levels}}.}
 \label{fig:res_e1_variant_coverage}
 \end{figure}
 
@@ -174,7 +174,8 @@ at once. None of these sequences occurs in the training log.
 
 HM 0.7 is therefore the only net that meets the rule criterion. It is selected
 because it is the only \rev{net that meets all three criteria, soundness, coverage and
-the domain rules,} not because of a ranking among several. Its
+the domain rules,} not because of a ranking among several. \rev{The choice of the
+precision variant therefore does not affect the selection.} Its
 precision, the highest of the three \rev{admissible nets} (0.998, against 0.842 and
 0.773), corroborates the choice. No repair of the net is needed for it to comply with the domain rules,
 and it is used exactly as discovered. \rev{A repair of the other two admissible nets
@@ -191,10 +192,11 @@ net, HM 0.7 is not the simplest of the three. It has 22 places and 45 transition
 their size by rejecting frequent behaviour. ILP 0.00, for example, has six places and
 fits 40.8\,\% of the training visits. The smallest admissible net, ILP 1.00, is small
 because a single state for all stops allows every sequence of stops, including
-visits that no truck can perform. \rev{Within the discovery grid, a} selection by
-simplicity would therefore have given up coverage or the domain rules. \rev{Simplicity is assessed on two levels. The behaviour of the selected
-net cannot be made simpler without a loss. Its representation, in contrast, can be
-simplified without changing the language.} The silent transitions of HM 0.7 come from
+visits that no truck can perform. \rev{Simplicity is assessed on two levels. Within the
+evaluated discovery grid, the smaller sound alternatives either reject required
+behaviour or permit visits that violate the domain rules, so that a selection by
+simplicity would have given up coverage or the domain rules. The representation of the
+selected net, in contrast, can be simplified without changing the language.} The silent transitions of HM 0.7 come from
 the conversion of the causal net of the Heuristics Miner into a Petri net, in which
 \rev{every dependency between two activities becomes a silent transition. HM 0.7 is a
 state machine. Every transition has one input and one output place, and every silent
@@ -207,8 +209,8 @@ routing model of Table~\ref{tab:app_inventory}. The fusion of series places
 choices between at least two alternatives and disappear only when activities appear
 on several transitions, as in the state machine of Appendix~\ref{app:replica}, which
 generates the same visits. The languages of the discovered net, the reduced net and
-the causal net were compared and are equal. Simplicity is ranked after the fitness for
-simulation and after precision, which are meaningful only for a net that fits the
+the causal net were compared and are equal. Simplicity is ranked after \rev{fitness, precision and the suitability for
+simulation, because simplicity and precision} are meaningful only for a net that fits the
 log \cite{Buijs2014Quality}. The simulation uses the net as discovered, so that the
 discovery result is evaluated unchanged and every routing model belongs to a
 transition of the discovered net. The stop guard acts on its silent transitions.}
@@ -566,9 +568,10 @@ period.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/simulation_model/sim_e4_chain.pdf}
-\par\smallskip{\footnotesize\raggedright\rev{Test period, means of five runs. The dashed lines mark the
-observed share, the limit of three lanes and the thresholds of the acceptance criteria. Values from
-Table~\ref{tab:rq2_responses} and Table~\ref{tab:rq2_chain}.}\par}
+\par\smallskip{\footnotesize\raggedright\rev{Test period, means of five runs, except the most trucks at one block at once, which
+is the largest value in any run, whereas Table~\ref{tab:rq2_responses} averages it over the
+runs. The dashed lines mark the observed share, the limit of three lanes and the
+thresholds of the acceptance criteria. Values from Table~\ref{tab:rq2_chain}.}\par}
 \caption{\rev{Four measures along the steps of the error attribution.}}
 \label{fig:res_e4_chain}
 % Figure: trucksimulation/simulation_e3/plot_e4_chain.py (reads tables/rq2_chain.tex)

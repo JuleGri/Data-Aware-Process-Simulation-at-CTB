@@ -75,7 +75,8 @@ f0 & \multicolumn{5}{l}{final configuration on the training period} & Model erro
 \label{app:verification}
 
 Section~\ref{sec:res_e4_verification} summarises the verification. This section gives
-the results of the five tests of Section~\ref{sec:exp_e4_verification}.
+the results of the five tests of Section~\ref{sec:exp_e4_verification} \rev{and of a
+further check of the load feature of the execution time}.
 
 \paragraph{Simulator extensions.} With all switches off, the extended simulator
 generates exactly the same log as ProSiT 1.0.4 for the same seed, checked for the
@@ -96,7 +97,11 @@ to these small differences outside the RMG blocks.
 
 \paragraph{Domain rules.} No configuration of E4, all of which use HM 0.7 with the
 stop guard, generates a visit without a stop, overlapping stops of one truck or more
-than four stops. The contrast nets of E3 are not part of this test.
+than four stops. The contrast nets of E3 are not part of this test. \rev{Every
+configuration with three lanes checked at the start of a stop keeps at most three
+trucks at a block at once (Table~\ref{tab:rq2_chain}). Without this extension, up to
+23 trucks are at one block at once, a defect of the base model that
+Section~\ref{sec:res_e4_start} reports, not an error of the extensions.}
 
 \paragraph{Count of stops in progress.} Recomputed from the generated log, the number
 of stops in progress at a block is larger than the number the simulator used for 14
