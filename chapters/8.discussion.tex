@@ -356,39 +356,39 @@ prepared set of questions. Appendix~\ref{app:interview} documents it in the vers
 the interviewee confirmed. The interview supported the main choices of the model, was
 critical where the model is weak and added two operational explanations.
 
-The terminal judged the coverage threshold of 0.1\,\% a reasonable cut-off, because the
-interaction with the automated blocks, including the visits to two blocks, lies in the
-frequent sequences, and a sequence that did not occur in six weeks is so rare that the
-model need not represent it. It called visits that no truck can perform unacceptable
+The coverage threshold of 0.1\,\% was assessed as a reasonable cut-off, because the combinatory complexity of the sequence construction does not display the optimal routing decisions, so including only the most frequent operational sequences is plausible. Additionally, the 
+interaction with the automated blocks, including the visits to two blocks, are included in the
+frequent sequences, which is important when asessing the behaviour for that yard section. A sequence that did not occur in six weeks is so rare that the
+model is not required to represent it. Vsits that no truck can perform are evaluated to be unacceptable for a model that is suppose to learn and represent realistic behavior
 (Appendix~\ref{app:interview_cf}). It found the limit of three lanes plausible, because
 the waiting at a block can be interpreted only with such a limit, and it found the
-roughly equal use of the blocks, the longer visits in busy hours and the features of
-the learned models plausible (Appendix~\ref{app:interview_model}). It confirmed that
+roughly equal use of the blocks, thelonger visits in busier hours, represented by the correlation of the amount of arrivals per hour and its mean TTT, and the features of
+the learned models plausible(Appendix~\ref{app:interview_model}). It was added, that the correlation of the arrivals of one hour and the potentially high mean TTT of the same hour do not necessarily uncover the origin of the long visits, as the source of disruption coould have happened in an earlier hour. It was confirmed that
 the yard position of a delivery is assigned at Gate In and that the planned stops do
-not change afterwards, and it considered the corridor a suitable KPI, with the hourly
-evaluation suited to the analysis and the minimum of 20 trucks per hour a plausible
-choice (Appendices~\ref{app:interview_scenario} and~\ref{app:interview_clarification}).
+not change afterwards. The KPI corridor with the hourly
+evaluation works well for this analysis and the minimum of 20 trucks per hour is a plausible
+choice in order to reduce distorting hours at night or on weekends (Appendices~\ref{app:interview_scenario} and~\ref{app:interview_clarification}).
 
-With the visits underestimated by 8 minutes on average, the terminal noted, the size of
-an effect cannot be shown, only its direction and the visits it affects. Because the
-waiting is reproduced well but the service is too short, the rule makes the shift of
-hours into the corridor look more favourable than it would be at the terminal. The
-terminal therefore trusts the results in their direction, their mechanism and the
+With the visits underestimated by 8 minutes on average, it was noted, that the size of
+an effect cannot be properly evaluated, only its direction and the visits it affects. As the
+waiting is reproduced well but the service times are too short, the rule makes the shift of
+hours into the corridor look more favourable than it would be observed in reality. The
+terminal therefore expressed their positivity about the results in their direction, their mechanism and the
 share of relocated deliveries, but not in the size of the effect
-(Appendices~\ref{app:interview_model} and~\ref{app:interview_scenario}). It considered the
-underestimated long visits less important for a model aimed at the corridor. The
+(Appendices~\ref{app:interview_model} and~\ref{app:interview_scenario}). The
+underestimated long visits are considered less important for a model, that's targeting the KPI corridor as they are often caused by individual or manual failures. The
 evaluation in this thesis is stricter here, because the hours above the corridor are
 the ones that the rule is meant to reduce, and within the model a stronger slowdown of
 the stops enlarges the effect rather than reducing it (Section~\ref{sec:disc_adequacy}).
 
-For the weak rise of the stop duration with the load of a block
+Regarding the rather weak rise of the stop duration in correlation with the load of a block
 (Table~\ref{tab:disc_load_profiles}), the terminal named a cause that the event log does
-not record. The landside crane of a block has been observed to serve two trucks and then
+not record. The landside crane of a block has been observed to regularly serve two trucks and then
 another landside request, for example from the rail, which could explain the longer
-stops when two other trucks are at the block. For the allocation rule, it named the
-fill of the blocks as the more relevant second criterion, because a move causes a
-rehandling only when the receiving block is particularly full. It judged even the
-widest rule operationally acceptable, because the storage planning spreads the
+stops when two other trucks are at the block. 
+When selecting an eligible neighbouring block, a second decision criterion could be interesting to investigate in, regarding the fill status of the eligible blocks, as a move causes a
+rehandling only when the receiving block is particularly full. Evaluating the three stages of flexibility for the allocation, even the
+widest rule would be operationally acceptable, given, that when granted free choice, the mean distance to the new block is only 5 and the storage planning spreads the
 containers of a vessel over several blocks anyway. These are operational assessments,
 not measured costs.
 
@@ -398,10 +398,7 @@ not measured costs.
 \rev{This assessment is a face validation. The terminal judged the results from its
 operational experience and did not compare them with its own data.} The plausibility
 of the results was \rev{also} assessed by the author. None of this knowledge is independent of the
-study, because \rev{the domain knowledge (Section~\ref{sec:exp_review}) and the assessment of the results came from
-within the project, and the operational knowledge of the author informed the model as
-well as its assessment}.The records can only show that they do not contradict assumptions made beforehand, as they do
-for rules 1 to 5.
+study, because \rev{the domain knowledge (Section~\ref{sec:exp_review}) and the assessment of the results came from within the project, and the operational knowledge of the author informed the model as well as its assessment}.The records can only show that they do not contradict assumptions made beforehand, as they do for rules 1 to 5.
 
 \section{Implications for Practice}
 \label{sec:disc_practice}
