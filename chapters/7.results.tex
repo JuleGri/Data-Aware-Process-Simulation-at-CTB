@@ -24,7 +24,7 @@ rule audit of E2 selects among them the net whose language respects the domain
 rules, and E3 tests in the simulator whether these criteria anticipate what a net
 generates.}
 
-Of the 19 discovered nets, \rev{five sound nets lie on the front of fitness and
+Of the 19 discovered nets, \rev{five sound nets lie on the Pareto front of fitness and
 precision, and three sound nets} \rev{are admissible, because they} accept every frequent sequence, IM
 0.0, HM 0.7 and ILP 1.00. \rev{Precision is high for most nets},
 as the visits are short and repetitive. The other sound nets reject frequent
@@ -60,7 +60,11 @@ nets, and Table~\ref{tab:app_e1_conformance} gives all values on both logs.
 
 \paragraph{\rev{Phase 1, quality of the nets.}}
 \label{sec:res_e1_level1}
-Compared with traditional process mining studies, \rev{most} sound nets in this use case reach a high precision.
+\rev{Most sound nets in this use case reach a high precision. Of the 16 sound nets, 15
+exceed 0.8. In the benchmark of Augusto et al.\ on 24 real-life logs, in contrast,
+many discovered models allow much more behaviour than the log shows, and even the
+most precise methods do not exceed a precision of 0.8 on every log
+\cite{DiscoveryBenchmark}.}
 The reason lies in the recorded sequences, as truck visits are relatively short and repetitive. A visit has one
 to four stops, 91\,\% of the trucks make a single stop, and the six most frequent of
 the 82 sequences cover 88.5\,\% of the visits. A net that reproduces these few
@@ -96,11 +100,12 @@ sequences therefore carry almost no weight in the evaluation of the terminal
 operations}. On the test log, the precision of the nets that replay more than 90\,\% of
 the visits changes by at most 0.015\rev{, and HM 0.7 fits 99.1\,\% of the test visits}.
 
-\rev{Five sound nets lie on the front of fitness and precision
+\rev{Five sound nets lie on the Pareto front of fitness and precision
 (Table~\ref{tab:rq1_e1_levels}). IM 0.0 has the highest fitness, and HM 0.7, HM 0.8
-and HM 0.9 combine an almost perfect precision with a fitness above 0.997. HM 0.9 /
-f0.1 reaches the front only through a precision of 1.000 against 0.9996, while it
-rejects 28\,\% of the visits. ILP 1.00 has the same fitness as IM 0.0 at a lower
+and HM 0.9 combine an almost perfect precision with a fitness above 0.997. \rev{HM 0.9 /
+f0.1 lies on the front only because its precision of 1.000 is marginally higher than
+the 0.9996 of HM 0.9, although it rejects 28\,\% of the visits. A place on the front
+alone therefore does not make a net suitable.} ILP 1.00 has the same fitness as IM 0.0 at a lower
 precision and lies off the front, although it accepts all 16 new test sequences.
 \rev{Generalisation is compared alongside the front.} Which net on the front is best depends on how fitness and precision
 are weighted, so phase 1 alone does not choose among them. The harmonic mean, which
@@ -354,28 +359,25 @@ visits.
 % Moved from Appendix C on 30 Nov 2026. Sources: simulation_e3/runs/split13apr_20261106/{main,noguard,guard_orig,samelang},
 %   runs/hm07_raw_20261111; replica: process_discovery/ablation_silent_guard.py --reference train
 %   -> analysis/ablation_silent_guard_20261113.
-\rev{Two controls examine the representation of the nets. The first replaces each
-admissible net by a state machine (Section~\ref{sec:bg_petri}) that accepts exactly the
-sequences of the net that respect rules 3 and 5. It is computed exactly, as in the
-rule audit of E2. The reachability graph of the net is turned into a deterministic
-automaton of its visible language, combined with the automata of the two rules,
-minimised and written with one place per state and one visible transition per edge,
-without silent transitions. Such a net takes every decision in the place in which a
-case is and cannot enable two stops of a truck at once. The three state machines
-reach a similarly low sequence distance to the training log (TVD of about 0.015), although the precision of
-these languages ranges from 0.825 to 0.998. The discovered IM 0.0
+\rev{The contrasts raise the question whether the impossible visits of IM 0.0 and
+ILP 1.00 come from their languages or from how their nets express the routing. Two
+controls separate the two. The first replaces each admissible net by a state machine
+(Section~\ref{sec:bg_petri}) that accepts exactly its sequences that respect rules 3
+and 5, computed exactly as in the rule audit of E2. The three state machines reach a
+similarly low sequence distance to the training log (TVD of about 0.015), although
+the precision of their languages ranges from 0.825 to 0.998. The discovered IM 0.0
 (Figure~\ref{fig:app_net_im}), whose parallel branches silent transitions can skip,
-generates with the simple guard 15.1\,\% visits without a stop and overlapping stops
-in 22.7\,\% of the multi-stop visits, a state machine of the unrestricted language
-of IM 0.0 none. The second control adds
-the marking to a replica of ProSiT's routing as a token game, with weights counted on
-the aligned training log \cite{mannhardt2023stochasticProcessesModelling}. The replica
-reproduces ProSiT on IM 0.0 (15.7 against 15.1\,\% visits without a stop), and with
-the marking these visits disappear (TVD 0.004 instead of 0.232). Its counting
-estimator is more flexible than ProSiT's trees, so it shows what the representation
-allows, not what ProSiT learns. Both controls concern the control flow. They indicate
-that the representation of the routing can affect the generated behaviour beyond what
-the conformance values capture.}
+generates visits without a stop and overlapping stops with the simple guard, a state
+machine of its unrestricted language none. The second control rebuilds ProSiT's
+routing as a token game with weights counted on the aligned training log
+\cite{mannhardt2023stochasticProcessesModelling}. It reproduces ProSiT on IM 0.0
+(15.7 against 15.1\,\% visits without a stop). Without the marking in its weights,
+it decides the skip of each parallel branch independently of the others, and with the
+marking the visits without a stop disappear. The replica is more flexible than
+ProSiT's trees and shows what the representation allows, not what ProSiT learns.
+Both controls concern the control flow only. They indicate that the representation of
+the routing can affect the generated visits beyond what the conformance values
+capture.}
 
 \paragraph{Turnaround time.} The turnaround time is reported, but at this point of
 the study not used for a decision. With a median of 57 and a P90 of 137 minutes, it
