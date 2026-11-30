@@ -552,7 +552,7 @@ conceptual validity and operational validity. Chapter~\ref{chp:results} reports 
 verification first, because the comparisons that follow rely on the extended
 simulator.
 
-\paragraph{\rev{Correction, not calibration}} \rev{No learned value is adjusted to the
+\rev{No learned value is adjusted to the
 simulated output. The values that are fixed, the three lanes, the domain rules and the
 calendars, come from the physical process or from the terminal. A part of the
 simulator is changed only if a cause of an implausible behaviour is found in ProSiT's
@@ -579,13 +579,13 @@ The routing, waiting-time and execution-time trees are used in every configurati
 Table~\ref{tab:exp_e4_configs} in Appendix~\ref{app:sim_results} lists all
 configurations. Their design rests on four decisions.
 
-\paragraph{One fitted model} All configurations start from the same predictive
+All configurations start from the same predictive
 parameters, fitted once on the training log, and change only the parts they state.
 A retrained parameter uses ProSiT's own feature table, discovery functions,
 hyperparameters and random state. A difference between two configurations is
 therefore caused by the changed part and not by a new fit.
 
-\paragraph{Conditional replay} A comparison with the log of a later period mixes the
+A comparison with the log of a later period mixes the
 error of the model with the change of the process between the periods
 \cite{Oezdemir2025RethinkingBPS}. Most configurations therefore replay the observed
 Gate-In times and case attributes of the test period, and the final configuration is
@@ -595,7 +595,7 @@ test period. To evaluate the queue and the service at a block, a simulated RMG s
 takes the observed block of its counterpart in the same visit, and the training
 shares otherwise. The error of the learned block choice is measured separately.
 
-\paragraph{Three lanes} \rev{The simulation model allows at most three trucks at a
+\rev{The simulation model allows at most three trucks at a
 block at once,} while ProSiT would read a capacity of four or five from the log. In
 the training log, 5.6\,\% of the RMG stops start while three other stops at the same
 block are in progress. \rev{The terminal considers this limit plausible, because physical
@@ -605,7 +605,7 @@ simulation model therefore uses \rev{this limit}, and four lanes are
 run only as a sensitivity analysis. The load profiles are compared only for the load
 states that three lanes allow.
 
-\paragraph{Exact counting} ProSiT's count of the activities in progress at a resource
+ ProSiT's count of the activities in progress at a resource
 is exact only if they end in the order in which they were booked. The verification
 measures how often this fails, and the base model and the configurations with the
 observed blocks are also run with an exact count.
