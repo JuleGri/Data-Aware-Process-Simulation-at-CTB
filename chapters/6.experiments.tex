@@ -99,7 +99,7 @@ which indicates a planned closure, for example for maintenance, rather than a su
 failure. \rev{The terminal confirmed that these blocks were emptied for maintenance and
 that, after Easter, further blocks on the waterside were set aside for the
 introduction of automated guided vehicles, which made the remaining blocks fuller
-. With fewer blocks in use, the same trucks meet fully
+. With fewer blocks in use, the same trucks approach fully
 loaded blocks more often. Another plausible explanation is the Easter holidays at the
 end of the training period. Cargo that was delayed then may have been moved into
 the following weeks and concentrated there. Individual day peaks could also be caused by a traffic jam outside the terminal, that hindered trucks from exiting the terminal smoothly (Appendix~\ref{app:interview_clarification})}.
@@ -181,11 +181,10 @@ statements about sequences, times and loads. The literature provides the methods
 and the concepts against which the model is designed and evaluated. The terminal
 contributes knowledge that the records do not contain, such as the physical limits
 of the blocks, the domain rules, \rev{the weights of the visit complexity score, the
-allocation scenario,} the definition of the KPI corridor and the way in
+allocation scenario design,} the definition of the KPI corridor and the way in
 which the yard position of a delivery is assigned. This knowledge comes from the
 discussions with terminal development and the data warehouse and business
-intelligence team during the development of the model in summer 2026, and from the
-six years that the author worked at the terminal. \rev{After the experiments, the model
+intelligence team during the development of the model in summer 2026. \rev{After the experiments, the model
 and its results were discussed with the terminal in an interview
 (Section~\ref{sec:disc_stakeholders} and Appendix~\ref{app:interview}).}
 
@@ -312,15 +311,14 @@ replay on the test log. Reported only\rev{, because it is
 the only measure of E1 that uses the test log}. Token-based
 generalisation \cite{Buijs2014Quality} is not used, because it depends on the
 representation of the net.
-\item \rev{\textbf{Pareto front.} Fitness and precision usually define a Pareto front, a
+\item \rev{\textbf{Pareto front.} Fitness and precision can be defined in a Pareto front, a
 set of nets of which none can be improved in one measure without becoming worse in
 the other \cite{Aalst2022Foundations}. A sound net lies on this front, in short on the
 front, if no other sound net is at least as good in both measures on the training log
 and better in one of them. Generalisation is not part of the front, because it is
 measured on the test log. Which net on the front is best depends on how fitness and
 precision are weighted. As a common weighting, the harmonic mean of fitness and
-precision is reported, with which Vinci and de Leoni balance the two measures
-\cite{SimulationGuidedRepair2025} and which benchmarks of discovery algorithms call
+precision is reported, which benchmarks of discovery algorithms call
 the F-score \cite{DiscoveryBenchmark}.}
 \item \textbf{Simplicity.} The size of the net, measured by its places and its
 visible and silent transitions. Reported only, because a net that is small but
