@@ -34,9 +34,12 @@ for a resource that serves one case after another, partly because of two defects
 the software version, and its learned block choice sent most trucks to a single block.
 With the state of a block computed for three lanes and the observed trucks and blocks
 replayed, it reproduces normal operations and the rise of the waiting with the load of
-a block. \rev{Without the replay, the learned arrivals and block choice generate almost
-none of the congested hours, even with these corrections, so the learned behaviour
-alone does not carry the busy days of the terminal.} \rev{The event log shows how long a truck stays at a block, but not how the
+a block. \rev{These learned models of the process carry the replayed operation. What the
+learned inputs cannot generate are the busy days. ProSiT's arrival model describes the
+average week, and the learned block choice does not know which blocks are busy on a
+given day, so a run with generated arrivals and blocks produces almost none of the
+congested hours. A prospective use therefore needs arrivals and blocks from the
+planning systems of the terminal, not a different model of the process.} \rev{The event log shows how long a truck stays at a block, but not how the
 lanes and cranes are used. It does not allow the contributions of crane availability
 and competing operations to the stop duration to be identified separately, and} the
 slowdown in the most congested hours remains underestimated.
@@ -70,10 +73,42 @@ and~\ref{app:model_inspection}).
 \section{Limitations}
 \label{sec:concl_limitations}
 
-The results hold for the extended simulator, not for ProSiT as it is, and for a
-retrospective evaluation in which the observed arrivals and blocks are replayed. The
-event log records the time a truck spends at a block, not the use of its lanes and
-cranes, so waiting and handling cannot be fully separated. The domain knowledge \rev{came from}
+\rev{The study applies data-aware process simulation to one terminal. Its limits lie in
+the data, in what the simulation framework can learn from them, in the validity of the
+results and in how far they could be validated.}
+
+\paragraph{\rev{Data.}} \rev{The event log is case-centric. Each truck visit is one case,
+and its attributes describe the visit as a whole, as ProSiT requires. For a visit with
+several stops, the containers of each stop are not attributes of that stop, so the
+effect of the concrete load of a stop on its duration cannot be learned separately.
+The log records the time a truck spends at a block, from the entry into the lane until
+the order is completed, but not the use of the lanes and cranes or the other landside
+and waterside requests that compete for them, so waiting and handling cannot be
+separated. The data cover one terminal and eight and a half weeks in spring 2026, the
+timestamps are floored to the minute, and the cleaning removed visits with incomplete
+records.}
+
+\paragraph{\rev{Simulation framework.}} \rev{The data-aware models that ProSiT learns carry
+the replayed operation, but its learned inputs do not generate the busy days. The
+arrival model describes the average week, and the learned block choice does not know
+which blocks are busy on a given day. The evaluation therefore replays the observed
+arrivals and blocks and is retrospective. ProSiT 1.0.4 treats a resource as serving one
+case after another and contains two defects in how it counts the cases at a resource,
+so the results hold for the simulator with the extensions of
+Table~\ref{tab:sim_adaptations}, which are written for this version. The learned models
+depend on the depth of the trees, and their leaves for long queues rest on few
+training stops, so results under heavy congestion cannot be trusted.}
+
+\paragraph{\rev{Validity of the results.}} \rev{The final configuration reproduces less
+than half of the hours above the corridor and misses acceptance criterion 2. The
+evaluation of the allocation rule is therefore a what-if demonstration, which shows the
+direction and the mechanism of an effect, not its size at the terminal. No data from
+the terminal show how the rule would act in practice, the costs of a move are not
+modelled, and whether the learned relations between load and waiting hold when the
+allocation changes cannot be tested with these data. The discovery grid is bounded,
+and the selected net is the best choice of this grid for this log.}
+
+\paragraph{\rev{Validation.}} The domain knowledge \rev{came from}
 within the project\rev{, and the terminal judged the results plausible from
 its operational experience without comparing them with its own data}, so neither is
 an independent validation (Section\rev{s}~\ref{sec:disc_threats} \rev{and~\ref{sec:disc_stakeholders}}).
@@ -86,7 +121,10 @@ options of ProSiT, so that processes whose resources serve several cases at once
 simulated without changes to the simulator. Version 1.0.5 already removes one of the
 defects. Second, events at the level of the equipment, such as the start and the end of
 the crane handling and the lane a truck uses, would separate the waiting from the
-handling. Third, a prospective use needs an arrival model that reproduces the busy
+handling. \rev{An object-centric event log with trucks, containers, blocks and cranes
+as objects \cite{VanDerAalst2023OCPM} and an object-centric simulation
+\cite{Knopp2023ObjectCentricSimulation} would also let the load of each stop, not only
+that of the visit, enter the learned durations.} Third, a prospective use needs an arrival model that reproduces the busy
 hours of particular days, not only the average week, and the block of each container
 from the yard plan instead of the replay (Section~\ref{sec:res_e4_depth}).
 Disruptions outside the terminal, such as traffic congestion, could then be added as
