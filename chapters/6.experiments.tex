@@ -314,23 +314,23 @@ was not used, because precision only ranks the nets that already meet the soundn
 coverage and rule criteria, so the choice of the variant can affect the selection only
 if several nets meet them.}
 \item \textbf{Generalisation.} \rev{The test log, which the discovery has not seen,
-serves as held-out data \cite{SimulationGuidedRepair2025,Vinci2026prosit}.
-Generalisation is assessed on it in two ways. Fitness, precision and the share of
-fitting visits on the test log show how well a net carries over to a later period.
-The share of the 16 new test sequences, which occur in the test log but not in the
-training log, that the net accepts (Gen.) is a stricter view on the level of
-sequences. Generalisation is evaluated for every net but does not enter the
-selection, because the test log is held out for the evaluation and the selection uses
-the training log only. Whether a low value matters for the intended use is discussed
-with the results (Section~\ref{sec:res_e1_level1}).} Token-based
+serves as held-out data, as in the temporal splits that Vinci and de Leoni use to
+evaluate discovered and simulated models \cite{SimulationGuidedRepair2025,Vinci2026prosit}.
+Generalisation, the third quality criterion of phase 1, is assessed on it in two
+ways. Fitness, precision and the share of fitting visits on the test log show how
+well a net carries over to a later period. The share of the 16 new test sequences,
+which occur in the test log but not in the training log, that the net accepts (Gen.)
+is a stricter view on the level of sequences. For a simulation model, a higher
+generalisation is worth having only if the additional sequences are possible visits,
+which phase 2 and the rule audit check.} Token-based
 generalisation \cite{Buijs2014Quality} is not used, because it depends on the
 representation of the net.
 \item \rev{\textbf{Pareto front.} Fitness and precision can be defined in a Pareto front, a
 set of nets of which none can be improved in one measure without becoming worse in
 the other \cite{Aalst2022Foundations}. A sound net lies on this front, in short on the
 front, if no other sound net is at least as good in both measures on the training log
-and better in one of them. Generalisation is not part of the front, because it is
-measured on the test log. Which net on the front is best depends on how fitness and
+and better in one of them. \rev{Generalisation is compared alongside the front.}
+Which net on the front is best depends on how fitness and
 precision are weighted. As a common weighting, the harmonic mean of fitness and
 precision is reported, which benchmarks of discovery algorithms call
 the F-score \cite{DiscoveryBenchmark}.}
