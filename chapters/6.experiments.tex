@@ -179,7 +179,8 @@ kind of claim. The operational records of the terminal support empirical
 statements about sequences, times and loads. The literature provides the methods
 and the concepts against which the model is designed and evaluated. The terminal
 contributes knowledge that the records do not contain, such as the physical limits
-of the blocks, the domain rules, the definition of the KPI corridor and the way in
+of the blocks, the domain rules, \rev{the weights of the visit complexity score, the
+allocation scenario,} the definition of the KPI corridor and the way in
 which the yard position of a delivery is assigned. This knowledge comes from the
 discussions with terminal development and the data warehouse and business
 intelligence team during the development of the model in summer 2026, and from the
@@ -764,7 +765,8 @@ container goes to the centre of the yard, usually to block T13 by default
 block will be facing.
 
 \paragraph{The allocation rule}
-The scenario changes the default block allocation at the moment a truck passes Gate
+\rev{The rule was designed together with the project team of the terminal during the
+development of the model.} The scenario changes the default block allocation at the moment a truck passes Gate
 In. It moves only RMG deliveries, because for a delivery the blocks are
 interchangeable, whereas a receive or a mixed stop needs the block where its
 container is and keeps its observed block. Because the terminal assigns the yard
