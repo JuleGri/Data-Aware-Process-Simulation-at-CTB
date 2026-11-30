@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.6)  29 NOV 2026 23:41
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.6)  30 NOV 2026 01:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2735,8 +2735,9 @@ h' as default language. on input line 116.
 (chapters/4.data_prep.aux) (chapters/6.experiments.aux)
 (chapters/5.discovery_prosit.aux) (chapters/7.results.aux)
 (chapters/8.discussion.aux) (chapters/9.conclusion.aux)
-(appendices/observed_behaviour.aux) (appendices/discovery_results.aux)
-(appendices/simulation_results.aux) (appendices/prosit_model_inventory.aux)
+(appendices/interview.aux) (appendices/observed_behaviour.aux)
+(appendices/discovery_results.aux) (appendices/simulation_results.aux)
+(appendices/prosit_model_inventory.aux)
 (appendices/model_inspection_and_reproduction.aux))
 \openout1 = `dissertation.aux'.
 
@@ -3236,9 +3237,9 @@ File: figures/kpi/drift_daily.pdf Graphic file (type pdf)
 <use figures/kpi/drift_daily.pdf>
  [43] [44] [45] [46]
 LaTeX Font Info:    Font shape `TU/EBGaramond12-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 10.40002pt on input line 296.
+(Font)              scaled to size 10.40002pt on input line 297.
 LaTeX Font Info:    Font shape `TU/EBGaramond12-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 9.10002pt on input line 300.
+(Font)              scaled to size 9.10002pt on input line 301.
  [47] [48] [49] [50]
 Underfull \vbox (badness 5954) has occurred while \output is active []
 
@@ -3248,7 +3249,7 @@ Underfull \vbox (badness 1728) has occurred while \output is active []
 
  [53]
 [54] [55]
-Overfull \hbox (1.44688pt too wide) in paragraph at lines 690--697
+Overfull \hbox (1.44688pt too wide) in paragraph at lines 691--698
 [] []\TU/EBGaramond12-Regular.otf(2)/m/sc/12 Reference values[] \TU/EBGaramond1
 2-Regular.otf(2)/m/n/12 A distance between a simulated and an observed log is i
 nterpreted against
@@ -3395,50 +3396,45 @@ Chapter 7.
 
 
 
-]
-Overfull \hbox (8.9517pt too wide) in paragraph at lines 63--74
+] [105]
+Overfull \hbox (8.9517pt too wide) in paragraph at lines 84--95
 [] []\TU/EBGaramond12-Regular.otf(2)/m/sc/12 Model error and drift.[] \TU/EBGar
 amond12-Regular.otf(2)/m/n/12 Part of the gap between the simulated and the obs
 erved turnaround
  []
 
-[105]
-Overfull \hbox (2.55568pt too wide) in paragraph at lines 94--101
+[106]
+Overfull \hbox (2.55568pt too wide) in paragraph at lines 115--122
 [] []\TU/EBGaramond12-Regular.otf(2)/m/sc/12 Conditions of the result.[] \TU/EB
 Garamond12-Regular.otf(2)/m/n/12 The result is conditional on the replayed arri
 vals, case attributes
  []
 
-[106]
-Overfull \hbox (11.43027pt too wide) in paragraph at lines 158--158
+[107]
+Overfull \hbox (11.43027pt too wide) in paragraph at lines 179--179
 |[]\TU/EBGaramond12-Regular.otf(2)/m/sc/17.28 Data-Aware Simulation in a Physic
 al Logistics Pro-
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [107]
-[108]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [109]
-[110]
-Overfull \hbox (6.8683pt too wide) in paragraph at lines 317--317
+[108] [109] [110] [111]
+Overfull \hbox (6.8683pt too wide) in paragraph at lines 338--338
 |[]\TU/EBGaramond12-Regular.otf(2)/m/sc/17.28 Domain Knowledge []and Assessment
  of the Results[]| 
  []
 
-[111]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [112]
-(tables/disc_load_profiles.tex
+[112] (tables/disc_load_profiles.tex
 
 Package fontspec Info: 
 (fontspec)             EBGaramond12-Regular scale = 1.0.
 
-) [113] [114]) [115]
+)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [113]
+Underfull \vbox (badness 2698) has occurred while \output is active []
+
+ [114])
+[115]
 \openout2 = `chapters/9.conclusion.aux'.
 
  (chapters/9.conclusion.tex
@@ -3453,21 +3449,41 @@ Underfull \vbox (badness 1158) has occurred while \output is active []
 
 ]
 [117]) [118]
-\openout2 = `appendices/observed_behaviour.aux'.
+\openout2 = `appendices/interview.aux'.
 
- (appendices/observed_behaviour.tex
+ (appendices/interview.tex
 Appendix A.
+
+Package fontspec Info: 
+(fontspec)             EBGaramond12-Regular scale = 1.0.
+
 [119
 
 
 
 
-] (tables/obs_descriptives.tex) [120]
+] [120] [121] [122]
+Overfull \hbox (11.43971pt too wide) in paragraph at lines 203--208
+ \TU/EBGaramond12-Regular.otf(2)/m/it/12 Discussed with reference toTable [][]7
+.1[][] (relation of service and waiting time), Figure [][]6.10[][] (turnaround
+ []
+
+[123] [124]) [125]
+\openout2 = `appendices/observed_behaviour.aux'.
+
+ (appendices/observed_behaviour.tex
+Appendix B.
+[126
+
+
+
+
+] (tables/obs_descriptives.tex) [127]
 File: figures/observed/block_occupancy.png Graphic file (type bmp)
 <figures/observed/block_occupancy.png>
 File: figures/observed/ttt_corridor.pdf Graphic file (type pdf)
 <use figures/observed/ttt_corridor.pdf>
- [121] [122]
+ [128] [129]
 (tables/kpi_long_visits.tex
 
 Package fontspec Info: 
@@ -3475,12 +3491,12 @@ Package fontspec Info:
 
 LaTeX Font Info:    Font shape `TU/EBGaramond12-Regular.otf(4)/m/it' will be
 (Font)              scaled to size 10.95pt on input line 8.
-)) [123]
+)) [130]
 \openout2 = `appendices/discovery_results.aux'.
 
  (appendices/discovery_results.tex
-Appendix B.
-[124
+Appendix C.
+[131
 
 
 
@@ -3490,7 +3506,7 @@ Appendix B.
 Package fontspec Info: 
 (fontspec)             EBGaramond12-Regular scale = 1.0.
 
-) [125] [126]
+) [132] [133]
 File: figures/discovery_prom/e1_split13apr_threshold.pdf Graphic file (type pdf
 )
 <use figures/discovery_prom/e1_split13apr_threshold.pdf>
@@ -3502,18 +3518,18 @@ Package fontspec Info:
 )
 Underfull \vbox (badness 7168) has occurred while \output is active []
 
- [127])
-[128]
+ [134])
+[135]
 \openout2 = `appendices/simulation_results.aux'.
 
  (appendices/simulation_results.tex
-Appendix C.
-[129
+Appendix D.
+[136
 
 
 
 
-] [130] [131] [132
+] [137] [138] [139
 
 ] (tables/rq2_chain.tex
 
@@ -3526,51 +3542,51 @@ LaTeX Font Info:    Font shape `TU/EBGaramond12-Regular.otf(4)/b/n' will be
 (Font)              scaled to size 8.0pt on input line 7.
 LaTeX Font Info:    Font shape `TU/EBGaramond12-Regular.otf(4)/m/it' will be
 (Font)              scaled to size 8.0pt on input line 10.
-) [133] (tables/rq3_grid_kpi.tex)
+) [140] (tables/rq3_grid_kpi.tex)
 (tables/rq3_grid_visits.tex) (tables/rq3_robustness.tex)
-(tables/rq3_grid_mechanism_full.tex) [134] [135] [136] [137])
+(tables/rq3_grid_mechanism_full.tex) [141] [142] [143] [144])
 \openout2 = `appendices/prosit_model_inventory.aux'.
 
 
 (appendices/prosit_model_inventory.tex
-Appendix D.
-[138
+Appendix E.
+[145
 
 
 
 
 
-] [139]
+] [146]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [140]
+ [147]
 File: figures/simulation_model/sim_tree_arrivals.pdf Graphic file (type pdf)
 <use figures/simulation_model/sim_tree_arrivals.pdf>
 File: figures/simulation_model/sim_routing_first_stop.pdf Graphic file (type pd
 f)
 <use figures/simulation_model/sim_routing_first_stop.pdf>
 
-[141] (tables/app_inventory.tex
-ignored error: Infinite glue shrinkage found in box being split [142]
-ignored error: Infinite glue shrinkage found in box being split [143]
-ignored error: Infinite glue shrinkage found in box being split [144]
-ignored error: Infinite glue shrinkage found in box being split [145]
-ignored error: Infinite glue shrinkage found in box being split [146]
-ignored error: Infinite glue shrinkage found in box being split [147]
-ignored error: Infinite glue shrinkage found in box being split [148])
-(tables/sim_capacities.tex) [149]
+[148] (tables/app_inventory.tex
+ignored error: Infinite glue shrinkage found in box being split [149]
+ignored error: Infinite glue shrinkage found in box being split [150]
+ignored error: Infinite glue shrinkage found in box being split [151]
+ignored error: Infinite glue shrinkage found in box being split [152]
+ignored error: Infinite glue shrinkage found in box being split [153]
+ignored error: Infinite glue shrinkage found in box being split [154]
+ignored error: Infinite glue shrinkage found in box being split [155])
+(tables/sim_capacities.tex) [156]
 File: figures/discovery_prom/net_IM_0.0.png Graphic file (type bmp)
 <figures/discovery_prom/net_IM_0.0.png>
-) [150]
+) [157]
 \openout2 = `appendices/model_inspection_and_reproduction.aux'.
 
 
 (appendices/model_inspection_and_reproduction.tex
-Appendix E.
+Appendix F.
 
 Underfull \vbox (badness 1264) has occurred while \output is active []
 
- [151
+ [158
 
 
 
@@ -3582,30 +3598,31 @@ Overfull \hbox (1.13928pt too wide) in paragraph at lines 68--83
  [] [][][] [] [][][][][][][][][][] [] [][]$
  []
 
-[152]) [153] [154] [155] (dissertation.bbl
+[159]) [160] [161] [162] (dissertation.bbl
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
 ** loaded for the language `English'. Using the pattern for
 ** the default language instead.
 ** WARNING: IEEEtran.bst: No hyphenation pattern has been
 ** loaded for the language `English'. Using the pattern for
 ** the default language instead.
-[156
+[163
 
 
 
 
-] [157] [158] [159] [160] [161] [162]
+] [164] [165] [166] [167] [168] [169]
 Underfull \hbox (badness 10000) in paragraph at lines 422--426
 []\TU/EBGaramond12-Regular.otf(2)/m/n/12 D. Chapela-Campa, I. Benchekroun, O. B
 aron, M. Dumas, D. Krass, and
  []
 
-[163] [164]) [165] (dissertation.aux (chapters/1.introduction.aux)
+[170] [171]) [172] (dissertation.aux (chapters/1.introduction.aux)
 (chapters/2.background.aux) (chapters/4.data_prep.aux)
 (chapters/6.experiments.aux) (chapters/5.discovery_prosit.aux)
 (chapters/7.results.aux) (chapters/8.discussion.aux) (chapters/9.conclusion.aux
-) (appendices/observed_behaviour.aux) (appendices/discovery_results.aux)
-(appendices/simulation_results.aux) (appendices/prosit_model_inventory.aux)
+) (appendices/interview.aux) (appendices/observed_behaviour.aux)
+(appendices/discovery_results.aux) (appendices/simulation_results.aux)
+(appendices/prosit_model_inventory.aux)
 (appendices/model_inspection_and_reproduction.aux))
  ***********
 LaTeX2e <2025-11-01>
@@ -3616,15 +3633,15 @@ L3 programming layer <2025-12-24>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `dissertation.out' has not changed.
-(rerunfilecheck)             Checksum: 9C24B5B8CC627DDFDC7F0C6BD8301887;15004.
+(rerunfilecheck)             Checksum: BFA8281E970BBAD37769991C6D9D9F1F;16230.
  ) 
 Here is how much of TeX's memory you used:
- 71814 strings out of 402986
- 1797188 string characters out of 5448710
- 2624682 words of memory out of 5000000
- 99473 multiletter control sequences out of 15000+600000
+ 71843 strings out of 402986
+ 1798085 string characters out of 5448710
+ 2626908 words of memory out of 5000000
+ 99495 multiletter control sequences out of 15000+600000
  636685 words of font info for 162 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  103i,14n,131p,1347b,2969s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on dissertation.pdf (179 pages).
+Output written on dissertation.pdf (186 pages).

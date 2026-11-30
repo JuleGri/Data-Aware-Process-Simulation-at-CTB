@@ -1,0 +1,271 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{\rev{Interview on the Validation of the Results}}
+\label{app:interview}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% New on 30 Nov 2026 (blue). Source: Thesis/Interview25.11..pdf, the version confirmed on 30 Nov 2026.
+% Content as confirmed. Light language corrections only (spelling such as bock -> block and underlaying ->
+% underlying, grammar such as 'the blocks current load' -> 'the current load of the blocks', numbers as words),
+% colons after the labels Shown and Discussed and one dash replaced by layout or commas (style rules), and the
+% figure and table numbers set as references, so that they follow the numbering of this thesis.
+
+\newcommand{\iquestion}[2]{\par\medskip\noindent\textbf{#1\enspace #2}\par\nopagebreak\smallskip\noindent}
+\newcommand{\ishown}[2]{\noindent\textit{#1}\enspace\textit{#2}\par\smallskip\noindent}
+
+\begin{revision}
+This appendix documents the interview in which the results of the thesis were
+discussed with the terminal (Section~\ref{sec:disc_stakeholders}). The interview was
+held in German and is given here as a translated summary. The figure and table
+numbers refer to this thesis.
+
+\medskip
+\noindent
+\begin{tabular}{@{}ll@{}}
+Interviewee & Marcel Petersen, project manager for the implementation of a cross-terminal \\
+ & KPI platform and former terminal development staff member \\
+Date & Wednesday, 25 November 2026, online meeting held in German \\
+\end{tabular}
+
+\section{Control Flow and Coverage Threshold}
+
+\iquestion{a)}{Does the selected control flow, including the restriction to sequences above
+0.1\,\% of the visits, capture the truck visits that the simulation and the allocation
+policy depend on?}
+\ishown{Shown}{The selected net (Figure~\ref{fig:sim_controlflow}) and the frequency of the
+training sequences with the 0.1\,\% threshold (Figure~\ref{fig:app_threshold}).}
+
+\iquestion{b)}{Which sequences does the simulation have to generate?}
+All observed sequences happened like that in reality, which does not mean that every
+recorded sequence follows an optimal routing. Simulations in the terminal context
+commonly target the effect of a changed arrival rate on a resource or on the temporal
+behaviour of an activity. The simulation therefore has to be able to generate all
+relevant sequences, meaning the most common sequences and the ones that contribute most
+to long visits. The goal is to represent the frequent behaviour that affects the
+traffic flow and the handling at the terminal.
+
+\iquestion{c)}{Is a threshold of 0.1\,\% of the visits a reasonable cut-off?}
+\ishown{Shown}{The selected net accepts all 17 sequences above 0.1\,\% and rejects only rare
+ones. The rejected visits are 0.56\,\% of the visits, 0.96\,\% of the truck-minutes,
+2.2\,\% of the visits above 64 minutes and 0.78\,\% of the visits to two or more blocks.
+It accepts 2 of the 16 sequences that occur in the test period but not in the training
+period (Table~\ref{tab:rq1_e1_levels}).}
+A threshold that lets the control flow focus on the most frequent sequences, and cuts
+out the sequences that each make up less than 0.1\,\% of the visits, is a reasonable
+cut-off. The targeted behaviour is the interaction with the automated block storage,
+including the double block visits, which statistically take longer than other visit
+types. This behaviour is included in the frequent sequences, and if it is captured by
+the model, the cut-off seems reasonable. The loss of the rare sequences is acceptable,
+because the longer a sequence, the less likely it is that exactly this order of stops
+is repeated in operations. A sequence that did not occur in the first six weeks is so
+rare that the model does not necessarily need to represent it.
+
+\iquestion{d)}{Would it be acceptable if the model generated physically impossible visits,
+such as a visit without a stop or two stops of one truck at the same time?}
+No, generating physically impossible visits is a no-go. A truck does not enter the
+terminal without an assigned handling point, and it cannot perform two stops at the
+same time. A simulation that generates such visits does not reflect real terminal
+conditions.
+
+\iquestion{e)}{Is the discovered net comprehensible and complete from an operational point
+of view?}
+Capturing an operational flow, with limited operational activities, but unlimited order
+variety is hard to capture in a simple matter. Looking at the net from an outside
+perspective, there is a Gate In and a Gate Out, with all possible handling types in
+between, even the loops for storage-block related handling. Those visits have a high
+impact on terminal operations and traffic flow, so having them in the simulation is
+important. With that small pool of handling types, generating all relevant sequences is
+challenging. Technically, every combination of activities at the different resources is
+possible, so representing each handling operation only once is already a reduction of
+complexity. As long as we can change the resource availability and demand and maybe
+even the frequency of certain handling types, the underlying net just has to ensure
+that the most frequent sequences can be simulated.
+
+\section{Plausibility of the Final Simulation Model}
+
+\iquestion{a)}{Is the reproduced behaviour of the final simulation model plausible to you,
+in terms of the discovered resource distribution, resource capacity, correlation between
+arrival rate and TTT and the level of the reproduced TTT?}
+\ishown{Shown}{Figure~\ref{fig:res_e4_chain} (four measures along the model development),
+Table~\ref{tab:rq2_responses} (response to load, step by step),
+Table~\ref{tab:rq2_acceptance} (acceptance criteria) and Figure~\ref{fig:sim_ttt_curve}
+(turnaround time and underestimation by band).}
+The resource distribution considering the automatic storage blocks should be roughly
+equal at all blocks, therefore having a maximum share of 6\,\% seems to represent that
+surprisingly well.
+
+Limiting the capacity of the storage blocks to three lanes is plausible from an
+operational perspective, as physical limits restrict the lanes, and a simulation model
+should be able to represent that limitation, otherwise the resulting waiting times,
+that depend on the occupation of the block, are not representative or interpretable for
+us.
+
+A higher demand should roughly cause longer visits. If there are only few trucks on the
+terminal at night, their operation and routing should generally be quicker. A high
+arrival rate correlates with longer total turnaround times, due to traffic congestion
+and resource conflicts, as represented by the recorded visits, and that correlation
+should be represented by a simulation model. If that basic behaviour is not captured,
+the simulation model does not provide meaningful results.
+
+If the simulated visits are underestimated by 8 minutes on average, the actual size of
+an effect cannot be displayed, whereas the effect itself, its direction and the visits
+affected by it could give us interesting indications. And since the target of this
+simulation is not directly monetary, the effect is more interesting than a trustable
+concrete number. Looking at how the 8 minutes come together, the estimated corridor
+size seems well represented, and having the long visits underestimated is not
+significant for the quality of a simulation model that is focusing on the target
+corridor.
+
+\ishown{Shown}{Table~\ref{tab:res_learned_features} (features of the learned models) and
+Table~\ref{tab:app_inventory} (every learned model).}
+Regarding the decision making of the model, it's interesting to see how it can learn
+and use the physical queuing and workload at a block for its time estimation. Also the
+use of the handling direction shows the impact of deliveries on the handling times, in
+waiting apparently, as well as the service time. From a terminal perspective that
+makes sense.
+
+\iquestion{b)}{The results from the simulation model show that the waiting and queueing
+behaviour is well captured, while the service time does not rise as steeply with
+simultaneously executed services at a block as it can be observed in the recorded data.
+Where could that effect come from and how important is it to capture it in its correct
+relation?}
+\ishown{Shown}{Table~\ref{tab:disc_load_profiles} (approach and stop duration by load) and
+Figure~\ref{fig:sim_load_profiles} (load profiles).}
+Recognising a pattern in longer service times with competing trucks in the waiting
+lanes of a block is an important pattern to catch for a simulation model. The observed
+jump in the service time with two other trucks already at the block could be a result
+of the other competing landside operations. There are three cranes per block, one only
+serving the waterside, one only the landside and one big one that serves either as a
+support. There has been a pattern observed that shows a pairwise order management,
+serving two trucks and then another landside operator like rail, to balance the
+requests from the landside. That could be an explanation for the jump.
+
+\section{The Optimisation Scenario}
+
+\iquestion{a)}{How would an allocation policy affect the terminal apart from the targeted
+truck behaviour?}
+The storage distribution system at Gate In would require an additional algorithm to
+include a calculation of the current and already planned load of the blocks. As of
+right now it includes the future berth location of the outgoing vessel and the
+utilisation of the blocks. Those are the two aspects to be considered when assessing
+contradicting aspects. When it comes to the location of the future vessel, roughly nine
+blocks cover the length of a container vessel, which gives enough room to optionally
+relocate containers to neighbouring blocks and still be close to their future waterside
+handling position. In those terms, it's interesting to see which flexibility of
+neighbouring block choice shows which effect, and how far away the alternative block is
+on average when given fully free choice. Taking into account the filling status of the
+blocks in order to prevent filling up already fairly full blocks is more relevant, and
+it could be interesting to include it as a second layer of decision making for an
+alternative block in a future study. For the purpose of this simulation scenario
+design, the defined complexity already covers the most interesting aspect and isolates
+the foundational effect. The more trucks are eligible to be relocated to less
+frequented blocks, the more the demand is spread among the available resources and the
+more evenly the landside load is distributed.
+
+\iquestion{b)}{How and when is the target block determined for delivery containers?}
+When the truck driver approaches the gate, he receives a routing plan, and for delivery
+cargo the destination section and, in case of a block-yard delivery, a specific block,
+depending on the future ship's berth location and the utilisation of the blocks, but
+not depending on the current or planned load of a block. It would be interesting to
+see whether including that would actually affect the block assignment in more than just
+a few cases and whether that would have an effect on the total visit time or would just
+relocate the time spent on the terminal somewhere else.
+
+\iquestion{c)}{What are your thoughts on the effect that is indicated by the simulated
+optimisation policy?}
+\ishown{Shown}{Figure~\ref{fig:rq3_tradeoff} (effects of the allocation rules) and
+Table~\ref{tab:rq3_grid_mechanism} (mechanism and change by group of visits). In the
+simulation, the allocation policy lowers the share of hours above 35 minutes in every
+scenario, by 9 to 13 percentage points with the demand of the test period. The trucks
+with a moved delivery gain 8 to 10 minutes. With 20\,\% more trucks, the two wider rules
+lengthen the visits at the receiving blocks by about 3.5 minutes. The policy moves 16 to
+22\,\% of the RMG deliveries, and 19 to 33\,\% with 20\,\% more trucks.}
+It is plausible that spreading the truck load over the blocks results in less queueing,
+and it's interesting that the model is able to demonstrate that effect. According to
+the results of the model, roughly every fifth delivery truck operation could be moved
+from a queue in front of the block into the lanes of a free block, which means moving
+them away from the space in front of full blocks, where trucks may block other landside
+traffic, and that would already be a benefit. Given the number of trucks that were
+eligible for relocation, this could already be a benefit to the terminal, regardless of
+the visit times changing. The time that can already be saved by relocating among the
+two directly neighbouring blocks sounds plausible, considering that some of the queuing
+is eliminated. The average relocation of five blocks away from the original target
+block, when given complete freedom of choice, is also interesting.
+
+The storage planning aims to distribute the cargo among various blocks, to prevent a
+bottleneck when a ship with 2000 containers is loaded from only one block. Therefore,
+even the ``any'' rule, which moves deliveries to several blocks further, is
+operationally acceptable. If a less occupied block can be found within roughly five
+blocks, the system will most likely always find a suitable block, and as mentioned
+before maybe even one that is not too full yet. What exactly would be too full would
+have to be discussed with the terminal planning. The success rate in this simulation to
+find less occupied blocks indicates an applicability of the relocation policy in
+general.
+
+\iquestion{d)}{How would you evaluate the trustworthiness of the results?}
+\ishown{Discussed with reference to}{Table~\ref{tab:disc_load_profiles} (relation of
+service and waiting time), Figure~\ref{fig:sim_ttt_curve} (turnaround time and
+underestimation by band), Figure~\ref{fig:rq3_tradeoff} and
+Table~\ref{tab:rq3_grid_mechanism} (effects and share of relocated deliveries across the
+flexibilities).}
+The relocation rate itself is interesting regardless of the simulated visit times.
+Being able to introduce a limit of available lanes, which ensures that no more than
+three trucks can be simulated at one block, seems like a reasonable foundation to
+believe that relocation rate.
+
+When the waiting time can be estimated fairly accurately and the service time is rather
+underestimated, and the total visit time is therefore also rather underestimated, the
+optimisation policy would reduce the impact of the waiting time on the total visit
+time, while maintaining the ratio of the service time, which results in a greater
+underestimation of the total visit time. So the given effect could just as well be a
+product of the underestimated service time, and the moving of hours from above the
+corridor into the corridor looks prettier than it would be.
+
+The effect has a consistent direction among the different flexibilities, therefore the
+results can be trusted in their direction, in the presented mechanisms and in the share
+of relocated deliveries, but not in the size of the effect, which seems to look more
+favourable than it would in reality. Since the exact size of the effect does not have a
+direct economic impact, as the visit time of a truck is not directly monetarised and the
+waterside impact is minimal, there is no strict doubt regarding the simulation results,
+especially with the overall behaviour being captured.
+
+\section{Additional Operational Clarification}
+
+\iquestion{a)}{Are the planned stops and containers of a visit fixed when the truck passes
+Gate In?}
+Yes. No attribute of a visit is changed once the truck driver is sent onto the terminal.
+
+\iquestion{b)}{What do the start and the end of a recorded RMG stop mark?}
+The start is the entry of the truck into the lane, the end is the completion of the
+order, when the truck may leave.
+
+\iquestion{c)}{Did operations change between March and April 2026?}
+\ishown{Shown}{Figure~\ref{fig:obs_block_occupancy} (occupancy of the RMG blocks).}
+Yes. After Easter, further blocks on the waterside were set aside for the introduction
+of automated guided vehicles, which makes all other blocks a little fuller, as the block
+utilisation shows. In addition, three of the remaining blocks were emptied for
+maintenance, which puts additional pressure on the blocks in normal operation.
+
+\iquestion{d)}{Can every block take every container?}
+Yes. All blocks have areas for reefer containers. Dangerous goods of certain classes may
+enter the blocks, so a dangerous-goods container that entered a block in the observed
+data may enter any block in the simulation.
+
+\iquestion{e)}{Does a move to another block cause additional driving or rehandling?}
+The driving times are only slightly longer. Rehandling only arises when a container is
+moved to a particularly full block. A simulation that chooses the block by demand and
+also by fill level would be interesting for a future study.
+
+\iquestion{f)}{Is the provided definition of the KPI as a target corridor suitable and
+interpretable for the terminal?}
+Yes, the target corridor is what is defined by the management to balance the efficiency
+of the terminal with the satisfaction of its customers. In operations a breakdown per
+shift or shift-day is more common than an hourly breakdown, but for the purpose of this
+study and simulation, the finer granularity makes sense and helps in the analysis and
+interpretation of the results. An additional weighing of the recorded hours would be
+interesting, to show whether loaded hours with more than 100 arrivals per hour
+contribute mainly to the corridor or to the upper bound above 35 minutes. Filtering for
+hours with more than 20 trucks arriving is a plausible design choice and reduces the
+impact of non-representative night hours or Saturday afternoon hours.
+
+\bigskip
+\noindent\textit{Confirmed in this version on 30 November 2026.}
+\end{revision}

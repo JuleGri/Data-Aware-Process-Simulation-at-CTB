@@ -35,6 +35,27 @@ delay. With 20\,\% more trucks, the two wider rules move more deliveries, 26 and
 penalty (Table~\ref{tab:rq3_grid_mechanism}). Under heavy congestion, the receiving
 blocks thus take on part of the load that they relieve elsewhere.
 
+\paragraph{\rev{Where the model can be trusted.}} \rev{The waiting-time trees learn longer
+waits for longer queues, and the leaves for long queues rest on few training stops. At
+block T13, a truck waits 7 minutes on average when at most one truck waits before it,
+12 minutes when two do, and 101 minutes when eight or more do, a value learned from 57
+stops (Figure~\ref{fig:sim_tree_waiting}). In the simulation, such a wait keeps the truck
+in the queue, and the next trucks see an even longer queue. With the observed demand,
+2.8\,\% of the simulated RMG stops start with six or more trucks waiting, and no
+simulated hour exceeds the worst observed hour. With 20\,\% more trucks, 8.3\,\% do.
+In one of these runs, the queue at T13 grows on the first day of the test period from
+none to 32 trucks within three hours, and 48 of the 54 trucks of this episode wait
+103 minutes on average, about the value of the leaf for eight or more waiting trucks.
+Over the ten runs, the worst hourly means reach 91 to 207 minutes, against at most
+85 observed. Results under such congestion, among them the severity of the hours above
+the corridor with 20\,\% more trucks, cannot be trusted. The rule moves deliveries away
+from blocks to which three or more trucks are heading and thereby largely avoids these
+states. With the observed demand and the rule with two block numbers, 0.4 instead of
+2.8\,\% of the RMG stops start with six or more trucks waiting. The direction and the
+mechanism of the rule therefore rest on states that the model reproduces, while its
+size and its effect under heavy congestion do not.}
+% Numbers: trucksimulation/simulation_e3/analyse_long_queues.py (E5 baselines s0, s0i, rule s1r2ga).
+
 \paragraph{What the model leaves out.} The model does not contain what a move costs
 at the terminal, namely the driving to another block, a later rehandling of the
 container and the constraints of the yard plan, which can make the real effect
@@ -334,7 +355,7 @@ simulation were not part of this confirmation.
 
 \begin{revision}
 The results were discussed with the terminal in an interview along a prepared set of
-questions. The terminal found the KPI suitable. The corridor is a management target
+questions (Appendix~\ref{app:interview}). The terminal found the KPI suitable. The corridor is a management target
 that balances the efficiency of the terminal with the satisfaction of its customers.
 Operations usually report by shift or by day, but the terminal considered the hourly
 breakdown appropriate for the analysis.

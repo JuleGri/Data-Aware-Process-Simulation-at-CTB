@@ -1067,6 +1067,14 @@ block are busy, which the rule acts on, and it respects the physical limit in ev
 It does not provide a reliable estimate of the effect at CTB, because it reproduces less
 than half of the hours above the corridor, and the estimated benefits depend on how
 strongly the service slows down under load and on the depth of the trees.
+\rev{The evaluation is retrospective. It replays the trucks of the test period and shows
+how the rule would have acted on them, not how it would act in a future period. The
+replay follows the trace-driven comparison of Law \cite{Law2015Simulation} and is
+needed for this question. ProSiT's arrival model describes the average week but not its
+busy hours, in which the blocks fill up, and with generated arrivals and blocks only 4.5
+instead of 55.8\,\% of the hours lie above the corridor (Table~\ref{tab:rq3_robustness}).
+Blocks drawn from the training shares would also place the queues at other blocks than
+the observed ones, so that the rule would act on a congestion that did not occur.}
 
 When a delivery is moved at Gate In away from a block that three trucks are already
 heading to, the hourly mean turnaround time in the model exceeds 35 minutes less often,
