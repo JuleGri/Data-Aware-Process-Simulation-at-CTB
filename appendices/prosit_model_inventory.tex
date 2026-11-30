@@ -11,7 +11,7 @@
 
 This appendix documents the final simulation model in one place. It gives the
 settings and inputs of the discovery, the parameters of a ProSiT model, every
-learned model, the capacities and calendars, and the discovered nets.
+learned model\rev{ and} the capacities and calendars.
 Chapter~\ref{chp:process_discovery_methodology} shows and \rev{interprets} the most
 important trees, and Section~\ref{sec:res_inspection} discusses whether their
 features and targets are plausible for the terminal.
@@ -105,8 +105,8 @@ listed as well, although the final configuration replays the observed blocks. Th
 column Range gives the smallest and the largest mean of the values that a leaf gives
 the simulator, in minutes for the arrivals and the times and as a probability for
 the routing and the block choice. A routing transition is named by its identifier in the PNML file and, for a silent
-transition, by the step it stands for. The file \texttt{model\_leaves.csv} of the
-project files gives each of the 481 leaves with its path of splits, its fitted
+transition, by the step it stands for. The file \texttt{model\_leaves.csv}\rev{, available from the author on request,}
+gives each of the 481 leaves with its path of splits, its fitted
 distribution and parameters, its mean or firing probability and its sample size.
 
 Figure~\ref{fig:sim_tree_arrivals} shows the arrival tree, the same tree as
@@ -150,20 +150,5 @@ truck already inside the terminal is served to completion.
 
 \input{tables/sim_capacities}
 
-\FloatBarrier
-\section{Discovered Models}
-\label{app:model_gallery}
-
-Figure~\ref{fig:sim_controlflow} shows the selected net. Figure~\ref{fig:app_net_im}
-shows IM 0.0, drawn in the same way. Its parallel branches let several stops be
-enabled at once, and its silent transitions skip the branches. All nets of the
-discovery grid are part of the project files as PNML files with their markings.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/discovery_prom/net_IM_0.0.png}
-\caption{IM 0.0 as discovered (28 places, 11 visible and 27 silent transitions).}
-\label{fig:app_net_im}
-\end{figure}
 
 % Nets ILP 1.00, IMf 0.3 and HM 0.8 removed on 20 Nov 2026 (backup in the scratchpad).

@@ -3,9 +3,8 @@
 \label{app:model_inspection}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-This appendix documents the environments, the inputs, the run folders and the script
-behind every table and figure, so that each result can be traced to the run that
-produced it. The event data of HHLA and the event logs derived from them are
+This appendix documents the environments, the inputs, the run folders\rev{ and the
+implementation of the extensions}. The event data of HHLA and the event logs derived from them are
 confidential, and the code is not published.
 The code is available from the author on request. Paths are relative to the project
 repository \texttt{trucksimulation}.
@@ -53,52 +52,22 @@ ProSiT 1.0.5 are in \nolinkurl{simulation_e3/runs/night_20261119}.
 \section{Implementation of the Extensions}
 \label{app:implementation}
 
-The extensions of Table~\ref{tab:sim_adaptations} are implemented in three ways.
-Two descriptive parameters are set in the fitted model, predictive parameters are
-retrained, and the simulation loop is changed at runtime. Table~\ref{tab:app_patches}
-lists for each extension where it acts, how it is implemented and how it is set in
-the final configuration. None of the three ways changes the installed ProSiT package,
-whose files match the hashes recorded at its installation.
-
-\paragraph{Settings in the fitted model} After the discovery, the capacity of every
-RMG block is set to the smaller of the discovered value and three
-(\nolinkurl{simulation_e3/run_e3.py}), and every resource calendar to the full week
-(\nolinkurl{simulation_e3/_prosit_ctb_calibration.py}).
-
-\paragraph{Retrained predictive parameters} The script
-\nolinkurl{simulation_e3/rq2_components.py} builds ProSiT's own training table with
-ProSiT's function \texttt{build\_df\_features}, changes single columns and calls
-ProSiT's own discovery functions with the same hyperparameters and random state.
-The function \texttt{fix\_queue} removes the stop itself from the queue length. The
-function \texttt{multi\_lane\_free} recomputes the moment from which the waiting is
-measured as the moment at which a lane of the block became free, with three lanes per
-block. For the execution time, the column \texttt{start\_workload}, the number of
-other stops in progress at the block at the start, is added. The final configuration
-uses the waiting-time models retrained with both changes and three lanes
-(\texttt{waiting\_M3}) and the execution-time models with \texttt{start\_workload}
-(\texttt{exec\_L}). The block choice retrained without the self-count is used only in
-the analysis of E4, because the final configuration replays the observed blocks. As a
-test, every parameter is also retrained on the unchanged table and compared with the
-fitted model (\nolinkurl{components/identity_check.json}).
-
-\paragraph{Simulator} The extensions are inserted into ProSiT's simulator at runtime,
-not written as a separate simulator or as a modified copy of the package. ProSiT
-offers no option for these mechanisms, so its simulation loop has to be changed.
-Changing it at runtime keeps the installed package unchanged and every change behind
-a switch. Each difference between two configurations can therefore be traced to one
-switch, and the run with all switches off shows that the insertion itself changes
-nothing. The price is a dependence on version 1.0.4, which is why every replacement is
-checked. The same changes could become options of ProSiT itself
-(Section~\ref{sec:future_work}). The module \nolinkurl{simulation_e3/ctb_engine.py} reads the
-source code of ProSiT's simulation loop (\texttt{SimulatorEngine.apply}) at runtime,
-inserts a few marked lines by exact text replacement and compiles the changed loop
-in ProSiT's own module. Every replacement is checked, so that another version of
-ProSiT stops with an error instead of running a different loop. There is one
-switch each for the capacity at the start of a stop, the exact count of the stops in
-progress, the load feature of the execution time, the stop guard, the replay of
-arrivals and blocks, and the allocation rule of E5. With all switches off, the loop
-generates exactly the same log as ProSiT, tested on the base model of HM 0.7 with two
-seeds of 600 visits (\nolinkurl{runs/hm07orig_20261115/regression_check_hm07.py}).
+\rev{The extensions of Table~\ref{tab:sim_adaptations} change ProSiT in three places
+(Table~\ref{tab:app_patches}). Two values of the fitted model are set directly. The
+capacity of every RMG block is limited to three lanes, and every resource calendar is
+set to the full week. Two predictive parameters are retrained with ProSiT's own
+discovery functions, hyperparameters and random state on a training table in which
+single columns are changed. For the waiting time, the stop itself is removed from the
+queue length, and the waiting is measured from the moment a lane of the block became
+free. For the execution time, the number of other stops in progress at the block at
+the start of a stop is added as a feature. The remaining extensions act in the
+simulation loop. They check the capacity at the start of a stop, count the stops in
+progress exactly, apply the stop guard, replay the observed arrivals and blocks and,
+in E5, apply the allocation rule. Each extension is a switch, so that a difference
+between two configurations can be traced to one change. With all switches off, the
+simulator generates the same log as ProSiT 1.0.4 (Appendix~\ref{app:verification}).
+The installed ProSiT package is not modified, but the changes are written for version
+1.0.4. They could become options of ProSiT itself (Section~\ref{sec:future_work}).}
 
 \begin{table}[htbp]
 \centering
@@ -121,52 +90,4 @@ Allocation rule & simulation loop, after the block choice & rule of E5 with its 
 \end{tabularx}
 \caption{Implementation of the extensions.}
 \label{tab:app_patches}
-\end{table}
-
-\section{Sources of the Tables and Figures}
-
-Table~\ref{tab:app_sources} lists the script that produces each table and figure
-of the thesis from these runs. No value in a generated table is edited by hand.
-
-\begin{table}[htbp]
-\centering
-\scriptsize
-\begin{tabularx}{\textwidth}{L{4.6cm}Y}
-\toprule
-\textbf{Table or figure} & \textbf{Script (inputs)} \\
-\midrule
-\ref{tab:obs_descriptives} & \nolinkurl{analysis/describe_event_log.py} (training and test log) \\
-\ref{tab:kpi_long_visits} & \nolinkurl{analysis/kpi_long_visits.py} (training and test log) \\
-\rev{\ref{fig:drift_daily}} & \rev{\nolinkurl{analysis/plot_corridor_drift.py} (training and test log)} \\
-\rev{\ref{fig:obs_block_occupancy}} & \rev{\nolinkurl{analysis/plot_block_occupancy.py} (yard utilisation data)} \\
-\ref{tab:rq1_e1_levels}, \ref{tab:app_e1_conformance} & \nolinkurl{analysis/reproducible_e1_20261110/make_e1_levels_table.py}, \nolinkurl{process_discovery/make_rq1_tables.py} (ProM 6.15 values) \\
-\ref{fig:res_e1_tradeoff_train}, \ref{fig:res_e1_variant_coverage} & \nolinkurl{process_discovery/plot_e1_split13apr.py}, \nolinkurl{plot_e1_variant_coverage.py} \\
-\ref{tab:rq1_e2_audit} & \nolinkurl{process_discovery/make_e2_audit_table.py} (language audit) \\
-\rev{\ref{fig:app_threshold}} & \rev{\nolinkurl{process_discovery/plot_e1_threshold.py}} \\
-\rev{\ref{fig:res_hm07_graph}} & \rev{\nolinkurl{process_discovery/plot_hm07_dependency_graph.py}, language check \nolinkurl{check_hm07_reduction.py}} \\
-\ref{tab:rq1_e3_main} & \nolinkurl{simulation_e3/validate_e3.py}, \nolinkurl{runs/hm07orig_20261115/e3_plan_check.py}, guard counts from the run logs \\
-\ref{tab:sim_hyperparameters}, \ref{tab:sim_capacities}, Figures~\rev{\ref{fig:sim_tree_routing} to~\ref{fig:sim_tree_exec}, \ref{fig:sim_tree_arrivals} and~\ref{fig:sim_routing_first}} & \nolinkurl{simulation_e3/export_simulation_model.py} (simulation model) \\
-\ref{tab:sim_worked_example} & \nolinkurl{simulation_e3/worked_example.py} (final configuration, seed 42) \\
-\ref{fig:sim_hourly_ttt}, \ref{fig:sim_load_profiles} & \nolinkurl{simulation_e3/plot_simulation_validation.py} \\
-\ref{fig:rq2_kpi_gap}, \ref{fig:rq3_tradeoff} & \nolinkurl{runs/hm07orig_20261115/plot_kpi_gap.py}, \nolinkurl{plot_e5_tradeoff.py} \\
-\rev{\ref{tab:rq2_responses}, \ref{tab:rq2_acceptance}, \ref{tab:rq2_chain}} & \nolinkurl{simulation_e3/make_rq2_tables.py --run runs/hm07orig_20261115/e4 --final d3x --final-train f0} \\
-\rev{\ref{tab:disc_load_profiles}} & \rev{values of the same script (file \nolinkurl{rq2_profiles.tex})} \\
-\rev{\ref{fig:rq2_waiting_target}} & \rev{\nolinkurl{analysis/plot_waiting_target.py}} \\
-\rev{\ref{fig:res_e4_chain}} & \rev{\nolinkurl{simulation_e3/plot_e4_chain.py} (values of Table~\ref{tab:rq2_chain})} \\
-\rev{\ref{fig:sim_ttt_curve}} & \rev{\nolinkurl{simulation_e3/plot_ttt_curve.py}} \\
-\rev{\ref{tab:res_learned_features}} & \rev{\nolinkurl{simulation_e3/make_learned_features_table.py} (values of Table~\ref{tab:app_inventory})} \\
-\ref{tab:rq3_grid_kpi} to \ref{tab:rq3_grid_visits}, \ref{tab:rq3_robustness} & \nolinkurl{runs/hm07orig_20261115/make_rq3_grid_tables.py} (inputs from \nolinkurl{evaluate_e5.py}, \nolinkurl{evaluate_e5_kpi.py}, \nolinkurl{e5_grid_hourly.py}, \nolinkurl{e5_hourly_kpi.py}) \\
-\rev{\ref{tab:app_rq3_grid_mechanism}, \ref{tab:rq3_grid_mechanism}} & \rev{the same script, compact version \nolinkurl{simulation_e3/make_rq3_mechanism_compact.py}} \\
-\rev{\ref{tab:rq3_policy_contrasts}} & \rev{\nolinkurl{runs/hm07orig_20261115/e5_policy_contrasts.py}} \\
-\rev{Long queues in Section~\ref{sec:disc_adequacy}} & \rev{\nolinkurl{simulation_e3/analyse_long_queues.py} (E5 baselines and rule with $\pm 2$)} \\
-\ref{fig:kpi_corridor}, \ref{fig:obs_ttt_corridor} & \nolinkurl{analysis/plot_corridor_hourly.py}, \nolinkurl{analysis/plot_ttt_corridor.py} \\
-\ref{tab:app_inventory} & \nolinkurl{runs/hm07orig_20261115/make_inventory_appendix.py} (also \nolinkurl{model_leaves.csv}) \\
-Net figures of Appendix~\ref{app:prosit_inventory}, \ref{fig:sim_controlflow} & \nolinkurl{simulation_e3/plot_control_flow.py} \\
-Values of Appendix~\ref{app:replica} & \nolinkurl{process_discovery/make_rq1_tables.py}, \nolinkurl{make_replica_table.py} \\
-\ref{tab:rq2_depth5} & \nolinkurl{runs/depth5_20261118/make_depth5_table.py} (runs \nolinkurl{run_depth5.sh}, \nolinkurl{run_depth5_gen.sh}, comparison \nolinkurl{compare_depth5.py}) \\
-Verification of E4 (Section~\ref{sec:res_e4_verification}) & \nolinkurl{runs/hm07orig_20261115/regression_check_hm07.py}, \nolinkurl{components/identity_check.json}, \nolinkurl{simulation_e3/verify_rq2_counts.py} \\
-\bottomrule
-\end{tabularx}
-\caption{Scripts behind the tables and figures.}
-\label{tab:app_sources}
 \end{table}

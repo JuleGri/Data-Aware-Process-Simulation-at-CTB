@@ -135,7 +135,7 @@ evaluation of the terminal operations.}
 
 The structure of a net matters in a way that no measure on its language shows. ProSiT
 learns each routing weight from the case attributes and the history of the case, not
-from the marking of the net (Appendix~\ref{app:replica}), just like the stochastic labelled
+from the marking of the net (\rev{Section~\ref{sec:res_representation}}), just like the stochastic labelled
 data Petri nets on which it builds
 \cite{mannhardt2023stochasticProcessesModelling,Vinci2023Inf.Activ.Prob}. Parallel
 branches that silent transitions can skip, as in IM 0.0 (Figure~\ref{fig:app_net_im}), therefore produce visits that
@@ -160,7 +160,7 @@ is harder to read and to change by hand than its language suggests, and an analy
 who adds an activity or changes a rule has to understand at which silent transitions
 the decisions are taken. The stop guard is therefore computed from the reachability
 graph and recomputed when the net changes, and the same language encoded as a state
-machine generates the same visits (Appendix~\ref{app:replica}), a representation that
+machine generates the same visits (\rev{Section~\ref{sec:res_representation}}), a representation that
 an analyst may find easier to read. For a model that analysts are meant to maintain,
 the size of the net is a criterion of its own, but one to weigh only among nets that
 already cover the frequent behaviour and respect the domain rules.
@@ -364,21 +364,24 @@ reality, although not every one follows an optimal routing. It explained that
 simulations at a terminal usually study how a resource or the duration of an activity
 responds to a changed arrival rate, so that the model has to generate the relevant
 sequences, the most frequent ones and those that contribute most to long visits. It
-judged the coverage threshold of 0.1\,\% a reasonable cut-off, because the visits at
-the RMG blocks, including the visits to two blocks, which take longer than other
-visits, are among the 17 required sequences. It considered the loss of the rare
+judged the coverage threshold of 0.1\,\% a reasonable cut-off, because the behaviour that
+the study targets, the interaction with the automated blocks including the visits to
+two blocks, which take longer than other visits, lies in the frequent sequences. It considered the loss of the rare
 sequences acceptable, because the longer a sequence, the less likely it is that
 exactly this order of stops recurs, and a sequence that does not occur in six weeks of
 training data is rare enough that the model need not generate it. Visits that are
 physically impossible, in contrast, it called unacceptable. A truck does not enter the
 terminal without an assigned handling point and cannot perform two stops at once, so a
 simulation that generates such visits does not reflect the conditions at the terminal.
-It found the net not intuitive at first sight, but saw that it contains every activity
-and, through its loops, the visits to two blocks that drive the queueing at the blocks.
-It added that with few activities a net that generates all relevant sequences needs
-many skips, and that representing each handling operation by one activity already
-reduces the complexity, because the stops at the different resources can in principle
-follow in any order. As long as the
+On whether the net is comprehensible and complete, it noted that a flow with few
+activities but an unlimited variety of orders is hard to capture in a simple form.
+Seen from outside, the net has Gate In and Gate Out with all handling types in
+between, including the loops for the visits to the storage blocks, and these visits
+have a high impact on operations and traffic flow, so the simulation has to contain
+them. With so few handling types, generating all relevant sequences is challenging,
+and because every combination of activities at the different resources is
+technically possible, representing each handling operation only once already reduces
+the complexity. As long as the
 availability of the resources, the demand and the frequency of the handling types can
 be changed, the net only has to ensure that the most frequent sequences can be
 simulated.

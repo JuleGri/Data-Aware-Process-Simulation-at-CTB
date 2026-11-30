@@ -55,42 +55,42 @@ soundness and the coverage criterion (Section~\ref{sec:res_rules}).
 \input{tables/rq1_e2_audit}
 
 \FloatBarrier
-\section{Control-Flow Representation}
-\label{app:replica}
-\label{app:rewritten}
-\label{app:rewritten_repair}
-\label{app:replica_token_game}
-% Former Appendix C (appendices/control_flow_replica.tex, no longer included), condensed on 19 Nov 2026.
-% Sources: simulation_e3/runs/split13apr_20261106/{main,noguard,guard_orig,samelang}, runs/hm07_raw_20261111;
-%   replica: process_discovery/ablation_silent_guard.py --reference train -> analysis/ablation_silent_guard_20261113.
+\section{\rev{Nets of the Simulation Experiments}}
+\label{app:e3_nets}
+% Drawings restored on 30 Nov 2026 (removed on 20 Nov). Source: simulation_e3/plot_control_flow.py.
+\rev{Besides HM 0.7 (Figure~\ref{fig:sim_controlflow}), E3 simulates four contrast nets
+(Section~\ref{sec:res_baseline}). Figures~\ref{fig:app_net_im} to~\ref{fig:app_net_hm08}
+show them as discovered in ProM, drawn like Figure~\ref{fig:sim_controlflow}. IM 0.0 and
+ILP 1.00 are admissible but break the domain rules. In IM 0.0, parallel branches let
+several stops be enabled at once, and silent transitions skip the branches. ILP 1.00
+has a single state for all stops. IMf 0.3 and HM 0.8 fail the coverage criterion.}
 
-Two controls examine how the representation of the control flow affects the
-simulated visits. In the first, the languages of the three admissible nets were
-encoded as state machines without silent transitions, with one place for each state
-of the visit, after the languages of IM 0.0 and ILP 1.00 had been restricted to rules
-3 and 5. Simulated with the settings of E3, the three state machines generate the
-same distribution of sequences (sequence TVD 0.015 to the training log for all
-three), although their precision ranges from 0.825 to 0.998. Behaviour that precision
-counts against a net is hardly generated, because the routing is learned from the
-observed visits. For HM 0.7, the state machine generates the same visits as the
-discovered net. For IM 0.0, the representation decides. With the simple guard, its
-discovered net generates 15.1\,\% visits without a stop and overlapping stops in
-22.7\,\% of the multi-stop visits, while the state machine of the same language
-generates none.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/discovery_prom/net_IM_0.0.png}
+\caption{IM 0.0 as discovered (28 places, 11 visible and 27 silent transitions).}
+\label{fig:app_net_im}
+\end{figure}
 
-In the second control, ProSiT's routing was rebuilt as a token game without time
-and resources, in which an enabled transition is drawn with a probability
-proportional to its weight, as in stochastic labelled Petri nets
-\cite{mannhardt2023stochasticProcessesModelling}. The weights
-were estimated by counting on the aligned training log. The replica reproduces
-ProSiT on the discovered IM 0.0 (15.7 against 15.1\,\% visits without a stop).
-Adding the marking to the state of the weights removes every visit without a stop
-and lowers the sequence TVD from 0.232 to 0.004. Each skip of a parallel branch is
-thus learned on its own, without knowing whether another branch has already produced
-a stop. In a state machine, and in a net without parallel branches such as HM 0.7,
-every decision depends on the state anyway, so silent transitions alone are not the
-cause. For a net with parallel branches, a guard on the number of stops gives every
-truck its planned stops but does not repair how the stops are combined (sequence TVD
-0.167, against 0.006 for the state machine). The counting estimator of the replica
-is more flexible than ProSiT's trees, so the replica shows what the representation
-allows, not what ProSiT learns.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/discovery_prom/net_ILP_1.00.png}
+\caption{\rev{ILP 1.00 as discovered (15 places, 11 visible and 2 silent transitions).}}
+\label{fig:app_net_ilp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/discovery_prom/net_IMf_0.3.png}
+\caption{\rev{IMf 0.3 as discovered (11 places, 11 visible and 7 silent transitions).}}
+\label{fig:app_net_imf}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figures/discovery_prom/net_HM_0.8.png}
+\caption{\rev{HM 0.8 as discovered (22 places, 11 visible and 31 silent transitions).}}
+\label{fig:app_net_hm08}
+\end{figure}
+
+\FloatBarrier

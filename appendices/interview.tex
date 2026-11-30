@@ -28,13 +28,7 @@ Date & Wednesday, 25 November 2026, online meeting held in German \\
 \section{Control Flow and Coverage Threshold}
 \label{app:interview_cf}
 
-\iquestion{a)}{Does the selected control flow, including the restriction to sequences above
-0.1\,\% of the visits, capture the truck visits that the simulation and the allocation
-policy depend on?}
-\ishown{Shown}{The selected net (Figure~\ref{fig:sim_controlflow}) and the frequency of the
-training sequences with the 0.1\,\% threshold (Figure~\ref{fig:app_threshold}).}
-
-\iquestion{b)}{Which sequences does the simulation have to generate?}
+\iquestion{a)}{Which sequences does the simulation have to generate?}
 All observed sequences happened like that in reality, which does not mean that every
 recorded sequence follows an optimal routing. Simulations in the terminal context
 commonly target the effect of a changed arrival rate on a resource or on the temporal
@@ -43,8 +37,10 @@ relevant sequences, meaning the most common sequences and the ones that contribu
 to long visits. The goal is to represent the frequent behaviour that affects the
 traffic flow and the handling at the terminal.
 
-\iquestion{c)}{Is a threshold of 0.1\,\% of the visits a reasonable cut-off?}
-\ishown{Shown}{The selected net accepts all 17 sequences above 0.1\,\% and rejects only rare
+\iquestion{b)}{Is a threshold of 0.1\,\% of the visits a reasonable cut-off?}
+\ishown{Shown}{The selected net (Figure~\ref{fig:sim_controlflow}) and the frequency of the
+training sequences with the 0.1\,\% threshold (Figure~\ref{fig:app_threshold}). The selected
+net accepts all 17 sequences above 0.1\,\% and rejects only rare
 ones. The rejected visits are 0.56\,\% of the visits, 0.96\,\% of the truck-minutes,
 2.2\,\% of the visits above 64 minutes and 0.78\,\% of the visits to two or more blocks.
 It accepts 2 of the 16 sequences that occur in the test period but not in the training
@@ -59,14 +55,14 @@ because the longer a sequence, the less likely it is that exactly this order of 
 is repeated in operations. A sequence that did not occur in the first six weeks is so
 rare that the model does not necessarily need to represent it.
 
-\iquestion{d)}{Would it be acceptable if the model generated physically impossible visits,
+\iquestion{c)}{Would it be acceptable if the model generated physically impossible visits,
 such as a visit without a stop or two stops of one truck at the same time?}
 No, generating physically impossible visits is a no-go. A truck does not enter the
 terminal without an assigned handling point, and it cannot perform two stops at the
 same time. A simulation that generates such visits does not reflect real terminal
 conditions.
 
-\iquestion{e)}{Is the discovered net comprehensible and complete from an operational point
+\iquestion{d)}{Is the discovered net comprehensible and complete from an operational point
 of view?}
 Capturing an operational flow, with limited operational activities, but unlimited order
 variety is hard to capture in a simple matter. Looking at the net from an outside

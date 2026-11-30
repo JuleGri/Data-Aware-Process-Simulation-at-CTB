@@ -18,8 +18,9 @@ given in Appendix~\ref{app:sim_results}.
 
 \rev{The results of RQ1 follow the selection scheme of Section~\ref{sec:exp_discovery_eval}
 in four steps. Phase 1 evaluates every discovered net as a model of the training log.
-It compares the nets by fitness and precision and marks the nets on the front, the
-best trade-offs between the two. Generalisation and simplicity are reported but do not
+It compares the nets by fitness and precision, marks the nets on the Pareto front,
+which no other net beats in both measures at once, and reports the harmonic mean of
+the two. Generalisation and simplicity are reported but do not
 enter the selection. Phase 2 checks whether a net can serve as the control flow of the
 simulation. A net is \emph{admissible} if it is sound and accepts every sequence that
 makes up at least 0.1\,\% of the training visits. The rule audit of E2 then checks
@@ -110,7 +111,10 @@ rejects 28\,\% of the visits. ILP 1.00 has the same fitness as IM 0.0 at a lower
 precision and lies off the front, although it accepts all 16 new test sequences.
 Generalisation is reported, but it is not part of the front, because it is measured
 on the test log. Which net on the front is best depends on how fitness and precision
-are weighted, so phase 1 alone does not choose among them.}
+are weighted, so phase 1 alone does not choose among them. The harmonic mean, which
+weighs both measures equally, ranks HM 0.7, HM 0.8 and HM 0.9 highest among all
+discovered nets (0.998 to 0.999, HM 0.7 first by a margin in the fourth decimal),
+against 0.914 for IM 0.0 and 0.872 for ILP 1.00.}
 
 \begin{figure}[htbp]
 \centering
@@ -200,7 +204,7 @@ precision, the highest of the three \rev{admissible nets} (0.998, against 0.842 
 and it is used exactly as discovered. \rev{A repair of the other two admissible nets
 would not change the simulation either. Encoded as state machines and restricted to
 rules 3 and 5, IM 0.0 and ILP 1.00 generate the same distribution of stop sequences as
-HM 0.7 (Appendix~\ref{app:replica}).} The planned number of stops is the one rule
+HM 0.7 (Section~\ref{sec:res_representation}).} The planned number of stops is the one rule
 that the net cannot express. E3 shows how the guard enforces it.
 
 Simplicity is reported, not used for the selection. Measured by the size of the
@@ -226,7 +230,7 @@ next. Drawn in the notation of the miner that discovered it, as a causal net
 routing model of Table~\ref{tab:app_inventory}. The fusion of series places
 \cite{Murata1989} removes 4 of the 34 silent transitions. The other 30 are exclusive
 choices between at least two alternatives and disappear only when activities appear
-on several transitions, as in the state machine of Appendix~\ref{app:replica}, which
+on several transitions, as in the state machine of \rev{Section~\ref{sec:res_representation}}, which
 generates the same visits. The languages of the discovered net, the reduced net and
 the causal net were compared and are equal. Simplicity is ranked after \rev{fitness, precision and the suitability for
 simulation, because simplicity and precision} are meaningful only for a net that fits the
@@ -350,6 +354,25 @@ The criteria of E1 and E2 thus predict where the contrasts fail. The rule audit
 predicts the impossible visits, and the coverage criterion the missing multi-block
 visits.
 
+\paragraph{\rev{Representation of the control flow.}}
+\label{sec:res_representation}
+% Moved from Appendix C on 30 Nov 2026. Sources: simulation_e3/runs/split13apr_20261106/{main,noguard,guard_orig,samelang},
+%   runs/hm07_raw_20261111; replica: process_discovery/ablation_silent_guard.py --reference train
+%   -> analysis/ablation_silent_guard_20261113.
+\rev{Two controls show that the representation of a net, not its precision, decides
+what the simulator generates. First, the languages of the three admissible nets,
+restricted to rules 3 and 5 and encoded as state machines without silent transitions,
+generate the same distribution of sequences (TVD 0.015), although the precision of
+these languages ranges from 0.825 to 0.998. The discovered IM 0.0 (Figure~\ref{fig:app_net_im}), whose
+parallel branches can be skipped by silent transitions, in contrast generates with the simple guard 15.1\,\% visits without a stop and overlapping stops
+in 22.7\,\% of the multi-stop visits, and its state machine none. Second, a replica of
+ProSiT's routing as a token game \cite{mannhardt2023stochasticProcessesModelling} shows
+the cause. ProSiT learns each routing weight without the marking of the net, so each
+skip of a parallel branch is drawn without knowing whether another branch has already
+produced a stop. With the marking added to the weights, the visits without a stop
+disappear (TVD 0.004 instead of 0.232). In HM 0.7, which has no parallel branches,
+every decision depends on the state anyway.}
+
 \paragraph{Turnaround time.} The turnaround time is reported, but at this point of
 the study not used for a decision. With a median of 57 and a P90 of 137 minutes, it
 is far from the observed 29 and 64 minutes in training (33 and 75 in the test
@@ -394,7 +417,7 @@ mattered little, because ProSiT learns its routing from the observed visits and
 rarely generates the extra behaviour of a net. Restricted to the rules and encoded
 as state machines, the languages of the three admissible nets, with precision from
 0.825 to 0.998, generate the same distribution of sequences (TVD 0.015,
-Appendix~\ref{app:replica}). What decided was how a net expresses its decisions,
+\rev{Section~\ref{sec:res_representation}}). What decided was how a net expresses its decisions,
 which no measure on the language shows. Parallel branches that silent transitions
 can skip, as in IM 0.0, produce visits that no truck can perform. In HM 0.7 every
 decision sits on a silent transition, a result of how the causal net of the
